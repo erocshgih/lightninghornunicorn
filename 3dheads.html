@@ -21,12 +21,12 @@ shared helper runtime and their own inline code. Only one WebGL context each.
 <link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
 <meta content="Lightning Horn Unicorn — Independent creative universe of Vienna-based artist Vedran Lukic." name="description"/>
 <meta content="website" property="og:type"/>
-<meta content="https://www.lightninghornunicorn.com/" property="og:url"/>
-<meta content="Lightning Horn Unicorn" property="og:title"/>
+<meta content="https://www.lightninghornunicorn.com/3dheads" property="og:url"/>
+<meta content="3D Heads - Lightning Horn Unicorn" property="og:title"/>
 <meta content="Independent creative universe of Vienna-based artist Vedran Lukic." property="og:description"/>
 <meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Lightning Horn Unicorn" name="twitter:title"/>
+<meta content="3D Heads - Lightning Horn Unicorn" name="twitter:title"/>
 <meta content="Independent creative universe of Vienna-based artist Vedran Lukic." name="twitter:description"/>
 <meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" name="twitter:image"/>
 
@@ -4164,9 +4164,9 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
 
     <div class="intro-entry">
       <div aria-label="Choose signal" id="lhu-pill-buttons">
-        <button class="lhu-pill lhu-pill-red" data-intro="red" type="button"><span class="pill-sonar sonar-red"></span></button>
-        <button class="lhu-pill lhu-pill-yellow" data-intro="yellow" type="button"><span class="pill-sonar sonar-yellow"></span></button>
-        <button class="lhu-pill lhu-pill-blue" data-intro="blue" type="button"><span class="pill-sonar sonar-blue"></span></button>
+        <button class="lhu-pill lhu-pill-red" data-intro="red" type="button" aria-label="Red signal"><span class="pill-sonar sonar-red"></span></button>
+        <button class="lhu-pill lhu-pill-yellow" data-intro="yellow" type="button" aria-label="Yellow signal"><span class="pill-sonar sonar-yellow"></span></button>
+        <button class="lhu-pill lhu-pill-blue" data-intro="blue" type="button" aria-label="Blue signal"><span class="pill-sonar sonar-blue"></span></button>
       </div>
       <div id="lhu-intro-hint">CHOOSE SIGNAL</div>
       <div id="intro-skip-buttons">
@@ -4229,7 +4229,7 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
               <span class="kobo-row-label">IMPORT</span>
               <button class="kobo-chip" id="kobo-upload-btn" type="button">＋ GLB IMPORT</button>
               <span class="kobo-import-hint">DROP .GLB INTO THE VIEWPORT</span>
-              <input type="file" id="kobo-file-input" accept=".glb" hidden />
+              <input type="file" id="kobo-file-input" accept=".glb" aria-label="Import GLB model" hidden />
             </div>
             <div class="kobo-row">
               <span class="kobo-row-label">MATERIAL</span>
@@ -4359,7 +4359,7 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
             </div>
             <div class="kobo-row">
               <span class="kobo-row-label">TIMELINE</span>
-              <input class="kobo-timeline" type="range" id="kobo-timeline-slider" min="0" max="1" step="0.01" value="0" disabled />
+              <input class="kobo-timeline" type="range" id="kobo-timeline-slider" min="0" max="1" step="0.01" value="0" aria-label="Animation timeline" disabled />
               <strong id="kobo-time-val">0.00s</strong>
               <label class="kobo-slider-group"><span>SPEED <strong id="kobo-speed-val">1.0×</strong></span><input type="range" id="kobo-speed-slider" min="0.1" max="2.5" step="0.1" value="1" /></label>
             </div>
@@ -7539,21 +7539,9 @@ function setCategoryMenuOpen(open) {
     if (event.key === 'Escape' && categoriesOpen) setCategoryMenuOpen(false);
   });
 
-  /* 5. Category Loading & Routing */
-  // The .txt masters are the canonical content source. They are complete HTML
-  // documents stored as plain text in /txt so they stay readable and
-  // diff-friendly; the host shell strips the document scaffolding before
-  // injection (see normalizeFragmentDocument below).
-  const categoryPages = {
-    'ABOUT':          'txt/about.txt',
-    'VHS MULTIVERSE': 'txt/vhsmultiverse.txt',
-    'HUMANART':       'txt/humanart.txt',
-    'PROJECTS':       'txt/projects.txt',
-    'STORYTIME':      'txt/storytime.txt',
-    'MUSIC':          'txt/music.txt',
-    'CONTACT':        'txt/contact.txt',
-    'DONATE':         'txt/donate.txt'
-  };
+  /* 5. Category Routing */
+  // Category content lives in the standalone HTML pages. Route changes use
+  // normal document navigation; no text fragments are fetched or injected.
   // Clean canonical routes: no numbers, no file extensions.
   const categoryPaths = {
     'ABOUT': '/about',
@@ -8093,58 +8081,35 @@ function applyEditorialLayout(category) {
 
   let categoryLoadToken = 0;
   let categoryTransitionTimer = null;
-  let categoryFetchController = null;
 
-  // A content master is a full, standalone HTML document. Only the markup
-  // inside <main> belongs in the site shell; everything else (DOCTYPE, head,
-  // body, standalone scripts) is scaffolding and must never be injected.
+  function triggerCategoryChange(cat, options = {}) {
+    const targetPath = categoryPaths[cat];
+    if (!targetPath) return;
 
-function normalizeFragmentDocument(htmlText) {
-    const doc = new DOMParser().parseFromString(htmlText, 'text/html');
-    const main = doc.querySelector('main');
-    if (main) return main.innerHTML;
-    const body = doc.body;
-    if (!body) return '';
-    // Defensive fallback for a hand-edited master that lost its <main>.
-    if (body.children.length === 1 && body.children[0].tagName !== 'SCRIPT') {
-      return body.children[0].innerHTML;
-    }
-    return body.innerHTML;
-  }
-
-  async function triggerCategoryChange(cat, options = {}) {
-    if (!categoryPages[cat]) return;
-
-    // Do not treat a requested category as loaded until its HTML has actually
-    // arrived. This lets the same category be retried after a failed/aborted load.
-    // Check this BEFORE touching history so a repeated click cannot pile up
-    // duplicate pushState entries.
-    if (cat === currentCategory && mainContent?.dataset.loadedCategory === cat) return;
+    // Ignore duplicate clicks while the same destination is already pending.
+    if (cat === currentCategory && categoryTransitionTimer !== null) return;
     if (options.updateHistory !== false) writeCategoryRoute(cat, false);
 
     const door = document.getElementById('door-overlay');
-    if (!door || !mainContent) {
-      console.error('[LHU] Cannot load category: site shell or content mount is missing.');
-      return;
+    const loadToken = ++categoryLoadToken;
+    if (categoryTransitionTimer !== null) {
+      clearTimeout(categoryTransitionTimer);
+      categoryTransitionTimer = null;
     }
 
-    const loadToken = ++categoryLoadToken;
-    if (categoryTransitionTimer !== null) { clearTimeout(categoryTransitionTimer); categoryTransitionTimer = null; }
-    if (categoryFetchController) { categoryFetchController.abort(); categoryFetchController = null; }
-
     currentCategory = cat;
-    delete mainContent.dataset.loadedCategory;
     window.__lhuCloseImageLightbox?.();
     try {
       runCleanups();
     } catch (error) {
-      // A stale page cleanup must never prevent navigation to the next page.
-      console.warn('[LHU] A page cleanup failed; continuing navigation.', error);
+      console.warn('[LHU] A page cleanup failed before navigation; continuing.', error);
     }
 
-    door.setAttribute('data-category', cat);
-    door.classList.remove('open');
-    door.classList.add('closed');
+    if (door) {
+      door.setAttribute('data-category', cat);
+      door.classList.remove('open');
+      door.classList.add('closed');
+    }
 
     document.querySelectorAll('.sphere-category, .marquee-category').forEach(item => {
       const isActive = item.getAttribute('data-cat') === cat;
@@ -8153,129 +8118,14 @@ function normalizeFragmentDocument(htmlText) {
       item.closest('.sphere-option')?.classList.toggle('is-active', isActive);
     });
 
-    categoryTransitionTimer = window.setTimeout(async () => {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const transitionDelay = door && !reduceMotion ? 1150 : 0;
+    categoryTransitionTimer = window.setTimeout(() => {
       if (loadToken !== categoryLoadToken) return;
-      const targetPage = categoryPages[cat];
-      if (!targetPage) return;
-
-      const controller = new AbortController();
-      categoryFetchController = controller;
-      // A hung request must never leave the door animation stuck closed.
-      // Aborting with a DOMException keeps this distinct from a navigation abort.
-      const fetchTimeout = window.setTimeout(() => {
-        controller.abort(new DOMException('Content load timed out', 'TimeoutError'));
-      }, 12000);
-
-      try {
-        const response = await fetch(targetPage, { signal: controller.signal });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const htmlText = await response.text();
-        if (loadToken !== categoryLoadToken) return;
-
-        const fragmentMarkup = normalizeFragmentDocument(htmlText);
-        if (!fragmentMarkup.trim()) throw new Error('Empty content fragment');
-
-        mainContent.innerHTML = fragmentMarkup;
-        mainContent.dataset.loadedCategory = cat;
-        applyCategorySEO(cat);
-
-        const lang = window.LHU_LANGUAGE || 'en';
-        mainContent.querySelectorAll('[data-lang-en]').forEach(el => {
-          const text = el.getAttribute(`data-lang-${lang}`);
-          if (text) el.innerHTML = text;
-        });
-
-        Array.from(mainContent.querySelectorAll('script')).forEach(oldScript => {
-          const newScript = document.createElement('script');
-          Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
-          newScript.text = oldScript.text;
-          oldScript.parentNode.replaceChild(newScript, oldScript);
-        });
-
-        applyDuckMute();
-
-        if (cat === 'ABOUT') {
-          mainContent.querySelectorAll('img:not(.transparent-sticker)').forEach(img => {
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            let frame = img.closest('.lhu-image-frame');
-            if (!frame) {
-              if (img.parentElement?.classList.contains('carousel-slide')) {
-                frame = img.parentElement;
-                frame.classList.add('lhu-image-frame', 'lhu-image-frame--carousel');
-              } else if (img.parentElement?.tagName === 'A') {
-                frame = img.parentElement;
-                frame.classList.add('lhu-image-frame');
-              } else {
-                frame = document.createElement('div');
-                frame.className = 'lhu-image-frame';
-                img.parentNode.insertBefore(frame, img);
-                frame.appendChild(img);
-              }
-            }
-            window.__lhuAttachImageZoom(frame, img, `${sharedText.imageZoom}: ${img.alt || 'ABOUT'}`);
-          });
-        }
-
-        if (cat === 'VHS MULTIVERSE') {
-          const imgEl = mainContent.querySelector('#vhs-preview-img');
-          if (imgEl && imgEl.parentElement) {
-            const wrapper = imgEl.parentElement;
-            wrapper.classList.add('vhs-zoom-wrapper');
-            window.__lhuAttachImageZoom(wrapper, imgEl, uiLanguage === 'de' ? 'VHS-Cover vergrößern' : 'Enlarge VHS cover');
-            imgEl.classList.add('vhs-wobble-img');
-            const crtOverlay = document.createElement('div');
-            crtOverlay.className = 'vhs-crt-overlay';
-            wrapper.appendChild(crtOverlay);
-
-            let isGlitching = false, glitchTimeout = null;
-            const vhsTrigger = () => {
-              if (isGlitching) return;
-              isGlitching = true;
-              crtOverlay.classList.remove('active');
-              void crtOverlay.offsetWidth;
-              crtOverlay.classList.add('active');
-              wrapper.classList.remove('glitching');
-              void wrapper.offsetWidth;
-              wrapper.classList.add('glitching');
-              clearTimeout(glitchTimeout);
-              glitchTimeout = setTimeout(() => { isGlitching = false; wrapper.classList.remove('glitching'); }, 850);
-            };
-
-            vhsImageObserver = new MutationObserver(() => vhsTrigger());
-            vhsImageObserver.observe(wrapper, { attributes: true, attributeFilter: ['src'], childList: true, subtree: true });
-            const vhsIntroTimer = window.setTimeout(vhsTrigger, 250);
-            window.__lhuRegisterCleanup(() => {
-              if (vhsImageObserver) vhsImageObserver.disconnect();
-              clearTimeout(glitchTimeout);
-              clearTimeout(vhsIntroTimer);
-            });
-          }
-        }
-
-        if (loadToken === categoryLoadToken) {
-          applyEditorialLayout(cat);
-          announceCategory(cat);
-        }
-      } catch (err) {
-        if (err?.name !== 'AbortError' && loadToken === categoryLoadToken) {
-          delete mainContent.dataset.loadedCategory;
-          showError(cat, targetPage);
-        }
-      } finally {
-        clearTimeout(fetchTimeout);
-        if (loadToken === categoryLoadToken) {
-          categoryFetchController = null;
-          categoryTransitionTimer = null;
-          window.scrollTo(0, 0);
-          setTimeout(() => {
-            if (loadToken !== categoryLoadToken) return;
-            door.classList.remove('closed');
-            door.classList.add('open');
-          }, 150);
-        }
-      }
-    }, 1150);
+      // The clean route is resolved by 404.html to the corresponding
+      // standalone .html page on the static host.
+      window.location.replace(targetPath + window.location.search + window.location.hash);
+    }, transitionDelay);
   }
 
   /* 7. Build Sphere Category Field */

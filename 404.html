@@ -65,8 +65,9 @@ a:focus-visible{outline:2px solid #ff6b4a;outline-offset:3px}
     } catch (e) {}
   }
   var path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-  if (location.hash.indexOf('#/') === 0) path = location.hash.slice(2).split('?')[0].toLowerCase().replace(/\/+$/, '');
-  if (map[path]) { location.replace(map[path] + location.search); }
+  var hashRoute = location.hash.indexOf('#/') === 0;
+  if (hashRoute) path = '/' + location.hash.slice(2).split('?')[0].toLowerCase().replace(/\/+$/, '');
+  if (map[path]) { location.replace(map[path] + location.search + (hashRoute ? '' : location.hash)); }
   else { location.replace('/'); }
 })();
 </script>
