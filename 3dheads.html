@@ -19,7 +19,7 @@ shared helper runtime and their own inline code. Only one WebGL context each.
 <link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
 <link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
-<meta content="Lightning Horn Unicorn — Independent creative universe of Vienna-based artist Vedran Lukic." name="description"/>
+<meta content="3D Heads - Lightning Horn Unicorn - 3D heads, sound packs and creative experiments." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://www.lightninghornunicorn.com/3dheads" property="og:url"/>
 <meta content="3D Heads - Lightning Horn Unicorn" property="og:title"/>
@@ -104,10 +104,10 @@ a { color: inherit; text-decoration: none; }
   --dynamic-hue:     0deg;
   --bg-glow:         rgba(224, 72, 54, 0.05);
 
-  --shadow-sm:       0 1px 2px rgba(20, 20, 19, 0.04);
-  --shadow-md:       0 8px 24px rgba(20, 20, 19, 0.06);
-  --shadow-lg:       0 20px 48px rgba(20, 20, 19, 0.12);
-  --shadow-pixel:    0 8px 28px rgba(20, 20, 19, 0.07);
+  --shadow-sm:       0 1px 3px rgba(20, 20, 19, 0.05);
+  --shadow-md:       0 10px 30px rgba(20, 20, 19, 0.08);
+  --shadow-lg:       0 24px 56px rgba(20, 20, 19, 0.14);
+  --shadow-pixel:    0 10px 32px rgba(20, 20, 19, 0.08);
 
    
   --font-sans:       -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -122,13 +122,13 @@ a { color: inherit; text-decoration: none; }
   --fs-lg:           clamp(1.25rem, 2.2vw + 0.55rem, 1.65rem);
   --fs-xl:           clamp(1.5rem, 3vw + 0.65rem, 2.25rem);
   --fs-2xl:          clamp(1.85rem, 4vw + 0.75rem, 3rem);
-  --fs-body-content: clamp(1rem, 0.6vw + 0.85rem, 1.15rem);
+  --fs-body-content: clamp(1.02rem, 0.5vw + 0.9rem, 1.2rem);
 
   --space-xs:        clamp(6px, 1.5vw, 10px);
   --space-sm:        clamp(12px, 2.5vw, 20px);
-  --space-md:        clamp(20px, 4vw, 32px);
-  --space-lg:        clamp(32px, 6vw, 56px);
-  --space-xl:        clamp(48px, 8vw, 88px);
+  --space-md:        clamp(22px, 3.5vw, 36px);
+  --space-lg:        clamp(36px, 5.5vw, 64px);
+  --space-xl:        clamp(56px, 7vw, 96px);
 
   --radius-sm:       8px;
   --radius:          14px;
@@ -149,8 +149,8 @@ html[data-theme="dark"] {
   --strip-fade:    rgba(22, 22, 26, 1); --strip-fade-end: rgba(22, 22, 26, 0);
   --dot:           #3a3a40; --dot-active: #ff6b4a;
   --bg-glow:       rgba(255, 107, 74, 0.05);
-  --shadow-md:     0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg:     0 20px 48px rgba(0, 0, 0, 0.55);
+  --shadow-md:     0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg:     0 24px 56px rgba(0, 0, 0, 0.6);
 }
 html[data-theme="mono-gray"] {
   --bg: #111111; --bg-solid: #1a1a1a; --bg-elevated: #1a1a1a;
@@ -766,7 +766,7 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
 #door-overlay.closed { pointer-events: all; }
 #door-overlay .door-panel {
   position: absolute; inset: 0;
-  transition: transform 1.15s cubic-bezier(0.85, 0, 0.15, 1) !important;
+  transition: transform 0.95s cubic-bezier(0.85, 0, 0.15, 1) !important;
   will-change: transform;
   backface-visibility: hidden;
   background-color: var(--door-bg);
@@ -786,7 +786,7 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
   .door-tile:nth-child(n+9) { display: none; }
 }
 #door-overlay.closed .door-panel { transform: translate3d(0, 0%, 0); }
-#door-overlay.open .door-panel   { transform: translate3d(0, -120%, 0); }
+#door-overlay.open .door-panel   { transform: translate3d(0, 120%, 0); }
 
 /* Per-category pixel-art head effects on door tiles */
 #door-overlay[data-category="ABOUT"] .door-tile { animation: doorFxJump 0.9s ease-in-out infinite; }
@@ -798,14 +798,14 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
 #door-overlay[data-category="CONTACT"] .door-tile { animation: doorFxVibrate 0.35s linear infinite; }
 #door-overlay[data-category="DONATE"] .door-tile { animation: doorFxBobbly 1.1s ease-in-out infinite; }
 
-@keyframes doorFxJump { 0%,100% { transform: var(--t, none) translateY(0); } 50% { transform: var(--t, none) translateY(-6px); } }
+@keyframes doorFxJump { 0%,100% { opacity:1; } 50% { opacity:.94; } }
 @keyframes doorFxHolo { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
 @keyframes doorFxGlitter { 0%,100% { filter: brightness(1.3) saturate(1.4); } 50% { filter: brightness(1.8) saturate(1.8) contrast(1.1); } }
 @keyframes doorFxTron { 0% { box-shadow: 0 0 0 0 rgba(0, 220, 255, 0.6); } 50% { box-shadow: 0 0 12px 2px rgba(0, 220, 255, 0.9); } 100% { box-shadow: 0 0 0 0 rgba(0, 220, 255, 0.6); } }
 @keyframes doorFxSonar { 0%,100% { opacity: 1; } 50% { opacity: 0.5; filter: hue-rotate(90deg) saturate(2) brightness(1.4); } }
-@keyframes doorFxSoundwave { 0%,100% { transform: var(--t, none) scaleY(1); } 50% { transform: var(--t, none) scaleY(1.08); } }
-@keyframes doorFxVibrate { 0%,100% { transform: var(--t, none) translate(0,0); } 25% { transform: var(--t, none) translate(-1px,1px); } 75% { transform: var(--t, none) translate(1px,-1px); } }
-@keyframes doorFxBobbly { 0%,100% { transform: var(--t, none) rotate(0deg) scale(1); } 25% { transform: var(--t, none) rotate(-2deg) scale(1.03); } 75% { transform: var(--t, none) rotate(2deg) scale(0.98); } }
+@keyframes doorFxSoundwave { 0%,100% { opacity:1; } 50% { opacity:.94; } }
+@keyframes doorFxVibrate { 0%,100% { filter:brightness(1); } 25% { filter:brightness(1.12); } 75% { filter:brightness(.96); } }
+@keyframes doorFxBobbly { 0%,100% { filter:brightness(1); } 25% { filter:brightness(1.10); } 75% { filter:brightness(.96); } }
 @media (prefers-reduced-motion: reduce) {
   #door-overlay .door-tile { animation: none !important; }
 }
@@ -948,6 +948,28 @@ body.site-mode { overflow-y: auto; overflow-x: clip; }
 body.site-mode #lhu-intro,
 body.site-mode #lhu-index-experience { display: none !important; }
 body.site-mode #site-shell { display: block; min-height: 100vh; min-height: 100dvh; }
+
+
+/* LHU visual polish layer */
+a, button, .btn, .glass, .welcome-card, .error-card, .lhu-image-frame, .sphere-category, .marquee-category {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease, transform 0.24s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.2s ease;
+}
+a:focus-visible, button:focus-visible, .btn:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn:hover, .glass:hover, .welcome-card:hover, .error-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.lhu-image-frame img { transition: transform 0.35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); }
+.lhu-image-frame:hover img { transform: scale(1.02); }
+@media (min-width: 768px) {
+  main#mainContent section { padding-inline: clamp(24px, 3vw, 48px); }
+}
+@media (min-width: 1280px) {
+  main#mainContent { padding-inline: clamp(48px, 5vw, 96px); }
+}
 </style>
 
 <style id="lhu-index-css">
@@ -1270,14 +1292,16 @@ body.intro-mode {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 6;
+  z-index: 100200;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s;
 }
 #heart-emojis.active, #rainbow-emojis.active {
-  opacity: 1;
-  visibility: visible;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 100200 !important;
 }
 #shmup-container { position: fixed; inset: 0; pointer-events: none; z-index: 4; display: none; }
 #rainbow-aura {
@@ -1286,9 +1310,9 @@ body.intro-mode {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: conic-gradient(from 0deg, #ff3030, #ffd52e, #40ff70, #30d8ff, #7655ff, #ff35b8, #ff3030);
-  opacity: 0.16; pointer-events: none; z-index: 3; display: none;
+  opacity: 0.16; pointer-events: none; z-index: 3; display: none !important;
 }
-#rainbow-aura.active { display: block; animation: rainbowAura 0.55s linear infinite; }
+#rainbow-aura.active { display: none !important; animation: none !important; }
 @keyframes rainbowAura {
   from { transform: translate(-50%, -50%) rotate(0deg) scale(0.82); }
   50%  { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); }
@@ -1303,9 +1327,9 @@ body.intro-mode {
 @keyframes fireLeft { 0% { transform: rotate(var(--angle)) translateX(-5vw) scaleX(0.2); opacity: 1; } 100% { transform: rotate(var(--angle)) translateX(-50vw) scaleX(1); opacity: 0; } }
 
 .fast-rise-emoji {
-  position: absolute; bottom: -15vh; left: var(--left);
+  position: absolute; bottom: 0; left: var(--left);
   font-size: var(--size); line-height: 1; opacity: 0;
-  animation: riseFast var(--dur) linear var(--delay) infinite;
+  animation: none !important;
   will-change: transform, opacity;
 }
 @keyframes riseFast {
@@ -1313,6 +1337,9 @@ body.intro-mode {
   15%  { opacity: 1; }
   85%  { opacity: 1; }
   100% { transform: translate3d(var(--drift), -120vh, 0) scale(1.15); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fast-rise-emoji { animation: riseFast 2.4s linear infinite !important; }
 }
 
  
@@ -4132,6 +4159,67 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
 }
 </style>
 <style id="lhu-heads-mode-fallback">#lhu-intro{display:none!important}</style>
+<style id="lhu-eleven-knob-v2">
+/* Minimal SVG Eleven knobs. Fixed square geometry avoids flexbox stretching. */
+#categoryMarqueeTrack .sphere-material-1 { --knob-accent:#ff382e; }
+#categoryMarqueeTrack .sphere-material-2 { --knob-accent:#ffd60a; }
+#categoryMarqueeTrack .sphere-material-3 { --knob-accent:#d8c9a8; }
+#categoryMarqueeTrack .sphere-material-4 { --knob-accent:#3aa0ff; }
+#categoryMarqueeTrack .sphere-material-5 { --knob-accent:#b28aff; }
+#categoryMarqueeTrack .sphere-material-6 { --knob-accent:#ff5fa2; }
+#categoryMarqueeTrack .sphere-material-7 { --knob-accent:#8fd34a; }
+#categoryMarqueeTrack .sphere-material-8 { --knob-accent:#ff9a42; }
+#categoryMarqueeTrack .marquee-planet { display:none !important; }
+#categoryMarqueeTrack .marquee-dial {
+  display:block !important; position:relative !important;
+  flex:0 0 28px !important; width:28px !important; min-width:28px !important; max-width:28px !important;
+  height:28px !important; min-height:28px !important; max-height:28px !important;
+  aspect-ratio:1 / 1 !important; padding:0 !important; margin:0 !important;
+  border:0 !important; border-radius:0 !important; background:none !important;
+  box-shadow:none !important; filter:none !important; overflow:visible !important;
+  line-height:0 !important; pointer-events:none !important;
+}
+#categoryMarqueeTrack .eleven-dial-svg {
+  display:block !important; flex:none !important; width:28px !important; height:28px !important;
+  min-width:28px !important; min-height:28px !important; max-width:none !important;
+  overflow:visible !important;
+}
+#categoryMarqueeTrack .eleven-outer { fill:none; stroke:var(--text-muted); stroke-width:1.25; }
+#categoryMarqueeTrack .eleven-inner { fill:none; stroke:var(--border-medium); stroke-width:1; }
+#categoryMarqueeTrack .eleven-zero,
+#categoryMarqueeTrack .eleven-eleven {
+  font-family:var(--font-mono); font-size:8px; font-weight:700; line-height:1;
+}
+#categoryMarqueeTrack .eleven-zero { fill:var(--text); }
+#categoryMarqueeTrack .eleven-eleven { fill:var(--knob-accent); }
+#categoryMarqueeTrack .eleven-orbit {
+  transform-box:view-box; transform-origin:16px 16px; transform:rotate(-90deg);
+  transform-box:view-box; transform-origin:50% 50%; transition:transform 550ms cubic-bezier(.33,1,.68,1) !important; will-change:transform;
+}
+#categoryMarqueeTrack .eleven-marker { fill:var(--knob-accent); }
+#categoryMarqueeTrack .marquee-category.is-spinning .eleven-orbit { transform:rotate(90deg); }
+#categoryMarqueeTrack .marquee-category:focus-visible {
+  outline:1px solid var(--knob-accent); outline-offset:3px; border-radius:5px;
+}
+@media (max-width:768px) {
+  #categoryMarqueeTrack .marquee-dial { flex-basis:28px !important; width:28px !important; height:28px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #categoryMarqueeTrack .eleven-orbit { transition-duration:550ms !important; }
+}
+/* Door panel has one transform owner and a guaranteed state transition. */
+#door-overlay .door-panel {
+  transition:transform 0.95s cubic-bezier(.85,0,.15,1) !important;
+  will-change:transform;
+}
+#door-overlay.closed .door-panel { transform:translate3d(0,0,0) !important; }
+#door-overlay.open .door-panel { transform:translate3d(0,120%,0) !important; }
+#door-overlay.open { pointer-events:none !important; }
+#door-overlay.closed { pointer-events:all !important; }
+@media (prefers-reduced-motion:reduce) {
+  #door-overlay .door-panel { transition-duration:0.95s !important; }
+}
+</style>
 </head>
 
 <body class="intro-mode">
@@ -4242,6 +4330,7 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
                 <button class="kobo-chip" data-mode="gold" type="button">GOLD</button>
                 <button class="kobo-chip" data-mode="chrome" type="button">CHROME</button>
                 <button class="kobo-chip" data-mode="glitch" type="button">GLITCH</button>
+                <button class="kobo-chip" data-mode="netrix" type="button">NETRIX</button>
                 <button class="kobo-chip" data-mode="normals" type="button">NORMALS</button>
               </div>
             </div>
@@ -4445,7 +4534,7 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
 </div>
 
 <div aria-label="Lightning Horn Unicorn Hauptseite" hidden="hidden" id="site-shell">
-  <div class="closed" data-category="ABOUT" id="door-overlay">
+  <div class="open" data-category="ABOUT" id="door-overlay">
     <div class="door-panel"></div>
   </div>
 
@@ -4598,7 +4687,10 @@ function drawBg(now = performance.now()) {
     }
     lastBackgroundFrameTime = now;
 
-    mctx.fillStyle = "#070708";
+    var _fill = "#070708";
+    if (window.__lhuIndexExperienceSuspended && currentBgIndex === 0) _fill = (window.LHU_STAGE_COLOR || "#070708");
+    else if (currentBgIndex === 2) _fill = "#1a1a1a";
+    mctx.fillStyle = _fill;
     mctx.fillRect(0, 0, W, H);
 
     if (window.isTrafficConePhase) {
@@ -5369,6 +5461,7 @@ function interruptWisdom() {
 }
 
 document.getElementById("heart-btn").onclick = () => {
+  
   interruptWisdom();
   if (!object || gagActive || rainbowActive) return;
 
@@ -5381,15 +5474,16 @@ document.getElementById("heart-btn").onclick = () => {
   const closePos = eye.clone().add(new THREE.Vector3(gagSize.x * 0.25, gagSize.y * 0.02, gagSize.z * 0.55 + gagSize.length() * 0.35));
   tweenCamera(closePos, eye, 650);
   document.getElementById("heart-emojis").classList.add("active");
+  
   const sndWolf = document.getElementById("snd-wolf");
   const sndRizz = document.getElementById("snd-rizz");
   
   
   sndWolf.currentTime = 0;
 
-  sndWolf.onerror = endGag;
-  sndWolf.play().catch(endGag);
-  sndWolf.onended = () => { sndRizz.currentTime = 0; sndRizz.play().catch(endGag); sndRizz.onended = endGag; };
+  sndWolf.onerror = null;
+  sndWolf.play().catch(() => {});
+  sndWolf.onended = () => { sndRizz.currentTime = 0; sndRizz.play().catch(() => {}); sndRizz.onended = endGag; };
   if (gagEndTimer !== null) clearTimeout(gagEndTimer);
   gagEndTimer = setTimeout(endGag, 9000);
 };
@@ -5478,9 +5572,6 @@ if (wisdomBtn) wisdomBtn.onclick = () => {
 
   if (availableWisdomIndices.length === 0) {
     availableWisdomIndices = activeWisdom.map((_, index) => index);
-    wisdomCounterEl.style.background = "#fff";
-    wisdomCounterEl.style.color = "#000";
-    setTimeout(() => { wisdomCounterEl.style.background = "#ff4b3e"; wisdomCounterEl.style.color = "#fff"; }, 300);
   }
 
   const randomIndexWithinAvailable = Math.floor(Math.random() * availableWisdomIndices.length);
@@ -5544,20 +5635,39 @@ if (wisdomBtn) wisdomBtn.onclick = () => {
 
 function spawnEmojis(containerId, char, count, sizeBase, sizeVar) {
   const container = document.getElementById(containerId);
+  if (!container) return;
+  const columns = Math.max(10, Math.ceil(count / 4));
+  const items = [];
   for (let i = 0; i < count; i++) {
     const e = document.createElement("span");
     e.className = "fast-rise-emoji";
     e.textContent = char;
-    e.style.setProperty("--left", `${Math.random() * 100}%`);
+    const col = i % columns;
+    const row = Math.floor(i / columns);
+    const cell = 100 / columns;
+    const left = col * cell + cell * 0.5 + (row % 2 ? cell * 0.18 : -cell * 0.18);
+    e.style.setProperty("--left", `${Math.max(1, Math.min(99, left))}%`);
     e.style.setProperty("--size", `${sizeBase + Math.random() * sizeVar}px`);
-    e.style.setProperty("--dur", `${1.6 + Math.random() * 1.1}s`);
-    e.style.setProperty("--delay", `${-Math.random() * 2}s`);
-    e.style.setProperty("--drift", `${(Math.random() - 0.5) * 60}px`);
     container.appendChild(e);
+    items.push({ el: e, y: -10 + (i / count) * 120 + (Math.random() - 0.5) * 6, speed: 0.8 + Math.random() * 0.7 });
   }
+  function tick() {
+    if (container.classList.contains("active")) {
+      
+      const px = Math.max(6, (window.innerHeight || 800) / 100);
+      items.forEach(item => {
+        item.y += item.speed;
+        if (item.y > 110) item.y = -10;
+        item.el.style.bottom = `${item.y * px}px`;
+        item.el.style.opacity = item.y < 0 ? "0" : "1";
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
-spawnEmojis("heart-emojis", "❤️", 28, 52, 34);
-spawnEmojis("rainbow-emojis", "🌈", 36, 28, 18);
+spawnEmojis("heart-emojis", "❤️", 64, 44, 26);
+spawnEmojis("rainbow-emojis", "🌈", 80, 22, 12);
 
 const selectEl = document.getElementById("head-select");
 MODELS.forEach(m => {
@@ -5768,6 +5878,7 @@ function animate(now = performance.now()) {
 let indexExperienceSuspended = false;
 window.__lhuSetIndexExperienceSuspended = function(suspended) {
   indexExperienceSuspended = Boolean(suspended);
+  window.__lhuIndexExperienceSuspended = indexExperienceSuspended;
   if (indexExperienceSuspended) {
     if (indexAnimationFrame !== null) {
       cancelAnimationFrame(indexAnimationFrame);
@@ -5998,10 +6109,17 @@ window.addEventListener("resize", () => {
     kCustomMaterials.forEach(material => {
       if (material.userData?.koboFxTimeUniform) material.userData.koboFxTimeUniform.value = time;
       if (material.uniforms?.uTime) material.uniforms.uTime.value = time;
+      if (material.userData?.koboNetrixTexture) {
+        const tex = material.userData.koboNetrixTexture;
+        tex.offset.y = (tex.offset.y + 0.0018) % 1;
+        tex.needsUpdate = true;
+      }
     });
   };
   let kCurrentUrl = "";
   let kLastBackdrop = "matrix7";
+  let kNetrixTexture = null;
+  let kNetrixTextureVersion = 0;
   let kBackdropTexture = null;
   
 
@@ -6566,6 +6684,40 @@ float lhuStoneNoise(vec3 p) {
     return kChromeEnvironment;
   }
 
+  function createKoboNetrixMaterial(sourceMaterial) {
+    
+    if (!kNetrixTexture || kNetrixTextureVersion !== 5) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512; canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "bold 16px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (let col = 0; col < 24; col++) {
+        for (let row = 0; row < 48; row++) {
+          if (Math.random() < 0.5) {
+            const isWhite = Math.random() < 0.25;
+            ctx.fillStyle = isWhite ? "rgba(255, 255, 255, " + (0.8 + Math.random() * 0.2).toFixed(2) + ")" : "rgba(255, 0, 0, " + (0.75 + Math.random() * 0.25).toFixed(2) + ")";
+            ctx.fillText(String(Math.random() < 0.5 ? 0 : 1), col * (512/24) + (512/24)/2, row * (512/48) + (512/48)/2);
+          }
+        }
+      }
+      kNetrixTexture = new THREE.CanvasTexture(canvas);
+      kNetrixTexture.wrapS = THREE.RepeatWrapping;
+      kNetrixTexture.wrapT = THREE.RepeatWrapping;
+      kNetrixTexture.repeat.set(1, 2);
+      kNetrixTexture.flipY = false;
+      kNetrixTexture.needsUpdate = true;
+      kNetrixTextureVersion = 5;
+    }
+    const material = new THREE.MeshBasicMaterial({ map: kNetrixTexture, color: 0xffffff });
+    material.dithering = kDither;
+    if (kJitterAmount > 0 || kVertexSnap) attachKoboVertexJitter(material);
+    material.userData.koboNetrixTexture = kNetrixTexture;
+    kCustomMaterials.push(material);
+    
+    return material;
+  }
+
   function makeKoboPresetMaterial(mode, sourceMaterial) {
     let material = null;
     if (mode === "holo" || mode === "glitch") {
@@ -6591,6 +6743,8 @@ float lhuStoneNoise(vec3 p) {
       });
     } else if (mode === "normals") {
       material = new THREE.MeshNormalMaterial({ flatShading: kVertexSnap, side: THREE.DoubleSide });
+    } else if (mode === "netrix") {
+      return createKoboNetrixMaterial(sourceMaterial);
     }
     if (material) {
       material.dithering = kDither;
@@ -6601,7 +6755,8 @@ float lhuStoneNoise(vec3 p) {
   }
 
   function applyKoboShaderMode(mode) {
-    const validModes = ["texture", "xray", "solid", "wire", "holo", "granite", "gold", "chrome", "glitch", "normals"];
+    
+    const validModes = ["texture", "xray", "solid", "wire", "holo", "granite", "gold", "chrome", "glitch", "netrix", "normals"];
     if (!validModes.includes(mode)) return;
     kShaderMode = mode;
     if (mode !== "xray" && kQuickXrayActive) {
@@ -6621,6 +6776,7 @@ float lhuStoneNoise(vec3 p) {
     disposeKoboCustomMaterials();
     kModel.traverse(child => {
       if (!child.isMesh) return;
+      // Netrix applied to all meshes.
       const original = kOriginalStates.get(child);
       if (!original) return;
       const sourceList = Array.isArray(original.material) ? original.material : [original.material];
@@ -8107,6 +8263,14 @@ function applyEditorialLayout(category) {
 
     if (door) {
       door.setAttribute('data-category', cat);
+      // The shell may have been display:none. Re-establish and flush the
+      // off-screen open state before closing, otherwise the first transition
+      // can be skipped because the browser only sees the final class.
+      if (!door.classList.contains('open')) {
+        door.classList.remove('closed');
+        door.classList.add('open');
+      }
+      void door.offsetHeight;
       door.classList.remove('open');
       door.classList.add('closed');
     }
@@ -8114,12 +8278,12 @@ function applyEditorialLayout(category) {
     document.querySelectorAll('.sphere-category, .marquee-category').forEach(item => {
       const isActive = item.getAttribute('data-cat') === cat;
       item.classList.toggle('active', isActive);
+      item.classList.toggle('is-spinning', isActive);
       item.setAttribute('aria-current', isActive ? 'page' : 'false');
       item.closest('.sphere-option')?.classList.toggle('is-active', isActive);
     });
 
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const transitionDelay = door && !reduceMotion ? 1150 : 0;
+    const transitionDelay = door ? 1000 : 0;
     categoryTransitionTimer = window.setTimeout(() => {
       if (loadToken !== categoryLoadToken) return;
       // The clean route is resolved by 404.html to the corresponding
@@ -8139,9 +8303,11 @@ function applyEditorialLayout(category) {
       item.className = `marquee-category sphere-material-${index + 1}`;
       item.dataset.cat = cat;
       item.setAttribute('aria-label', `${cat}: ${uiLanguage === 'de' ? 'Kategorie öffnen' : 'Open category'}`);
-      const dot = document.createElement('span'); dot.className = 'marquee-planet';
+      const dial = document.createElement('span'); dial.className = 'marquee-dial';
+      dial.setAttribute('aria-hidden', 'true');
+      dial.innerHTML = '<svg class="eleven-dial-svg" viewBox="0 0 32 32" aria-hidden="true"><circle class="eleven-outer" cx="16" cy="16" r="14.6"/><circle class="eleven-inner" cx="16" cy="16" r="8.3"/><text class="eleven-zero" x="1.5" y="19.1">0</text><text class="eleven-eleven" x="30.5" y="19.1" text-anchor="end">11</text><g class="eleven-orbit"><circle class="eleven-marker" cx="16" cy="7.7" r="1.7"/></g></svg>';
       const label = document.createElement('span'); label.className = 'marquee-label'; label.textContent = cat;
-      item.append(dot, label);
+      item.append(dial, label);
       return item;
     };
     if (marqueeTrack) {
@@ -8175,6 +8341,7 @@ function applyEditorialLayout(category) {
       marqueeTrack?.querySelectorAll('.marquee-category').forEach(button => {
         const active = button.dataset.cat === currentCategory;
         button.classList.toggle('active', active);
+        button.classList.toggle('is-spinning', active);
         if (!button.closest('.marquee-group')?.hasAttribute('aria-hidden')) {
           button.setAttribute('aria-current', active ? 'page' : 'false');
         }
@@ -8235,10 +8402,17 @@ function applyEditorialLayout(category) {
       else if (!categoryTicker.classList.contains('is-collapsed')) marqueeAnimation.play();
     };
     if (marqueeTrack && categoryTicker) {
+      let marqueeNavigationPending = false;
       marqueeTrack.addEventListener('click', (event) => {
         if (marqueeDragged) { event.preventDefault(); event.stopPropagation(); marqueeDragged = false; return; }
         const item = event.target.closest('.marquee-category');
-        if (item && marqueeTrack.contains(item)) triggerCategoryChange(item.dataset.cat);
+        if (!item || !marqueeTrack.contains(item) || marqueeNavigationPending) return;
+        marqueeNavigationPending = true;
+        marqueeAnimation?.pause();
+        item.classList.add('is-spinning');
+        item.setAttribute('aria-busy', 'true');
+        // triggerCategoryChange starts the door close and knob rotation together.
+        triggerCategoryChange(item.dataset.cat);
       });
       categoryTicker.addEventListener('pointerenter', (event) => {
         marqueeHover = true;
@@ -8326,6 +8500,8 @@ function loop(time) {
       wobbleTime += dt * 0.001;
       let tx = 0, ty = 0, rot = 0, rotY = 0, sx = 1, sy = 1, skx = 0, filter = 'none', t = 0;
       switch (currentCategory) {
+        case 'ABOUT':
+          t = wobbleTime * Math.PI * 2 / 0.9; ty = -Math.abs(Math.sin(t)) * 6; break;
         case 'VHS MULTIVERSE':
           t = wobbleTime * Math.PI * 2 / 0.6; skx = Math.sin(t) * -8;
           sx = 1 + Math.sin(t * 2) * 0.03; sy = 1 + Math.cos(t * 2) * 0.03;

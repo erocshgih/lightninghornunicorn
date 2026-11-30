@@ -104,10 +104,10 @@ a { color: inherit; text-decoration: none; }
   --dynamic-hue:     0deg;
   --bg-glow:         rgba(224, 72, 54, 0.05);
 
-  --shadow-sm:       0 1px 2px rgba(20, 20, 19, 0.04);
-  --shadow-md:       0 8px 24px rgba(20, 20, 19, 0.06);
-  --shadow-lg:       0 20px 48px rgba(20, 20, 19, 0.12);
-  --shadow-pixel:    0 8px 28px rgba(20, 20, 19, 0.07);
+  --shadow-sm:       0 1px 3px rgba(20, 20, 19, 0.05);
+  --shadow-md:       0 10px 30px rgba(20, 20, 19, 0.08);
+  --shadow-lg:       0 24px 56px rgba(20, 20, 19, 0.14);
+  --shadow-pixel:    0 10px 32px rgba(20, 20, 19, 0.08);
 
    
   --font-sans:       -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -122,13 +122,13 @@ a { color: inherit; text-decoration: none; }
   --fs-lg:           clamp(1.25rem, 2.2vw + 0.55rem, 1.65rem);
   --fs-xl:           clamp(1.5rem, 3vw + 0.65rem, 2.25rem);
   --fs-2xl:          clamp(1.85rem, 4vw + 0.75rem, 3rem);
-  --fs-body-content: clamp(1rem, 0.6vw + 0.85rem, 1.15rem);
+  --fs-body-content: clamp(1.02rem, 0.5vw + 0.9rem, 1.2rem);
 
   --space-xs:        clamp(6px, 1.5vw, 10px);
   --space-sm:        clamp(12px, 2.5vw, 20px);
-  --space-md:        clamp(20px, 4vw, 32px);
-  --space-lg:        clamp(32px, 6vw, 56px);
-  --space-xl:        clamp(48px, 8vw, 88px);
+  --space-md:        clamp(22px, 3.5vw, 36px);
+  --space-lg:        clamp(36px, 5.5vw, 64px);
+  --space-xl:        clamp(56px, 7vw, 96px);
 
   --radius-sm:       8px;
   --radius:          14px;
@@ -149,8 +149,8 @@ html[data-theme="dark"] {
   --strip-fade:    rgba(22, 22, 26, 1); --strip-fade-end: rgba(22, 22, 26, 0);
   --dot:           #3a3a40; --dot-active: #ff6b4a;
   --bg-glow:       rgba(255, 107, 74, 0.05);
-  --shadow-md:     0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg:     0 20px 48px rgba(0, 0, 0, 0.55);
+  --shadow-md:     0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg:     0 24px 56px rgba(0, 0, 0, 0.6);
 }
 html[data-theme="mono-gray"] {
   --bg: #111111; --bg-solid: #1a1a1a; --bg-elevated: #1a1a1a;
@@ -474,7 +474,36 @@ main#mainContent :is(a, button, [tabindex]):focus-visible {
 .marquee-category.sphere-material-6 {--planet-hi:#ffaaa5;--planet-mid:#d8242c;--planet-low:#4b0710}
 .marquee-category.sphere-material-7 {--planet-hi:#d7f5a0;--planet-mid:#75a52c;--planet-low:#263c0b}
 .marquee-category.sphere-material-8 {--planet-hi:#ffd0a1;--planet-mid:#bd6a26;--planet-low:#4a220b}
-@media(max-width:768px) { .nav-toolbar-row{gap:5px;padding-inline:5px}.duck-crt.category-marquee{height:38px}.marquee-planet{width:25px;height:25px;flex-basis:25px}.marquee-category{font-size:10px;gap:6px} }
+
+/* Eleven Knob replaces the marquee sphere. Each category keeps its sphere colour. */
+#categoryMarqueeTrack .sphere-material-1 { --knob-accent:#ff382e; }
+#categoryMarqueeTrack .sphere-material-2 { --knob-accent:#ffd60a; }
+#categoryMarqueeTrack .sphere-material-3 { --knob-accent:#d8c9a8; }
+#categoryMarqueeTrack .sphere-material-4 { --knob-accent:#3aa0ff; }
+#categoryMarqueeTrack .sphere-material-5 { --knob-accent:#b28aff; }
+#categoryMarqueeTrack .sphere-material-6 { --knob-accent:#ff5fa2; }
+#categoryMarqueeTrack .sphere-material-7 { --knob-accent:#8fd34a; }
+#categoryMarqueeTrack .sphere-material-8 { --knob-accent:#ff9a42; }
+.marquee-dial {
+  position:relative; display:block; width:30px; height:30px; flex:0 0 30px;
+  border-radius:50%; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; outline:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+.marquee-dial .dial-circle { position:absolute; inset:0; border-radius:50%; pointer-events:none; }
+.marquee-dial .dial-outer { border:1.5px solid rgba(235,235,235,.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.04); }
+.marquee-dial .dial-inner { inset:5px; border:1px solid rgba(235,235,235,.24); }
+.marquee-dial .dial-label { position:absolute; top:58%; z-index:2; font:800 8px/1 var(--font-mono); letter-spacing:-.04em; pointer-events:none; text-shadow:0 1px 3px #090909; }
+.marquee-dial .dial-zero { left:2px; color:rgba(244,241,235,.95); }
+.marquee-dial .dial-eleven { right:2px; color:var(--knob-accent); }
+.marquee-dial .dial-marker {
+  position:absolute; z-index:3; width:4px; height:4px; border-radius:50%;
+  background:var(--knob-accent); transform:translate(-50%,-50%); left:5px; top:50%; pointer-events:none;
+  box-shadow:0 0 6px var(--knob-accent),0 0 12px color-mix(in srgb,var(--knob-accent) 50%,transparent);
+  will-change:left,top;
+}
+.marquee-dial:focus-visible .dial-outer { box-shadow:0 0 0 3px color-mix(in srgb,var(--knob-accent) 40%,transparent); }
+@media(max-width:768px) { .nav-toolbar-row{gap:5px;padding-inline:5px}.duck-crt.category-marquee{height:38px}.marquee-planet{width:25px;height:25px;flex-basis:25px}.marquee-dial{width:25px;height:25px;flex-basis:25px}.marquee-category{font-size:10px;gap:6px} }
 
 @media (max-width: 380px) {
   .duck-crt:not(.category-marquee) { height: 32px; padding-inline: 3px; }
@@ -766,7 +795,7 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
 #door-overlay.closed { pointer-events: all; }
 #door-overlay .door-panel {
   position: absolute; inset: 0;
-  transition: transform 1.15s cubic-bezier(0.85, 0, 0.15, 1) !important;
+  transition: transform 0.95s cubic-bezier(0.85, 0, 0.15, 1) !important;
   will-change: transform;
   backface-visibility: hidden;
   background-color: var(--door-bg);
@@ -786,7 +815,7 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
   .door-tile:nth-child(n+9) { display: none; }
 }
 #door-overlay.closed .door-panel { transform: translate3d(0, 0%, 0); }
-#door-overlay.open .door-panel   { transform: translate3d(0, -120%, 0); }
+#door-overlay.open .door-panel   { transform: translate3d(0, 120%, 0); }
 
 /* Per-category pixel-art head effects on door tiles */
 #door-overlay[data-category="ABOUT"] .door-tile { animation: doorFxJump 0.9s ease-in-out infinite; }
@@ -798,14 +827,14 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
 #door-overlay[data-category="CONTACT"] .door-tile { animation: doorFxVibrate 0.35s linear infinite; }
 #door-overlay[data-category="DONATE"] .door-tile { animation: doorFxBobbly 1.1s ease-in-out infinite; }
 
-@keyframes doorFxJump { 0%,100% { transform: var(--t, none) translateY(0); } 50% { transform: var(--t, none) translateY(-6px); } }
+@keyframes doorFxJump { 0%,100% { opacity:1; } 50% { opacity:.94; } }
 @keyframes doorFxHolo { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
 @keyframes doorFxGlitter { 0%,100% { filter: brightness(1.3) saturate(1.4); } 50% { filter: brightness(1.8) saturate(1.8) contrast(1.1); } }
 @keyframes doorFxTron { 0% { box-shadow: 0 0 0 0 rgba(0, 220, 255, 0.6); } 50% { box-shadow: 0 0 12px 2px rgba(0, 220, 255, 0.9); } 100% { box-shadow: 0 0 0 0 rgba(0, 220, 255, 0.6); } }
 @keyframes doorFxSonar { 0%,100% { opacity: 1; } 50% { opacity: 0.5; filter: hue-rotate(90deg) saturate(2) brightness(1.4); } }
-@keyframes doorFxSoundwave { 0%,100% { transform: var(--t, none) scaleY(1); } 50% { transform: var(--t, none) scaleY(1.08); } }
-@keyframes doorFxVibrate { 0%,100% { transform: var(--t, none) translate(0,0); } 25% { transform: var(--t, none) translate(-1px,1px); } 75% { transform: var(--t, none) translate(1px,-1px); } }
-@keyframes doorFxBobbly { 0%,100% { transform: var(--t, none) rotate(0deg) scale(1); } 25% { transform: var(--t, none) rotate(-2deg) scale(1.03); } 75% { transform: var(--t, none) rotate(2deg) scale(0.98); } }
+@keyframes doorFxSoundwave { 0%,100% { opacity:1; } 50% { opacity:.94; } }
+@keyframes doorFxVibrate { 0%,100% { filter:brightness(1); } 25% { filter:brightness(1.12); } 75% { filter:brightness(.96); } }
+@keyframes doorFxBobbly { 0%,100% { filter:brightness(1); } 25% { filter:brightness(1.10); } 75% { filter:brightness(.96); } }
 @media (prefers-reduced-motion: reduce) {
   #door-overlay .door-tile { animation: none !important; }
 }
@@ -948,6 +977,28 @@ body.site-mode { overflow-y: auto; overflow-x: clip; }
 body.site-mode #lhu-intro,
 body.site-mode #lhu-index-experience { display: none !important; }
 body.site-mode #site-shell { display: block; min-height: 100vh; min-height: 100dvh; }
+
+
+/* LHU visual polish layer */
+a, button, .btn, .glass, .welcome-card, .error-card, .lhu-image-frame, .sphere-category, .marquee-category {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease, transform 0.24s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.2s ease;
+}
+a:focus-visible, button:focus-visible, .btn:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn:hover, .glass:hover, .welcome-card:hover, .error-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.lhu-image-frame img { transition: transform 0.35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); }
+.lhu-image-frame:hover img { transform: scale(1.02); }
+@media (min-width: 768px) {
+  main#mainContent section { padding-inline: clamp(24px, 3vw, 48px); }
+}
+@media (min-width: 1280px) {
+  main#mainContent { padding-inline: clamp(48px, 5vw, 96px); }
+}
 </style>
 
 <style id="lhu-index-css">
@@ -4132,6 +4183,67 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
 }
 </style>
 <style id="lhu-intro-mode-fallback">#lhu-index-experience{display:none!important}</style>
+<style id="lhu-eleven-knob-v2">
+/* Minimal SVG Eleven knobs. Fixed square geometry avoids flexbox stretching. */
+#categoryMarqueeTrack .sphere-material-1 { --knob-accent:#ff382e; }
+#categoryMarqueeTrack .sphere-material-2 { --knob-accent:#ffd60a; }
+#categoryMarqueeTrack .sphere-material-3 { --knob-accent:#d8c9a8; }
+#categoryMarqueeTrack .sphere-material-4 { --knob-accent:#3aa0ff; }
+#categoryMarqueeTrack .sphere-material-5 { --knob-accent:#b28aff; }
+#categoryMarqueeTrack .sphere-material-6 { --knob-accent:#ff5fa2; }
+#categoryMarqueeTrack .sphere-material-7 { --knob-accent:#8fd34a; }
+#categoryMarqueeTrack .sphere-material-8 { --knob-accent:#ff9a42; }
+#categoryMarqueeTrack .marquee-planet { display:none !important; }
+#categoryMarqueeTrack .marquee-dial {
+  display:block !important; position:relative !important;
+  flex:0 0 28px !important; width:28px !important; min-width:28px !important; max-width:28px !important;
+  height:28px !important; min-height:28px !important; max-height:28px !important;
+  aspect-ratio:1 / 1 !important; padding:0 !important; margin:0 !important;
+  border:0 !important; border-radius:0 !important; background:none !important;
+  box-shadow:none !important; filter:none !important; overflow:visible !important;
+  line-height:0 !important; pointer-events:none !important;
+}
+#categoryMarqueeTrack .eleven-dial-svg {
+  display:block !important; flex:none !important; width:28px !important; height:28px !important;
+  min-width:28px !important; min-height:28px !important; max-width:none !important;
+  overflow:visible !important;
+}
+#categoryMarqueeTrack .eleven-outer { fill:none; stroke:var(--text-muted); stroke-width:1.25; }
+#categoryMarqueeTrack .eleven-inner { fill:none; stroke:var(--border-medium); stroke-width:1; }
+#categoryMarqueeTrack .eleven-zero,
+#categoryMarqueeTrack .eleven-eleven {
+  font-family:var(--font-mono); font-size:8px; font-weight:700; line-height:1;
+}
+#categoryMarqueeTrack .eleven-zero { fill:var(--text); }
+#categoryMarqueeTrack .eleven-eleven { fill:var(--knob-accent); }
+#categoryMarqueeTrack .eleven-orbit {
+  transform-box:view-box; transform-origin:16px 16px; transform:rotate(-90deg);
+  transform-box:view-box; transform-origin:50% 50%; transition:transform 550ms cubic-bezier(.33,1,.68,1) !important; will-change:transform;
+}
+#categoryMarqueeTrack .eleven-marker { fill:var(--knob-accent); }
+#categoryMarqueeTrack .marquee-category.is-spinning .eleven-orbit { transform:rotate(90deg); }
+#categoryMarqueeTrack .marquee-category:focus-visible {
+  outline:1px solid var(--knob-accent); outline-offset:3px; border-radius:5px;
+}
+@media (max-width:768px) {
+  #categoryMarqueeTrack .marquee-dial { flex-basis:28px !important; width:28px !important; height:28px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #categoryMarqueeTrack .eleven-orbit { transition-duration:550ms !important; }
+}
+/* Door panel has one transform owner and a guaranteed state transition. */
+#door-overlay .door-panel {
+  transition:transform 0.95s cubic-bezier(.85,0,.15,1) !important;
+  will-change:transform;
+}
+#door-overlay.closed .door-panel { transform:translate3d(0,0,0) !important; }
+#door-overlay.open .door-panel { transform:translate3d(0,120%,0) !important; }
+#door-overlay.open { pointer-events:none !important; }
+#door-overlay.closed { pointer-events:all !important; }
+@media (prefers-reduced-motion:reduce) {
+  #door-overlay .door-panel { transition-duration:0.95s !important; }
+}
+</style>
 </head>
 
 <body class="intro-mode">
@@ -4445,7 +4557,7 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
 </div>
 
 <div aria-label="Lightning Horn Unicorn Hauptseite" hidden="hidden" id="site-shell">
-  <div class="closed" data-category="ABOUT" id="door-overlay">
+  <div class="open" data-category="ABOUT" id="door-overlay">
     <div class="door-panel"></div>
   </div>
 
@@ -6268,6 +6380,14 @@ function applyEditorialLayout(category) {
 
     if (door) {
       door.setAttribute('data-category', cat);
+      // The shell may have been display:none. Re-establish and flush the
+      // off-screen open state before closing, otherwise the first transition
+      // can be skipped because the browser only sees the final class.
+      if (!door.classList.contains('open')) {
+        door.classList.remove('closed');
+        door.classList.add('open');
+      }
+      void door.offsetHeight;
       door.classList.remove('open');
       door.classList.add('closed');
     }
@@ -6275,12 +6395,12 @@ function applyEditorialLayout(category) {
     document.querySelectorAll('.sphere-category, .marquee-category').forEach(item => {
       const isActive = item.getAttribute('data-cat') === cat;
       item.classList.toggle('active', isActive);
+      item.classList.toggle('is-spinning', isActive);
       item.setAttribute('aria-current', isActive ? 'page' : 'false');
       item.closest('.sphere-option')?.classList.toggle('is-active', isActive);
     });
 
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const transitionDelay = door && !reduceMotion ? 1150 : 0;
+    const transitionDelay = door ? 1000 : 0;
     categoryTransitionTimer = window.setTimeout(() => {
       if (loadToken !== categoryLoadToken) return;
       // The clean route is resolved by 404.html to the corresponding
@@ -6300,9 +6420,12 @@ function applyEditorialLayout(category) {
       item.className = `marquee-category sphere-material-${index + 1}`;
       item.dataset.cat = cat;
       item.setAttribute('aria-label', `${cat}: ${uiLanguage === 'de' ? 'Kategorie öffnen' : 'Open category'}`);
-      const dot = document.createElement('span'); dot.className = 'marquee-planet';
+      const dial = document.createElement('span');
+      dial.className = 'marquee-dial';
+      dial.setAttribute('aria-hidden', 'true');
+      dial.innerHTML = '<svg class="eleven-dial-svg" viewBox="0 0 32 32" aria-hidden="true"><circle class="eleven-outer" cx="16" cy="16" r="14.6"/><circle class="eleven-inner" cx="16" cy="16" r="8.3"/><text class="eleven-zero" x="1.5" y="19.1">0</text><text class="eleven-eleven" x="30.5" y="19.1" text-anchor="end">11</text><g class="eleven-orbit"><circle class="eleven-marker" cx="16" cy="7.7" r="1.7"/></g></svg>';
       const label = document.createElement('span'); label.className = 'marquee-label'; label.textContent = cat;
-      item.append(dot, label);
+      item.append(dial, label);
       return item;
     };
     if (marqueeTrack) {
@@ -6310,8 +6433,6 @@ function applyEditorialLayout(category) {
       firstGroup.className = 'marquee-group';
       CATS.forEach((cat, index) => firstGroup.appendChild(makeMarqueeItem(cat, index)));
       marqueeTrack.replaceChildren(firstGroup);
-      // Clicks are handled by the single drag-aware listener further below.
-      // A second listener here used to double-trigger every navigation.
     }
 
     // Seamless, pointer-influenced planet marquee. Each repeated group has the exact
@@ -6336,6 +6457,7 @@ function applyEditorialLayout(category) {
       marqueeTrack?.querySelectorAll('.marquee-category').forEach(button => {
         const active = button.dataset.cat === currentCategory;
         button.classList.toggle('active', active);
+        button.classList.toggle('is-spinning', active);
         if (!button.closest('.marquee-group')?.hasAttribute('aria-hidden')) {
           button.setAttribute('aria-current', active ? 'page' : 'false');
         }
@@ -6396,10 +6518,17 @@ function applyEditorialLayout(category) {
       else if (!categoryTicker.classList.contains('is-collapsed')) marqueeAnimation.play();
     };
     if (marqueeTrack && categoryTicker) {
+      let marqueeNavigationPending = false;
       marqueeTrack.addEventListener('click', (event) => {
         if (marqueeDragged) { event.preventDefault(); event.stopPropagation(); marqueeDragged = false; return; }
         const item = event.target.closest('.marquee-category');
-        if (item && marqueeTrack.contains(item)) triggerCategoryChange(item.dataset.cat);
+        if (!item || !marqueeTrack.contains(item) || marqueeNavigationPending) return;
+        marqueeNavigationPending = true;
+        marqueeAnimation?.pause();
+        item.classList.add('is-spinning');
+        item.setAttribute('aria-busy', 'true');
+        // triggerCategoryChange starts the door close and knob rotation together.
+        triggerCategoryChange(item.dataset.cat);
       });
       categoryTicker.addEventListener('pointerenter', (event) => {
         marqueeHover = true;
@@ -6487,6 +6616,8 @@ function loop(time) {
       wobbleTime += dt * 0.001;
       let tx = 0, ty = 0, rot = 0, rotY = 0, sx = 1, sy = 1, skx = 0, filter = 'none', t = 0;
       switch (currentCategory) {
+        case 'ABOUT':
+          t = wobbleTime * Math.PI * 2 / 0.9; ty = -Math.abs(Math.sin(t)) * 6; break;
         case 'VHS MULTIVERSE':
           t = wobbleTime * Math.PI * 2 / 0.6; skx = Math.sin(t) * -8;
           sx = 1 + Math.sin(t * 2) * 0.03; sy = 1 + Math.cos(t * 2) * 0.03;

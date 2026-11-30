@@ -112,10 +112,10 @@ a { color: inherit; text-decoration: none; }
   --dynamic-hue:     0deg;
   --bg-glow:         rgba(224, 72, 54, 0.05);
 
-  --shadow-sm:       0 1px 2px rgba(20, 20, 19, 0.04);
-  --shadow-md:       0 8px 24px rgba(20, 20, 19, 0.06);
-  --shadow-lg:       0 20px 48px rgba(20, 20, 19, 0.12);
-  --shadow-pixel:    0 8px 28px rgba(20, 20, 19, 0.07);
+  --shadow-sm:       0 1px 3px rgba(20, 20, 19, 0.05);
+  --shadow-md:       0 10px 30px rgba(20, 20, 19, 0.08);
+  --shadow-lg:       0 24px 56px rgba(20, 20, 19, 0.14);
+  --shadow-pixel:    0 10px 32px rgba(20, 20, 19, 0.08);
 
    
   --font-sans:       -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -130,13 +130,13 @@ a { color: inherit; text-decoration: none; }
   --fs-lg:           clamp(1.25rem, 2.2vw + 0.55rem, 1.65rem);
   --fs-xl:           clamp(1.5rem, 3vw + 0.65rem, 2.25rem);
   --fs-2xl:          clamp(1.85rem, 4vw + 0.75rem, 3rem);
-  --fs-body-content: clamp(1rem, 0.6vw + 0.85rem, 1.15rem);
+  --fs-body-content: clamp(1.02rem, 0.5vw + 0.9rem, 1.2rem);
 
   --space-xs:        clamp(6px, 1.5vw, 10px);
   --space-sm:        clamp(12px, 2.5vw, 20px);
-  --space-md:        clamp(20px, 4vw, 32px);
-  --space-lg:        clamp(32px, 6vw, 56px);
-  --space-xl:        clamp(48px, 8vw, 88px);
+  --space-md:        clamp(22px, 3.5vw, 36px);
+  --space-lg:        clamp(36px, 5.5vw, 64px);
+  --space-xl:        clamp(56px, 7vw, 96px);
 
   --radius-sm:       8px;
   --radius:          14px;
@@ -157,8 +157,8 @@ html[data-theme="dark"] {
   --strip-fade:    rgba(22, 22, 26, 1); --strip-fade-end: rgba(22, 22, 26, 0);
   --dot:           #3a3a40; --dot-active: #ff6b4a;
   --bg-glow:       rgba(255, 107, 74, 0.05);
-  --shadow-md:     0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg:     0 20px 48px rgba(0, 0, 0, 0.55);
+  --shadow-md:     0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg:     0 24px 56px rgba(0, 0, 0, 0.6);
 }
 html[data-theme="mono-gray"] {
   --bg: #111111; --bg-solid: #1a1a1a; --bg-elevated: #1a1a1a;
@@ -482,6 +482,37 @@ main#mainContent :is(a, button, [tabindex]):focus-visible {
 .marquee-category.sphere-material-6 {--planet-hi:#ffaaa5;--planet-mid:#d8242c;--planet-low:#4b0710}
 .marquee-category.sphere-material-7 {--planet-hi:#d7f5a0;--planet-mid:#75a52c;--planet-low:#263c0b}
 .marquee-category.sphere-material-8 {--planet-hi:#ffd0a1;--planet-mid:#bd6a26;--planet-low:#4a220b}
+
+
+/* Eleven Knob replaces the marquee sphere. Each category keeps its sphere colour. */
+#categoryMarqueeTrack .sphere-material-1 { --knob-accent:#ff382e; }
+#categoryMarqueeTrack .sphere-material-2 { --knob-accent:#ffd60a; }
+#categoryMarqueeTrack .sphere-material-3 { --knob-accent:#d8c9a8; }
+#categoryMarqueeTrack .sphere-material-4 { --knob-accent:#3aa0ff; }
+#categoryMarqueeTrack .sphere-material-5 { --knob-accent:#b28aff; }
+#categoryMarqueeTrack .sphere-material-6 { --knob-accent:#ff5fa2; }
+#categoryMarqueeTrack .sphere-material-7 { --knob-accent:#8fd34a; }
+#categoryMarqueeTrack .sphere-material-8 { --knob-accent:#ff9a42; }
+.marquee-dial {
+  position:relative; display:block; width:30px; height:30px; flex:0 0 30px;
+  border-radius:50%; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; outline:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+.marquee-dial .dial-circle { position:absolute; inset:0; border-radius:50%; pointer-events:none; }
+.marquee-dial .dial-outer { border:1.5px solid rgba(235,235,235,.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.04); }
+.marquee-dial .dial-inner { inset:5px; border:1px solid rgba(235,235,235,.24); }
+.marquee-dial .dial-label { position:absolute; top:58%; z-index:2; font:800 8px/1 var(--font-mono); letter-spacing:-.04em; pointer-events:none; text-shadow:0 1px 3px #090909; }
+.marquee-dial .dial-zero { left:2px; color:rgba(244,241,235,.95); }
+.marquee-dial .dial-eleven { right:2px; color:var(--knob-accent); }
+.marquee-dial .dial-marker {
+  position:absolute; z-index:3; width:4px; height:4px; border-radius:50%;
+  background:var(--knob-accent); transform:translate(-50%,-50%); left:5px; top:50%; pointer-events:none;
+  box-shadow:0 0 6px var(--knob-accent),0 0 12px color-mix(in srgb,var(--knob-accent) 50%,transparent);
+  will-change:left,top;
+}
+.marquee-dial:focus-visible .dial-outer { box-shadow:0 0 0 3px color-mix(in srgb,var(--knob-accent) 40%,transparent); }
+@media(max-width:768px) { .marquee-dial{width:25px;height:25px;flex-basis:25px} }
 @media(max-width:768px) { .nav-toolbar-row{gap:5px;padding-inline:5px}.duck-crt.category-marquee{height:38px}.marquee-planet{width:25px;height:25px;flex-basis:25px}.marquee-category{font-size:10px;gap:6px} }
 
 @media (max-width: 380px) {
@@ -774,7 +805,7 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
 #door-overlay.closed { pointer-events: all; }
 #door-overlay .door-panel {
   position: absolute; inset: 0;
-  transition: transform 1.15s cubic-bezier(0.85, 0, 0.15, 1) !important;
+  transition: transform 0.95s cubic-bezier(0.85, 0, 0.15, 1) !important;
   will-change: transform;
   backface-visibility: hidden;
   background-color: var(--door-bg);
@@ -794,13 +825,16 @@ main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
   .door-tile:nth-child(n+9) { display: none; }
 }
 #door-overlay.closed .door-panel { transform: translate3d(0, 0%, 0); }
-#door-overlay.open .door-panel   { transform: translate3d(0, -120%, 0); }
+#door-overlay.open .door-panel   { transform: translate3d(0, 120%, 0); }
 
 /* One door effect for every category */
 #door-overlay .door-tile { animation: doorFxSoundwave 0.8s ease-in-out infinite; }
 
 
-@keyframes doorFxSoundwave { 0%,100% { transform: var(--t, none) scaleY(1); } 50% { transform: var(--t, none) scaleY(1.08); } }
+@keyframes doorFxSoundwave {
+  0%,100% { transform:var(--t, translate3d(0,0,0)) scaleY(1); opacity:1; }
+  50% { transform:var(--t, translate3d(0,0,0)) scaleY(1.08); opacity:.94; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   #door-overlay .door-tile { animation: none !important; }
@@ -944,6 +978,40 @@ body.site-mode { overflow-y: auto; overflow-x: clip; }
 body.site-mode #lhu-intro,
 body.site-mode #lhu-index-experience { display: none !important; }
 body.site-mode #site-shell { display: block; min-height: 100vh; min-height: 100dvh; }
+
+
+/* LHU visual polish layer */
+a, button, .btn, .glass, .welcome-card, .error-card, .lhu-image-frame, .sphere-category, .marquee-category {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease, transform 0.24s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.2s ease;
+}
+a:focus-visible, button:focus-visible, .btn:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn:hover, .glass:hover, .welcome-card:hover, .error-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.lhu-image-frame img { transition: transform 0.35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); }
+.lhu-image-frame:hover img { transform: scale(1.02); }
+@media (min-width: 768px) {
+  main#mainContent section { padding-inline: clamp(24px, 3vw, 48px); }
+}
+@media (min-width: 1280px) {
+  main#mainContent { padding-inline: clamp(48px, 5vw, 96px); }
+}
+
+
+/* LHU soft-corners v2: make hard edges softly round */
+main#mainContent :where(section, article, figure, img, div, p, .lhu-image-frame, .welcome-card, .error-card, .glass, .card, .lhu-editorial-row, .lhu-editorial-copy-column, .lhu-editorial-media-column, .lhu-contact-line, .lhu-donate-line, .donate-form, .lhu-donate-stage, .music-tape-link, .carousel-stage, .carousel-slide, .lhu-humanart-2d-grid) {
+  border-radius: 20px !important;
+}
+main#mainContent :where(button, .btn, .effect-btn, .index-utility-btn, .kobo-chip, .kobo-pill-btn, .vhs-dot, .carousel-dot, .marquee-category, .cat-chip, input, select, textarea) {
+  border-radius: 999px !important;
+}
+@media (max-width: 640px) {
+  main#mainContent :where(section, article, figure, img, div, .lhu-image-frame) { border-radius: 16px !important; }
+}
 </style>
 
 <style id="lhu-index-css">
@@ -4180,8 +4248,9 @@ main#mainContent section#CONTACT .lhu-pushme-line:nth-child(4n+1) { color:#8cff9
 @keyframes lhuPushmeLoop { from{transform:translate3d(0,0,0)} to{transform:translate3d(0,-50%,0)} }
 </style>
 <style id="lhu-category-voice-v1">
-/* SHARED: category-voice v1 — 8 copies, change all together */
+/* SHARED: category-voice v2 — typography-driven, no text colours */
 :root { --lhu-voice-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+main#mainContent :where(p, li, span, strong, em, h1, h2, h3, h4, h5, h6, blockquote, figcaption, a) { color: inherit !important; }
 main#mainContent section#CONTACT .lhu-contact-line,
 main#mainContent section#DONATE .lhu-donate-line,
 main#mainContent section#DONATE > p,
@@ -4191,29 +4260,72 @@ main#mainContent [id="HUMANART"] p,
 main#mainContent [id="MUSIC"] .music-content > p {
   font-family: var(--font-body, 'VT323', monospace) !important;
   font-size: var(--lhu-voice-size) !important;
-  line-height: 1.65 !important;
-  letter-spacing: 0.01em;
-  color: var(--text) !important;
+  line-height: 1.68 !important;
+  letter-spacing: 0.015em !important;
+  color: inherit !important;
 }
 main#mainContent section#CONTACT .lhu-contact-line--title,
 main#mainContent section#CONTACT .lhu-contact-line--price-title,
 main#mainContent section#DONATE h3 {
   font-family: var(--font-display, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: uppercase !important;
 }
 main#mainContent section#CONTACT .lhu-contact-line strong,
 main#mainContent section#DONATE .lhu-donate-line strong,
-main#mainContent section#DONATE > p strong { font-weight: 700; }
-main#mainContent section#CONTACT > p:nth-of-type(3n+1) strong,
-main#mainContent section#DONATE > p:nth-of-type(3n+1) strong,
-main#mainContent section#DONATE .lhu-donate-line:nth-of-type(3n+1) strong { color: var(--accent-red); }
-main#mainContent section#CONTACT > p:nth-of-type(3n+2) strong,
-main#mainContent section#DONATE > p:nth-of-type(3n+2) strong,
-main#mainContent section#DONATE .lhu-donate-line:nth-of-type(3n+2) strong { color: var(--accent-yellow); }
-main#mainContent section#CONTACT > p:nth-of-type(3n+3) strong,
-main#mainContent section#DONATE > p:nth-of-type(3n+3) strong,
-main#mainContent section#DONATE .lhu-donate-line:nth-of-type(3n+3) strong { color: var(--accent-blue); }
+main#mainContent section#DONATE > p strong,
+main#mainContent [id="ABOUT"] .lhu-editorial-copy-column > p strong,
+main#mainContent [id="VHS MULTIVERSE"] p strong,
+main#mainContent [id="HUMANART"] p strong,
+main#mainContent [id="MUSIC"] .music-content > p strong {
+  font-weight: 800 !important;
+  font-style: normal !important;
+  text-decoration: none !important;
+  letter-spacing: 0.025em !important;
+}
+main#mainContent section#CONTACT .lhu-contact-line em,
+main#mainContent section#DONATE .lhu-donate-line em,
+main#mainContent section#DONATE > p em,
+main#mainContent [id="ABOUT"] .lhu-editorial-copy-column > p em,
+main#mainContent [id="VHS MULTIVERSE"] p em,
+main#mainContent [id="HUMANART"] p em,
+main#mainContent [id="MUSIC"] .music-content > p em {
+  font-style: italic !important;
+  font-weight: 500 !important;
+}
+main#mainContent section#CONTACT .lhu-contact-line:nth-of-type(3n+1),
+main#mainContent section#DONATE .lhu-donate-line:nth-of-type(3n+1),
+main#mainContent section#DONATE > p:nth-of-type(3n+1),
+main#mainContent [id="ABOUT"] .lhu-editorial-copy-column > p:nth-of-type(3n+1),
+main#mainContent [id="VHS MULTIVERSE"] p:nth-of-type(3n+1),
+main#mainContent [id="HUMANART"] p:nth-of-type(3n+1),
+main#mainContent [id="MUSIC"] .music-content > p:nth-of-type(3n+1) {
+  font-size: clamp(1.12rem, 1.9vw, 1.5rem) !important;
+  font-weight: 600 !important;
+}
+main#mainContent section#CONTACT .lhu-contact-line:nth-of-type(3n+2),
+main#mainContent section#DONATE .lhu-donate-line:nth-of-type(3n+2),
+main#mainContent section#DONATE > p:nth-of-type(3n+2),
+main#mainContent [id="ABOUT"] .lhu-editorial-copy-column > p:nth-of-type(3n+2),
+main#mainContent [id="VHS MULTIVERSE"] p:nth-of-type(3n+2),
+main#mainContent [id="HUMANART"] p:nth-of-type(3n+2),
+main#mainContent [id="MUSIC"] .music-content > p:nth-of-type(3n+2) {
+  font-size: clamp(1rem, 1.55vw, 1.22rem) !important;
+  font-style: italic !important;
+}
+main#mainContent section#CONTACT .lhu-contact-line:nth-of-type(3n+3),
+main#mainContent section#DONATE .lhu-donate-line:nth-of-type(3n+3),
+main#mainContent section#DONATE > p:nth-of-type(3n+3),
+main#mainContent [id="ABOUT"] .lhu-editorial-copy-column > p:nth-of-type(3n+3),
+main#mainContent [id="VHS MULTIVERSE"] p:nth-of-type(3n+3),
+main#mainContent [id="HUMANART"] p:nth-of-type(3n+3),
+main#mainContent [id="MUSIC"] .music-content > p:nth-of-type(3n+3) {
+  font-weight: 700 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
 /* HUMANART: the 3D/zoom window and its artwork come first, the copy follows. */
 main#mainContent [id="HUMANART"] .lhu-editorial-row.has-media { display:flex !important; flex-direction:row-reverse !important; }
 main#mainContent [id="HUMANART"] .lhu-editorial-copy-column,
@@ -4450,6 +4562,67 @@ main#mainContent section#PROJECTS .prod-item { border-top: 0 !important; }
 <style id="about-sphere-orange">
 /* Shared: ABOUT planet orange (MUSIC keeps red). */
 #categoryMarqueeTrack .marquee-category[data-cat="ABOUT"] { --planet-hi:#ffcf9e !important; --planet-mid:#ff8a1f !important; --planet-low:#6b2a00 !important; }
+</style>
+<style id="lhu-eleven-knob-v2">
+/* Minimal SVG Eleven knobs. Fixed square geometry avoids flexbox stretching. */
+#categoryMarqueeTrack .sphere-material-1 { --knob-accent:#ff382e; }
+#categoryMarqueeTrack .sphere-material-2 { --knob-accent:#ffd60a; }
+#categoryMarqueeTrack .sphere-material-3 { --knob-accent:#d8c9a8; }
+#categoryMarqueeTrack .sphere-material-4 { --knob-accent:#3aa0ff; }
+#categoryMarqueeTrack .sphere-material-5 { --knob-accent:#b28aff; }
+#categoryMarqueeTrack .sphere-material-6 { --knob-accent:#ff5fa2; }
+#categoryMarqueeTrack .sphere-material-7 { --knob-accent:#8fd34a; }
+#categoryMarqueeTrack .sphere-material-8 { --knob-accent:#ff9a42; }
+#categoryMarqueeTrack .marquee-planet { display:none !important; }
+#categoryMarqueeTrack .marquee-dial {
+  display:block !important; position:relative !important;
+  flex:0 0 28px !important; width:28px !important; min-width:28px !important; max-width:28px !important;
+  height:28px !important; min-height:28px !important; max-height:28px !important;
+  aspect-ratio:1 / 1 !important; padding:0 !important; margin:0 !important;
+  border:0 !important; border-radius:0 !important; background:none !important;
+  box-shadow:none !important; filter:none !important; overflow:visible !important;
+  line-height:0 !important; pointer-events:none !important;
+}
+#categoryMarqueeTrack .eleven-dial-svg {
+  display:block !important; flex:none !important; width:28px !important; height:28px !important;
+  min-width:28px !important; min-height:28px !important; max-width:none !important;
+  overflow:visible !important;
+}
+#categoryMarqueeTrack .eleven-outer { fill:none; stroke:var(--text-muted); stroke-width:1.25; }
+#categoryMarqueeTrack .eleven-inner { fill:none; stroke:var(--border-medium); stroke-width:1; }
+#categoryMarqueeTrack .eleven-zero,
+#categoryMarqueeTrack .eleven-eleven {
+  font-family:var(--font-mono); font-size:8px; font-weight:700; line-height:1;
+}
+#categoryMarqueeTrack .eleven-zero { fill:var(--text); }
+#categoryMarqueeTrack .eleven-eleven { fill:var(--knob-accent); }
+#categoryMarqueeTrack .eleven-orbit {
+  transform-box:view-box; transform-origin:16px 16px; transform:rotate(-90deg);
+  transform-box:view-box; transform-origin:50% 50%; transition:transform 550ms cubic-bezier(.33,1,.68,1) !important; will-change:transform;
+}
+#categoryMarqueeTrack .eleven-marker { fill:var(--knob-accent); }
+#categoryMarqueeTrack .marquee-category.is-spinning .eleven-orbit { transform:rotate(90deg); }
+#categoryMarqueeTrack .marquee-category:focus-visible {
+  outline:1px solid var(--knob-accent); outline-offset:3px; border-radius:5px;
+}
+@media (max-width:768px) {
+  #categoryMarqueeTrack .marquee-dial { flex-basis:28px !important; width:28px !important; height:28px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #categoryMarqueeTrack .eleven-orbit { transition-duration:550ms !important; }
+}
+/* Door panel has one transform owner and a guaranteed state transition. */
+#door-overlay .door-panel {
+  transition:transform 0.95s cubic-bezier(.85,0,.15,1) !important;
+  will-change:transform;
+}
+#door-overlay.closed .door-panel { transform:translate3d(0,0,0) !important; }
+#door-overlay.open .door-panel { transform:translate3d(0,120%,0) !important; }
+#door-overlay.open { pointer-events:none !important; }
+#door-overlay.closed { pointer-events:all !important; }
+@media (prefers-reduced-motion:reduce) {
+  #door-overlay .door-panel { transition-duration:0.95s !important; }
+}
 </style>
 </head>
 <body class="site-mode">
@@ -5430,12 +5603,14 @@ function ensureImageLightbox() {
     item.className = 'marquee-category sphere-material-' + (index + 1);
     item.setAttribute('data-cat', cat);
     item.setAttribute('aria-label', cat + ': ' + (uiLanguage === 'de' ? 'Kategorie öffnen' : 'Open category'));
-    var dot = document.createElement('span');
-    dot.className = 'marquee-planet';
+    var dial = document.createElement('span');
+    dial.className = 'marquee-dial';
+    dial.setAttribute('aria-hidden', 'true');
+    dial.innerHTML = '<svg class="eleven-dial-svg" viewBox="0 0 32 32" aria-hidden="true"><circle class="eleven-outer" cx="16" cy="16" r="14.6"/><circle class="eleven-inner" cx="16" cy="16" r="8.3"/><text class="eleven-zero" x="1.5" y="19.1">0</text><text class="eleven-eleven" x="30.5" y="19.1" text-anchor="end">11</text><g class="eleven-orbit"><circle class="eleven-marker" cx="16" cy="7.7" r="1.7"/></g></svg>';
     var labelEl = document.createElement('span');
     labelEl.className = 'marquee-label';
     labelEl.textContent = cat;
-    item.appendChild(dot);
+    item.appendChild(dial);
     item.appendChild(labelEl);
     return item;
   }
@@ -5446,7 +5621,7 @@ function ensureImageLightbox() {
     group.className = 'marquee-group';
     CATS.forEach(function (cat, i) { group.appendChild(makeMarqueeItem(cat, i)); });
     marqueeTrack.replaceChildren(group);
-    return group;
+return group;
   }
 
   function startCategoryMarquee() {
@@ -5490,6 +5665,7 @@ function ensureImageLightbox() {
     marqueeTrack.querySelectorAll('.marquee-category').forEach(function (b) {
       var active = b.getAttribute('data-cat') === activeCat;
       b.classList.toggle('active', active);
+      b.classList.toggle('is-spinning', active);
       b.setAttribute('aria-current', active ? 'page' : 'false');
     });
   }
@@ -5504,15 +5680,20 @@ function ensureImageLightbox() {
 
   if (marqueeTrack && categoryTicker) {
     buildMarquee();
+    var marqueeNavigationPending = false;
     marqueeTrack.addEventListener('click', function (event) {
       if (marqueeDragged) { event.preventDefault(); event.stopPropagation(); marqueeDragged = false; return; }
       var item = event.target.closest('.marquee-category');
-      if (item && marqueeTrack.contains(item)) {
-        var cat = item.getAttribute('data-cat');
-        var target = ROUTES[cat];
-        // Close the door first, then navigate; the next page opens it again.
-        if (target) closeDoorForNavigation(cat, function () { window.location.assign(target); });
-      }
+      if (!item || !marqueeTrack.contains(item) || marqueeNavigationPending) return;
+      var cat = item.getAttribute('data-cat');
+      var target = ROUTES[cat];
+      if (!target) return;
+      marqueeNavigationPending = true;
+      if (marqueeAnim) marqueeAnim.pause();
+      item.classList.add('is-spinning');
+      item.setAttribute('aria-busy', 'true');
+      // Start the knob rotation and door close in the same click frame.
+      closeDoorForNavigation(cat, function () { window.location.assign(target); });
     });
 
     /* Drag + pointer-influenced speed: same behaviour as the original shell. */
@@ -5610,7 +5791,7 @@ function ensureImageLightbox() {
   }
 
   /* Door animation: 32 pixel-art tiles wobble while the category is "loading".
-     Same timing (1150 ms) and per-category motion as the original SPA shell. */
+     Same timing (950 ms) and per-category motion as the original SPA shell. */
   var doorEl = document.getElementById('door-overlay');
   var doorFrame = null;
   var doorSafetyTimer = null;
@@ -5637,21 +5818,48 @@ function ensureImageLightbox() {
     doorEl.style.setProperty('--t-sy', sy.toFixed(3));
     doorEl.style.setProperty('--t-skx', skx.toFixed(2) + 'deg');
     doorEl.style.setProperty('--t-fil', filter);
+    doorEl.style.setProperty('--t', 'perspective(400px) translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg) skewX(' + skx.toFixed(2) + 'deg) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')');
     doorFrame = requestAnimationFrame(doorWobble);
   }
+  var doorTransitionTimer = null;
   function closeDoorForNavigation(category, callback) {
-    if (!doorEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { callback(); return; }
+    if (typeof callback !== 'function') callback = function () {};
+    if (!doorEl) { callback(); return; }
     doorEl.setAttribute('data-category', category);
+    if (doorSafetyTimer !== null) { clearTimeout(doorSafetyTimer); doorSafetyTimer = null; }
+    if (doorTransitionTimer !== null) { clearTimeout(doorTransitionTimer); doorTransitionTimer = null; }
+    if (doorFrame !== null) { cancelAnimationFrame(doorFrame); doorFrame = null; }
+
+    var panel = doorEl.querySelector('.door-panel');
+    // If a browser restored the page in the closed state, establish the open
+    // start position first so the close transition still has a real distance.
+    if (!doorEl.classList.contains('open')) {
+      doorEl.classList.remove('closed');
+      doorEl.classList.add('open');
+      if (panel) void panel.offsetHeight;
+    }
     doorEl.classList.remove('open');
     doorEl.classList.add('closed');
-    if (doorSafetyTimer !== null) clearTimeout(doorSafetyTimer);
-    if (doorFrame !== null) cancelAnimationFrame(doorFrame);
     doorFrame = requestAnimationFrame(doorWobble);
-    setTimeout(callback, 1150);
+
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      if (doorTransitionTimer !== null) { clearTimeout(doorTransitionTimer); doorTransitionTimer = null; }
+      if (panel) panel.removeEventListener('transitionend', onTransitionEnd);
+      callback();
+    };
+    var onTransitionEnd = function (event) {
+      if (event.target === panel && event.propertyName === 'transform') finish();
+    };
+    if (panel) panel.addEventListener('transitionend', onTransitionEnd);
+    doorTransitionTimer = setTimeout(finish, 1250);
   }
   function openDoor() {
     if (!doorEl) return;
-    if (doorFrame !== null) cancelAnimationFrame(doorFrame);
+    if (doorSafetyTimer !== null) { clearTimeout(doorSafetyTimer); doorSafetyTimer = null; }
+    if (doorFrame !== null) { cancelAnimationFrame(doorFrame); doorFrame = null; }
     doorEl.classList.remove('closed');
     doorEl.classList.add('open');
   }
@@ -5660,14 +5868,10 @@ function ensureImageLightbox() {
     // The original keyframes use var(--t, none); `none` is invalid inside a
     // transform list, so give it a valid neutral value for ABOUT's jump effect.
     doorEl.style.setProperty('--t', 'translate3d(0,0,0)');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) openDoor();
-    else {
-      doorFrame = requestAnimationFrame(doorWobble);
-      // HumanArt boots Three.js immediately; open earlier so a busy main
-      // thread cannot make the door feel stuck.
-      setTimeout(openDoor, currentCategoryName() === 'HUMANART' ? 700 : 1150);
-    }
-    doorSafetyTimer = setTimeout(openDoor, 4000); // never leave the visitor behind a closed door
+    doorSafetyTimer = setTimeout(openDoor, 4000); // fail-safe: never trap the visitor
+    doorFrame = requestAnimationFrame(doorWobble);
+    // Always give the initial closed state a paint before opening the door.
+    requestAnimationFrame(function () { requestAnimationFrame(openDoor); });
   }
 
   /* Continuous hue cycle for the sound-duck button (as in the original shell).
