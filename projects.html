@@ -5129,6 +5129,11 @@ main#mainContent #projects-accordion .prod-media-panel .carousel-slide.active {
     }
 }
 @media (max-width:999px) {
+    /* Mobile: let long project descriptions expand fully instead of clipping at 1600px. */
+    main#mainContent #projects-accordion .prod-item.open > .prod-body {
+        max-height:100000px !important;
+        overflow:visible !important;
+    }
     main#mainContent #projects-accordion .prod-body-inner {
         display:flex !important; flex-direction:column !important; align-items:stretch !important;
         min-height:0 !important; height:auto !important; overflow:visible !important;
