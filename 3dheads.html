@@ -4220,6 +4220,215 @@ html.lhu-no-webgl .lhu-fallback,html.lhu-webgl-lost .lhu-fallback{display:flex}
   #door-overlay .door-panel { transition-duration:0.95s !important; }
 }
 </style>
+
+<style id="lhu-duck-fold-stability-v2">
+/* Keep the navigation rail and its duck on one permanent vertical centerline. */
+#stripWrapper.sphere-nav-toolbar {
+  box-sizing: border-box !important;
+  min-height: 58px !important;
+  height: 58px !important;
+  overflow: hidden !important;
+  transition:
+    width .62s cubic-bezier(.22,.75,.22,1),
+    max-width .62s cubic-bezier(.22,.75,.22,1),
+    border-color .24s ease,
+    background-color .24s ease,
+    box-shadow .24s ease !important;
+  will-change: width, max-width;
+}
+#stripWrapper .nav-toolbar-row {
+  position: relative !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex: 0 0 58px !important;
+  width: 100% !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 60px 0 8px !important;
+  overflow: hidden !important;
+}
+/* The yellow fold-control duck is anchored independently of the flex layout. */
+#stripWrapper #collapseToggle {
+  position: absolute !important;
+  right: 8px !important;
+  top: 50% !important;
+  z-index: 30 !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  transition: background .2s ease, color .2s ease !important;
+}
+#stripWrapper #themeToggle,
+#stripWrapper #duckCrt,
+#stripWrapper #audioToggle {
+  box-sizing: border-box !important;
+  transition:
+    flex-basis .62s cubic-bezier(.22,.75,.22,1),
+    width .62s cubic-bezier(.22,.75,.22,1),
+    min-width .62s cubic-bezier(.22,.75,.22,1),
+    max-width .62s cubic-bezier(.22,.75,.22,1),
+    margin .62s cubic-bezier(.22,.75,.22,1),
+    padding .62s cubic-bezier(.22,.75,.22,1),
+    opacity .2s ease,
+    transform .62s cubic-bezier(.22,.75,.22,1) !important;
+}
+#stripWrapper.is-collapsed {
+  box-sizing: border-box !important;
+  width: 58px !important;
+  min-width: 58px !important;
+  max-width: 58px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#stripWrapper.is-collapsed .nav-toolbar-row {
+  flex-basis: 58px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+}
+/* Do not use display:none here: it causes a discontinuous jump during folding. */
+#stripWrapper.is-collapsed .nav-toolbar-row > :not(#collapseToggle) {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  flex: 0 0 0px !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  transform: translateX(38px) scale(.86) !important;
+}
+#stripWrapper.is-collapsed #duckCrt.category-marquee.is-collapsed {
+  display: flex !important;
+  flex: 0 0 0px !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 44px !important;
+  opacity: 0 !important;
+}
+#stripWrapper.is-collapsed #collapseToggle {
+  right: 7px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #stripWrapper.sphere-nav-toolbar,
+  #stripWrapper #themeToggle,
+  #stripWrapper #duckCrt,
+  #stripWrapper #audioToggle { transition-duration: .01ms !important; }
+}
+</style>
+
+
+<style id="lhu-duck-fold-horizontal-anchor-v3">
+/* Horizontal lock: the rail keeps its full centered footprint in both states.
+   Only its contents/pill collapse, so the far-right duck never re-anchors. */
+#stripWrapper.sphere-nav-toolbar,
+#stripWrapper.sphere-nav-toolbar.is-collapsed {
+  position:relative !important;
+  display:flex !important;
+  box-sizing:border-box !important;
+  width:min(100%,1280px) !important;
+  min-width:0 !important;
+  max-width:1280px !important;
+  height:58px !important;
+  min-height:58px !important;
+  max-height:58px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  overflow:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transition:none !important;
+  will-change:auto !important;
+}
+#stripWrapper.sphere-nav-toolbar .nav-toolbar-row,
+#stripWrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+  position:relative !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex:0 0 58px !important;
+  width:100% !important;
+  height:58px !important;
+  min-height:58px !important;
+  max-height:58px !important;
+  align-items:center !important;
+  padding:0 60px 0 8px !important;
+  overflow:visible !important;
+}
+#stripWrapper #collapseToggle,
+#stripWrapper.is-collapsed #collapseToggle,
+#stripWrapper #collapseToggle:hover,
+#stripWrapper.is-collapsed #collapseToggle:hover {
+  position:absolute !important;
+  top:50% !important;
+  right:8px !important;
+  z-index:30 !important;
+  flex:0 0 44px !important;
+  width:44px !important;
+  min-width:44px !important;
+  max-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  margin:0 !important;
+  padding:0 !important;
+  transform:translateY(-50%) !important;
+}
+@media (max-width:760px) {
+  #stripWrapper.sphere-nav-toolbar,
+  #stripWrapper.sphere-nav-toolbar.is-collapsed,
+  #stripWrapper.sphere-nav-toolbar .nav-toolbar-row,
+  #stripWrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+    height:48px !important;
+    min-height:48px !important;
+    max-height:48px !important;
+  }
+  #stripWrapper.sphere-nav-toolbar .nav-toolbar-row,
+  #stripWrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+    flex-basis:48px !important;
+    padding:0 48px 0 5px !important;
+  }
+  #stripWrapper #collapseToggle,
+  #stripWrapper.is-collapsed #collapseToggle,
+  #stripWrapper #collapseToggle:hover,
+  #stripWrapper.is-collapsed #collapseToggle:hover {
+    right:8px !important;
+    width:35px !important;
+    min-width:35px !important;
+    max-width:35px !important;
+    height:35px !important;
+    min-height:35px !important;
+    max-height:35px !important;
+  }
+}
+</style>
 </head>
 
 <body class="intro-mode">
@@ -6106,20 +6315,19 @@ window.addEventListener("resize", () => {
   let kChromeEnvironment = null;
   window.__lhuUpdateKoboShaderFx = (now = performance.now()) => {
     const time = now * 0.001;
+    const delta = kNetrixLastUpdate ? Math.min(Math.max((now - kNetrixLastUpdate) / 16.6667, 0), 3) : 1;
+    kNetrixLastUpdate = now;
     kCustomMaterials.forEach(material => {
       if (material.userData?.koboFxTimeUniform) material.userData.koboFxTimeUniform.value = time;
       if (material.uniforms?.uTime) material.uniforms.uTime.value = time;
-      if (material.userData?.koboNetrixTexture) {
-        const tex = material.userData.koboNetrixTexture;
-        tex.offset.y = (tex.offset.y + 0.0018) % 1;
-        tex.needsUpdate = true;
-      }
+      if (material.userData?.koboNetrixTimeUniform) material.userData.koboNetrixTimeUniform.value = time;
     });
   };
   let kCurrentUrl = "";
   let kLastBackdrop = "matrix7";
   let kNetrixTexture = null;
   let kNetrixTextureVersion = 0;
+  let kNetrixLastUpdate = 0;
   let kBackdropTexture = null;
   
 
@@ -6685,36 +6893,86 @@ float lhuStoneNoise(vec3 p) {
   }
 
   function createKoboNetrixMaterial(sourceMaterial) {
-    
-    if (!kNetrixTexture || kNetrixTextureVersion !== 5) {
+    if (!kNetrixTexture || kNetrixTextureVersion !== 11) {
       const canvas = document.createElement("canvas");
       canvas.width = 512; canvas.height = 512;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = "bold 16px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "bold 18px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      // Ordered columns create deliberate digital streams, not UV-island confetti.
       for (let col = 0; col < 24; col++) {
+        const streamOffset = Math.floor(Math.random() * 8);
         for (let row = 0; row < 48; row++) {
-          if (Math.random() < 0.5) {
-            const isWhite = Math.random() < 0.25;
-            ctx.fillStyle = isWhite ? "rgba(255, 255, 255, " + (0.8 + Math.random() * 0.2).toFixed(2) + ")" : "rgba(255, 0, 0, " + (0.75 + Math.random() * 0.25).toFixed(2) + ")";
-            ctx.fillText(String(Math.random() < 0.5 ? 0 : 1), col * (512/24) + (512/24)/2, row * (512/48) + (512/48)/2);
+          if (Math.random() < 0.76) {
+            const digit = Math.random() < 0.5 ? "0" : "1";
+            const alpha = (0.9 + Math.random() * 0.1).toFixed(2);
+            ctx.fillStyle = digit === "0"
+              ? `rgba(255,255,255,${alpha})`
+              : `rgba(255,0,0,${alpha})`;
+            ctx.fillText(digit, col * (512 / 24) + (512 / 24) / 2,
+              ((row + streamOffset) % 48) * (512 / 48) + (512 / 48) / 2);
           }
         }
       }
       kNetrixTexture = new THREE.CanvasTexture(canvas);
       kNetrixTexture.wrapS = THREE.RepeatWrapping;
       kNetrixTexture.wrapT = THREE.RepeatWrapping;
-      kNetrixTexture.repeat.set(1, 2);
-      kNetrixTexture.flipY = false;
+      kNetrixTexture.colorSpace = THREE.SRGBColorSpace;
+      kNetrixTexture.generateMipmaps = true;
+      kNetrixTexture.minFilter = THREE.LinearMipmapLinearFilter;
+      kNetrixTexture.magFilter = THREE.NearestFilter;
+      kNetrixTexture.flipY = true;
       kNetrixTexture.needsUpdate = true;
-      kNetrixTextureVersion = 5;
+      kNetrixTextureVersion = 11;
     }
-    const material = new THREE.MeshBasicMaterial({ map: kNetrixTexture, color: 0xffffff });
+
+    // Dedicated shader: cylindrical object-space projection keeps every digital
+    // stream aligned to the model's vertical axis instead of blending three
+    // differently oriented triplanar projections across curved surfaces.
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uNetrixMap: { value: kNetrixTexture },
+        uNetrixTime: { value: 0 },
+        uNetrixScale: { value: 1.35 }
+      },
+      vertexShader: `
+        varying vec3 vNetrixObjectPos;
+        void main() {
+          vNetrixObjectPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uNetrixMap;
+        uniform float uNetrixTime;
+        uniform float uNetrixScale;
+        varying vec3 vNetrixObjectPos;
+        void main() {
+          const float INV_TAU = 0.15915494309;
+          // Move the sampled pattern downward in UV space so the visible
+          // digit streams travel upward across the object's surface.
+          float scroll = -uNetrixTime * 0.075;
+          // Match increasing texture U to increasing object-space X when viewed
+          // from the +Z front, so the glyphs are no longer mirror-reversed.
+          // The wrap seam remains on the -Z rear side.
+          float around = 0.5 + atan(vNetrixObjectPos.x, vNetrixObjectPos.z) * INV_TAU;
+          vec2 uv = vec2(around, vNetrixObjectPos.y * uNetrixScale + scroll);
+          vec3 color = texture2D(uNetrixMap, uv).rgb;
+          gl_FragColor = vec4(color, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `,
+      side: THREE.DoubleSide,
+      toneMapped: false
+    });
     material.dithering = kDither;
     if (kJitterAmount > 0 || kVertexSnap) attachKoboVertexJitter(material);
-    material.userData.koboNetrixTexture = kNetrixTexture;
+    material.userData.koboNetrixTimeUniform = material.uniforms.uNetrixTime;
     kCustomMaterials.push(material);
-    
     return material;
   }
 

@@ -4620,6 +4620,215 @@ main#mainContent section#PROJECTS .prod-item { border-top: 0 !important; }
   #door-overlay .door-panel { transition-duration:0.95s !important; }
 }
 </style>
+
+<style id="lhu-duck-fold-stability-v2">
+/* Keep the navigation rail and its duck on one permanent vertical centerline. */
+#stripWrapper.sphere-nav-toolbar {
+  box-sizing: border-box !important;
+  min-height: 58px !important;
+  height: 58px !important;
+  overflow: hidden !important;
+  transition:
+    width .62s cubic-bezier(.22,.75,.22,1),
+    max-width .62s cubic-bezier(.22,.75,.22,1),
+    border-color .24s ease,
+    background-color .24s ease,
+    box-shadow .24s ease !important;
+  will-change: width, max-width;
+}
+#stripWrapper .nav-toolbar-row {
+  position: relative !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex: 0 0 58px !important;
+  width: 100% !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 60px 0 8px !important;
+  overflow: hidden !important;
+}
+/* The yellow fold-control duck is anchored independently of the flex layout. */
+#stripWrapper #collapseToggle {
+  position: absolute !important;
+  right: 8px !important;
+  top: 50% !important;
+  z-index: 30 !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  transition: background .2s ease, color .2s ease !important;
+}
+#stripWrapper #themeToggle,
+#stripWrapper #duckCrt,
+#stripWrapper #audioToggle {
+  box-sizing: border-box !important;
+  transition:
+    flex-basis .62s cubic-bezier(.22,.75,.22,1),
+    width .62s cubic-bezier(.22,.75,.22,1),
+    min-width .62s cubic-bezier(.22,.75,.22,1),
+    max-width .62s cubic-bezier(.22,.75,.22,1),
+    margin .62s cubic-bezier(.22,.75,.22,1),
+    padding .62s cubic-bezier(.22,.75,.22,1),
+    opacity .2s ease,
+    transform .62s cubic-bezier(.22,.75,.22,1) !important;
+}
+#stripWrapper.is-collapsed {
+  box-sizing: border-box !important;
+  width: 58px !important;
+  min-width: 58px !important;
+  max-width: 58px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#stripWrapper.is-collapsed .nav-toolbar-row {
+  flex-basis: 58px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+}
+/* Do not use display:none here: it causes a discontinuous jump during folding. */
+#stripWrapper.is-collapsed .nav-toolbar-row > :not(#collapseToggle) {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  flex: 0 0 0px !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  transform: translateX(38px) scale(.86) !important;
+}
+#stripWrapper.is-collapsed #duckCrt.category-marquee.is-collapsed {
+  display: flex !important;
+  flex: 0 0 0px !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 44px !important;
+  opacity: 0 !important;
+}
+#stripWrapper.is-collapsed #collapseToggle {
+  right: 7px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #stripWrapper.sphere-nav-toolbar,
+  #stripWrapper #themeToggle,
+  #stripWrapper #duckCrt,
+  #stripWrapper #audioToggle { transition-duration: .01ms !important; }
+}
+</style>
+
+
+<style id="lhu-duck-fold-horizontal-anchor-v3">
+/* Horizontal lock: the rail keeps its full centered footprint in both states.
+   Only its contents/pill collapse, so the far-right duck never re-anchors. */
+#stripWrapper.sphere-nav-toolbar,
+#stripWrapper.sphere-nav-toolbar.is-collapsed {
+  position:relative !important;
+  display:flex !important;
+  box-sizing:border-box !important;
+  width:min(100%,1280px) !important;
+  min-width:0 !important;
+  max-width:1280px !important;
+  height:58px !important;
+  min-height:58px !important;
+  max-height:58px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  overflow:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transition:none !important;
+  will-change:auto !important;
+}
+#stripWrapper.sphere-nav-toolbar .nav-toolbar-row,
+#stripWrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+  position:relative !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex:0 0 58px !important;
+  width:100% !important;
+  height:58px !important;
+  min-height:58px !important;
+  max-height:58px !important;
+  align-items:center !important;
+  padding:0 60px 0 8px !important;
+  overflow:visible !important;
+}
+#stripWrapper #collapseToggle,
+#stripWrapper.is-collapsed #collapseToggle,
+#stripWrapper #collapseToggle:hover,
+#stripWrapper.is-collapsed #collapseToggle:hover {
+  position:absolute !important;
+  top:50% !important;
+  right:8px !important;
+  z-index:30 !important;
+  flex:0 0 44px !important;
+  width:44px !important;
+  min-width:44px !important;
+  max-width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  margin:0 !important;
+  padding:0 !important;
+  transform:translateY(-50%) !important;
+}
+@media (max-width:760px) {
+  #stripWrapper.sphere-nav-toolbar,
+  #stripWrapper.sphere-nav-toolbar.is-collapsed,
+  #stripWrapper.sphere-nav-toolbar .nav-toolbar-row,
+  #stripWrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+    height:48px !important;
+    min-height:48px !important;
+    max-height:48px !important;
+  }
+  #stripWrapper.sphere-nav-toolbar .nav-toolbar-row,
+  #stripWrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+    flex-basis:48px !important;
+    padding:0 48px 0 5px !important;
+  }
+  #stripWrapper #collapseToggle,
+  #stripWrapper.is-collapsed #collapseToggle,
+  #stripWrapper #collapseToggle:hover,
+  #stripWrapper.is-collapsed #collapseToggle:hover {
+    right:8px !important;
+    width:35px !important;
+    min-width:35px !important;
+    max-width:35px !important;
+    height:35px !important;
+    min-height:35px !important;
+    max-height:35px !important;
+  }
+}
+</style>
 </head>
 <body class="site-mode">
 <a class="skip-link" href="#mainContent" data-lang-de="Zum Inhalt springen" data-lang-en="Skip to content">Zum Inhalt springen</a>
@@ -4977,7 +5186,7 @@ main#mainContent section#PROJECTS .prod-item { border-top: 0 !important; }
                 </p>
 
                 <a href="https://www.youtube.com/watch?v=6mEqVviTbno" target="_blank" rel="noopener noreferrer" class="music-video-link" title="Laserette auf YouTube ansehen">
-                    <img width="768" height="1095" src="music_Laserette.webp" alt="Laserette – Musikvideo auf YouTube" loading="lazy" decoding="async">
+                    <img width="768" height="1095" src="music/music_Laserette.webp" alt="Laserette – Musikvideo auf YouTube" loading="lazy" decoding="async">
                 </a>
             </div>
 
