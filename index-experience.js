@@ -77,7 +77,7 @@ const setNodeText = (node, value) => {
   if (node) node.replaceChildren(document.createTextNode(value));
 };
 setNodeText(document.getElementById("music-toggle"), t.playMusic);
-setNodeText(document.getElementById("navigate-to-main"), t.mainPage);
+setNodeText(document.querySelector("#navigate-to-main .lhu-mirror-nav-label"), t.mainPage);
 setNodeText(document.getElementById("lhu-intro-hint"), t.introHint);
 setNodeText(document.getElementById("welcome-title"), t.welcomeTitle);
 setNodeText(document.getElementById("welcome-text"), t.welcomeText);
@@ -88,8 +88,8 @@ document.getElementById("lhu-pill-buttons")?.setAttribute("aria-label", t.choose
 document.querySelector('[data-intro="red"]')?.setAttribute("aria-label", t.introRed);
 document.querySelector('[data-intro="yellow"]')?.setAttribute("aria-label", t.introYellow);
 document.querySelector('[data-intro="blue"]')?.setAttribute("aria-label", t.introBlue);
-document.getElementById("btn-skip-heads")?.replaceChildren(document.createTextNode(t.skipHeads));
-document.getElementById("btn-skip-main")?.replaceChildren(document.createTextNode(t.skipMain));
+document.querySelector("#btn-skip-heads .intro-skip-label")?.replaceChildren(document.createTextNode(t.skipHeads));
+document.querySelector("#btn-skip-main .intro-skip-label")?.replaceChildren(document.createTextNode(t.skipMain));
 document.getElementById("bg-prev")?.setAttribute("aria-label", t.previousBackground);
 document.getElementById("bg-next")?.setAttribute("aria-label", t.nextBackground);
 document.getElementById("heart-btn")?.setAttribute("aria-label", t.heartEffect);
@@ -437,6 +437,7 @@ function fitHitEnterModel(model) {
   hitEnterCamera.updateProjectionMatrix();
 }
 
+window.LHU_LOADING?.start();
 loader.load("intro%20glbs/hitenter.glb", (g) => {
   hitEnterObject = g.scene;
   hitEnterObject.traverse((child) => {
@@ -461,6 +462,12 @@ loader.load("intro%20glbs/hitenter.glb", (g) => {
     hitEnterMixer = new THREE.AnimationMixer(hitEnterObject);
     g.animations.forEach(clip => hitEnterMixer.clipAction(clip).play());
   }
+  window.LHU_LOADING?.stop();
+}, (event) => {
+  window.LHU_LOADING?.progress(event);
+}, (error) => {
+  console.error("Could not load hit-enter GLB:", error);
+  window.LHU_LOADING?.stop();
 });
 
 const hitEnterResizeObserver = new ResizeObserver(() => {
@@ -515,12 +522,12 @@ hitEnterResizeObserver.observe(hitEnterSlot);
     float hash12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
     mat2 rot(float a) { float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
     float noise(vec2 p) { vec2 i=floor(p), f=fract(p); float a=hash12(i), b=hash12(i+vec2(1.,0.)), c=hash12(i+vec2(0.,1.)), d=hash12(i+vec2(1.,1.)); vec2 u = smoothstep(0.0, 1.0, f); return mix(mix(a,b,u.x),mix(c,d,u.x),u.y); }
-    float fbm(vec2 p) { float v=0., a=0.5; for(int i=0;i<${window.LHU_LOW_END ? 3 : 5};++i){ v+=a*noise(p); p*=rot(0.45)*2.; a*=0.5; } return v; }
+    float fbm(vec2 p) { float v=0., a=0.5; for(int i=0;i<3;++i){ v+=a*noise(p); p*=rot(0.45)*2.; a*=0.5; } return v; }
     void main() {
       vec2 uv = gl_FragCoord.xy / r.xy; uv = 2.0 * uv - 1.0; uv.x *= r.x / r.y;
       uv += 2.0 * fbm(uv * 1.0 + 0.8 * t * 1.5) - 1.0;
       float dist = abs(uv.x);
-      vec3 col = hsv2rgb(vec3(h/360.0, 0.85, 1.0)) * pow(mix(0.0, 0.14, hash11(t * 1.5)) / dist, 1.0);
+      vec3 col = hsv2rgb(vec3(h/360.0, h < 0.0 ? 0.0 : 0.85, 1.0)) * pow(mix(0.0, 0.14, hash11(t * 1.5)) / dist, 1.0);
       gl_FragColor = vec4(col, clamp(max(col.r, max(col.g, col.b)), 0.0, 1.0));
     }
   `;
@@ -538,7 +545,7 @@ hitEnterResizeObserver.observe(hitEnterSlot);
 function resizeIntro() {
     const cssWidth = Math.max(1, innerWidth);
     const cssHeight = Math.max(1, innerHeight);
-    const introRenderScale = (isMobileDevice ? 0.62 : 0.78) * (window.LHU_LOW_END ? 0.72 : (window.LHU_MID_RANGE ? 0.85 : 1));
+    const introRenderScale = (isMobileDevice ? 0.52 : 0.62) * (window.LHU_LOW_END ? 0.78 : (window.LHU_MID_RANGE ? 0.9 : 1));
     W = Math.max(1, Math.round(cssWidth * introRenderScale));
     H = Math.max(1, Math.round(cssHeight * introRenderScale));
     canvas.width = W;
@@ -657,8 +664,9 @@ function animateIntro(now) {
 
   resizeIntro();
   window.addEventListener("resize", resizeIntro);
+  canvas.style.opacity = "0";
 
-  const introButtons = Array.from(document.querySelectorAll(".lhu-pill"));
+  const introButtons = Array.from(document.querySelectorAll(".lhu-orb-btn[data-intro]"));
   const introHint = document.getElementById("lhu-intro-hint");
   const introColors = { red: 0xff3b30, yellow: 0xffd60a, blue: 0x32ade6 };
   let armedVariant = null;
@@ -690,6 +698,7 @@ function animateIntro(now) {
       }
 
       introLaunched = true;
+      canvas.style.opacity = "0.85";
       introButtons.forEach(button => { button.disabled = true; });
       introVariant = chosenVariant;
 
@@ -715,16 +724,41 @@ function animateIntro(now) {
     });
   });
 })();
-/* LHU INTRO MODE: dedicated hit-enter render loop (no main stage). */
+/* LHU INTRO MODE: capped hit-enter renderer. Stop once the intro is removed. */
 (function () {
   var last = performance.now();
+  var frameId = null;
+  var frameInterval = 1000 / (window.LHU_LOW_END ? 24 : 30);
+
+  function stop() {
+    if (frameId !== null) cancelAnimationFrame(frameId);
+    frameId = null;
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = null;
+    } else {
+      start();
+    }
+  }
+
   function frame(now) {
-    requestAnimationFrame(frame);
-    if (document.hidden) { last = now; return; }
-    var delta = Math.min(0.05, (now - last) / 1000); last = now;
-    var paused = hitEnterFlashActive && now < hitEnterPauseUntil;
-    if (hitEnterFlashActive && !paused) restoreHitEnterAppearance();
-    if (hitEnterSlot && hitEnterSlot.isConnected) {
+    frameId = null;
+    if (!hitEnterSlot || !hitEnterSlot.isConnected) {
+      stop();
+      return;
+    }
+    if (document.hidden) return;
+
+    var elapsed = now - last;
+    if (elapsed >= frameInterval) {
+      var delta = Math.min(0.05, elapsed / 1000);
+      last = now;
+      var paused = hitEnterFlashActive && now < hitEnterPauseUntil;
+      if (hitEnterFlashActive && !paused) restoreHitEnterAppearance();
       if (!paused) {
         if (hitEnterMixer) hitEnterMixer.update(delta);
         if (hitEnterObject) {
@@ -735,10 +769,20 @@ function animateIntro(now) {
           }
         }
       }
-      hitEnterRenderer.render(hitEnterScene, hitEnterCamera);
+      if (hitEnterObject) hitEnterRenderer.render(hitEnterScene, hitEnterCamera);
+    }
+    frameId = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (!document.hidden && frameId === null && hitEnterSlot && hitEnterSlot.isConnected) {
+      last = performance.now();
+      frameId = requestAnimationFrame(frame);
     }
   }
-  requestAnimationFrame(frame);
+
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  start();
 })();
 
 }

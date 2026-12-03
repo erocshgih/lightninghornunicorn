@@ -301,12 +301,6 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
   z-index: 10;
   flex-shrink: 0;
 }
-  :where(html[data-lhu-css~=f07]) border-radius: 18px;
-  background: var(--card-bg);
-  box-shadow: var(--shadow-pixel);
-  transition: background 0.3s ease,
-:where(html[data-lhu-css~=f07]) box-shadow 0.3s ease;
-}
 .nav-toolbar-row{
   display: flex;
   flex: 0 0 54px;
@@ -1042,17 +1036,22 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
   transition: opacity 0.4s ease;
 }
 
-:where(html[data-lhu-css~=f18]) #lhu-intro-canvas{
+ :where(html[data-lhu-css~=f18]) #lhu-intro-canvas{
   position: fixed;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0;
   mix-blend-mode: screen;
+  transition: opacity 70ms linear;
+  will-change: opacity;
 }
 
+
 :where(html[data-lhu-css~=f18]) #lhu-intro-vignette{
+  z-index: 2;
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -1102,103 +1101,49 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
   height: 100%;
 }
 
-:where(html[data-lhu-css~=f18]) .intro-entry{
+ :where(html[data-lhu-css~=f18]) #lhu-intro .intro-entry{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  width: min(92vw, 560px);
+  gap: 12px;
 }
 
-:where(html[data-lhu-css~=f18]) #lhu-pill-buttons{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(18px, 4vw, 28px);
-}
 
- 
-:where(html[data-lhu-css~=f18]) .lhu-pill{
-  position: relative;
-  width: clamp(54px, 7.5vh, 66px);
-  height: clamp(54px, 7.5vh, 66px);
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  overflow: hidden;
-  box-shadow:
-    inset 0 -8px 16px rgba(0, 0, 0, 0.55),
-    inset 0 4px 10px rgba(255, 255, 255, 0.45),
-    0 12px 28px rgba(0, 0, 0, 0.6);
-  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, filter 0.25s ease;
+/* Three animated signal orbs */
+:where(html[data-lhu-css~=f18]) .lhu-orb-row{
+  display:flex; align-items:center; justify-content:center;
+  gap:clamp(14px,3.2vw,26px); width:100%;
 }
-:where(html[data-lhu-css~=f18]) .lhu-pill:hover{
-  transform: translateY(-3px) scale(1.06);
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:clamp(62px,8.5vh,84px); height:clamp(62px,8.5vh,84px); flex:0 0 auto;
+  padding:0; overflow:hidden; isolation:isolate; border-radius:50%;
+  border:2px solid rgba(255,255,255,.32); background:#060608; color:#fff;
+  font:800 .66rem/1 var(--font-sans); letter-spacing:.14em; text-transform:uppercase;
+  cursor:pointer; transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease;
+  -webkit-tap-highlight-color:transparent;
 }
-:where(html[data-lhu-css~=f18]) .lhu-pill:active{
-  transform: scale(0.94);
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn[data-color="red"]{--orb-glow:rgba(255,20,45,.65);border-color:rgba(255,80,95,.55);box-shadow:0 12px 28px rgba(0,0,0,.8),0 0 24px rgba(255,20,45,.28),inset 0 1px 2px rgba(255,255,255,.48);}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn[data-color="yellow"]{--orb-glow:rgba(255,205,0,.62);border-color:rgba(255,225,80,.55);box-shadow:0 12px 28px rgba(0,0,0,.8),0 0 24px rgba(255,205,0,.26),inset 0 1px 2px rgba(255,255,255,.48);}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn[data-color="blue"]{--orb-glow:rgba(20,125,255,.68);border-color:rgba(85,175,255,.55);box-shadow:0 12px 28px rgba(0,0,0,.8),0 0 24px rgba(20,125,255,.3),inset 0 1px 2px rgba(255,255,255,.48);}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn:hover{transform:translateY(-3px) scale(1.045);border-color:#fff;}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn:active{transform:translateY(1px) scale(.97);}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn.is-armed{transform:scale(1.08);border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 0 30px var(--orb-glow),inset 0 1px 2px rgba(255,255,255,.7);}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn:disabled{cursor:default;}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn canvas{
+  position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none;
 }
-:where(html[data-lhu-css~=f18]) .lhu-pill.is-armed{
-  transform: scale(1.1);
-  border-color: #fff;
-  box-shadow:
-    inset 0 -6px 12px rgba(0, 0, 0, 0.4),
-    inset 0 4px 12px rgba(255, 255, 255, 0.65),
-    0 0 0 4px rgba(255, 255, 255, 0.14),
-    0 0 32px currentColor;
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn::before,
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn::after{
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
 }
-:where(html[data-lhu-css~=f18]) .lhu-pill:disabled{ cursor: default; }
-:where(html[data-lhu-css~=f18]) .lhu-pill::before{
-  content: "";
-  position: absolute;
-  inset: -8%;
-  border-radius: 50%;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 5px,
-      rgba(255, 255, 255, 0.20) 6px 7px,
-      transparent 8px 13px
-    );
-  background-size: 100% 54px;
-  background-position: 0 0;
-  mix-blend-mode: screen;
-  opacity: 0.46;
-  animation: signalTextureScan 2.8s linear infinite;
-}
-:where(html[data-lhu-css~=f18]) .lhu-pill::after{
-  content: "";
-  position: absolute;
-  inset: -55%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 43%, rgba(255,255,255,0.34) 50%, transparent 57%);
-  mix-blend-mode: screen;
-  opacity: 0.48;
-  transform: translateX(-48%) rotate(12deg);
-  animation: signalTextureShine 5.2s ease-in-out infinite;
-}
-@keyframes signalTextureScan {
-  from { background-position: 0 -54px; }
-  to   { background-position: 0 54px; }
-}
-@keyframes signalTextureShine {
-  0%, 12% { transform: translateX(-58%) rotate(12deg); opacity: 0.08; }
-  55% { opacity: 0.52; }
-  100% { transform: translateX(58%) rotate(12deg); opacity: 0.08; }
-}
-
-:where(html[data-lhu-css~=f18]) .lhu-pill-red{
-  color: #ff3b30;
-  background: radial-gradient(circle at 32% 26%, #ffb3ad 0%, #ff3b30 36%, #8f110b 78%, #2e0302 100%);
-}
-:where(html[data-lhu-css~=f18]) .lhu-pill-yellow{
-  color: #ffd60a;
-  background: radial-gradient(circle at 32% 26%, #fff5b8 0%, #ffd60a 36%, #997400 78%, #2e2100 100%);
-}
-:where(html[data-lhu-css~=f18]) .lhu-pill-blue{
-  color: #32ade6;
-  background: radial-gradient(circle at 32% 26%, #b8e8ff 0%, #2b8be6 36%, #0c3b7a 78%, #021229 100%);
-}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn::before{z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 47%,rgba(0,0,0,.22) 52%,rgba(255,255,255,.05) 100%);}
+:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn::after{z-index:3;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.28),transparent 62%,rgba(0,0,0,.36));}
+:where(html[data-lhu-css~=f18]) .lhu-control-label{position:relative;z-index:4;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9);}
+@media(max-width:520px){:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn{width:64px;height:64px;font-size:.58rem;letter-spacing:.1em;}:where(html[data-lhu-css~=f18]) .lhu-orb-row{gap:14px;}}
+@media(max-height:700px){:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn{width:60px;height:60px;}:where(html[data-lhu-css~=f18]) .intro-entry{gap:8px;}}
+@media(prefers-reduced-motion:reduce){:where(html[data-lhu-css~=f18]) #lhu-intro .lhu-orb-btn{transition:none;}}
 
 :where(html[data-lhu-css~=f18]) #lhu-intro-hint{
   min-height: 16px;
@@ -1237,6 +1182,35 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
 :where(html[data-lhu-css~=f18]) .intro-skip-btn:active{
   transform: scale(0.96);
 }
+
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror]{
+  position:relative; isolation:isolate; overflow:hidden; min-width:min(190px,42vw);
+  border-radius:999px; background:#0a0103; color:#fff;
+  border:1.5px solid rgba(112,255,158,.68);
+  box-shadow:0 12px 28px rgba(0,0,0,.82),0 0 22px rgba(32,255,100,.32),inset 0 1px 1px rgba(255,255,255,.52);
+}
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror] canvas{
+  position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none;
+}
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror]::before,
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror]::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+}
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror]::before{
+  z-index:2; background:linear-gradient(180deg,rgba(255,255,255,.23),rgba(255,255,255,.04) 48%,rgba(0,0,0,.22) 53%,rgba(255,255,255,.08));
+}
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror]::after{
+  z-index:3; background:radial-gradient(ellipse 66% 56% at 50% 50%,rgba(8,0,2,.34),rgba(8,0,2,.02) 78%,rgba(0,0,0,.24));
+}
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-label{
+  position:relative; z-index:4; pointer-events:none; color:inherit;
+  text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.85);
+}
+:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror]:hover{
+  color:#fff; background:#0a0103; border-color:#fff;
+  box-shadow:0 16px 34px rgba(0,0,0,.9),0 0 28px rgba(255,24,54,.48),0 0 12px rgba(255,255,255,.28),inset 0 1px 1px rgba(255,255,255,.82);
+}
+@media(max-width:520px){:where(html[data-lhu-page="index"],html[data-lhu-page="3dheads"]) #intro-skip-buttons .intro-skip-btn[data-mirror]{min-width:0;padding-inline:12px;}}
 
 :where(html[data-lhu-css~=f18]) #lhu-intro-word{
   position: fixed;
@@ -1767,7 +1741,7 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
 /* --- INLINE::projects.html::index-all-controls-pill | scope p06_01 --- */
 
  
-:where(html[data-lhu-css~=p06_01]) button:not(.lhu-pill):not(.sphere-category),
+:where(html[data-lhu-css~=p06_01]) button:not(.lhu-pill):not(.sphere-category):not(.lhu-orb-btn),
 :where(html[data-lhu-css~=p06_01]) select,
 :where(html[data-lhu-css~=p06_01]) input[type="button"],
 :where(html[data-lhu-css~=p06_01]) input[type="submit"],
@@ -1798,6 +1772,7 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
 }
 
 :where(html[data-lhu-css~=p06_01]) .lhu-pill,
+:where(html[data-lhu-css~=p06_01]) .lhu-orb-btn,
 :where(html[data-lhu-css~=p06_01]) .sphere-category{
   border-radius: 50% !important;
 }
@@ -2280,7 +2255,7 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
 /* --- fragment-01-index-all-controls-pill.css | scope f01 --- */
 
  
-:where(html[data-lhu-css~=f01]) button:not(.lhu-pill):not(.sphere-category),
+:where(html[data-lhu-css~=f01]) button:not(.lhu-pill):not(.sphere-category):not(.lhu-orb-btn),
 :where(html[data-lhu-css~=f01]) select,
 :where(html[data-lhu-css~=f01]) input[type="button"],
 :where(html[data-lhu-css~=f01]) input[type="submit"],
@@ -2311,6 +2286,7 @@ html:where([data-lhu-css~=f07])[data-theme="crt"]::after{
 }
 
 :where(html[data-lhu-css~=f01]) .lhu-pill,
+:where(html[data-lhu-css~=f01]) .lhu-orb-btn,
 :where(html[data-lhu-css~=f01]) .sphere-category{
   border-radius: 50% !important;
 }
