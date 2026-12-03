@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirror Pills &amp; Synchronized Heartbeat Orbs</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 42%, #1b070d 0%, #060608 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Kompaktes, edles Control-Deck für beide Button-Gruppen */
+    .control-deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+      width: 100%;
+      max-width: 740px;
+      padding: 36px 28px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Obere Reihe: Die 2 Mirror-Pill-Buttons */
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(250px, 320px));
+      gap: 22px 26px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .control-deck {
+        padding: 28px 16px;
+        gap: 28px;
+      }
+      .pill-row {
+        grid-template-columns: minmax(240px, 360px);
+        gap: 16px;
+      }
+    }
+
+    .mirror-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 68px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      background: #0a0103;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.85),
+        0 0 24px rgba(255, 18, 48, 0.24),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        inset 0 -1px 2px rgba(255, 30, 60, 0.45);
+      transition:
+        transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mirror-pill:hover {
+      transform: translateY(-2px) scale(1.025);
+      border-color: #ffffff;
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.92),
+        0 0 30px rgba(255, 24, 54, 0.55),
+        0 0 14px rgba(255, 255, 255, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .mirror-pill:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .mirror-pill canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .mirror-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 9999px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.05) 47%,
+        rgba(0, 0, 0, 0.22) 50%,
+        rgba(255, 255, 255, 0.04) 92%,
+        rgba(255, 255, 255, 0.18) 100%
+      );
+    }
+
+    .mirror-pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse 64% 52% at 50% 50%,
+        rgba(8, 0, 2, 0.48) 0%,
+        rgba(8, 0, 2, 0.04) 78%,
+        rgba(0, 0, 0, 0.26) 100%
+      );
+    }
+
+    .mirror-pill .label {
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+      text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.95),
+        0 0 14px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Feine Trennlinie */
+    .deck-divider {
+      width: 82%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 100%
+      );
+    }
+
+    /* Untere Reihe: Die 3 synchronen runden Farb-Buttons */
+    .orb-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      width: 100%;
+    }
+
+    .heartbeat-orb {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.32);
+      background: #060608;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .heartbeat-orb[data-color="red"] {
+      border-color: rgba(255, 80, 95, 0.55);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.88),
+        0 0 28px rgba(255, 20, 45, 0.32),
+        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .heartbeat-orb[data-color="yellow"] {
+      border-color: rgba(255, 225, 80, 0.55);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.88),
+        0 0 28px rgba(255, 205, 0, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .heartbeat-orb[data-color="blue"] {
+      border-color: rgba(85, 175, 255, 0.55);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.88),
+        0 0 28px rgba(20, 125, 255, 0.34),
+        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .heartbeat-orb:hover {
+      transform: translateY(-3px) scale(1.045);
+      border-color: #ffffff;
+    }
+
+    .heartbeat-orb[data-color="red"]:hover {
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.92),
+        0 0 38px rgba(255, 25, 50, 0.65),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .heartbeat-orb[data-color="yellow"]:hover {
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.92),
+        0 0 38px rgba(255, 210, 0, 0.62),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .heartbeat-orb[data-color="blue"]:hover {
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.92),
+        0 0 38px rgba(25, 135, 255, 0.68),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .heartbeat-orb:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .heartbeat-orb canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .heartbeat-orb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 50%;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.04) 46%,
+        rgba(0, 0, 0, 0.2) 52%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+    }
+
+    .heartbeat-orb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(0, 0, 0, 0.28) 0%,
+        transparent 62%,
+        rgba(0, 0, 0, 0.36) 100%
+      );
+    }
+
+    .heartbeat-orb .label {
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+      text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.95),
+        0 0 12px rgba(0, 0, 0, 0.9);
+    }
+
+    @media (max-width: 520px) {
+      .orb-row {
+        gap: 16px;
+      }
+      .heartbeat-orb {
+        width: 96px;
+        height: 96px;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="control-deck">
+    <section class="pill-row" id="pillRow"></section>
+    <div class="deck-divider"></div>
+    <section class="orb-row" id="orbRow"></section>
+  </main>
+
+  <script>
+    /* =========================================================
+       1. MIRROR PILLS (Liquid Mercury & Venetian Mirror)
+       ========================================================= */
+    const PILL_CONFIGS = [
+      { name: "Liquid Mercury",  fn: "liquidMercury"  },
+      { name: "Venetian Mirror", fn: "venetianMirror" }
+    ];
+
+    function redWhiteMirrorPalette(intensity, chromeBoost = 0) {
+      const v = Math.min(1.25, Math.max(0, intensity + chromeBoost));
+      let r = 10;
+      let g = 1;
+      let b = 3;
+
+      if (v > 0.82) {
+        const w = Math.min(1, (v - 0.82) / 0.18);
+        r = 255;
+        g = 75 + w * 180;
+        b = 88 + w * 167;
+      } else if (v > 0.42) {
+        const red = (v - 0.42) / 0.40;
+        r = 155 + red * 100;
+        g = 4 + red * 22;
+        b = 14 + red * 30;
+      } else if (v > 0.16) {
+        const tail = (v - 0.16) / 0.26;
+        r = 20 + tail * 125;
+        g = 1;
+        b = 4 + tail * 10;
+      }
+
+      return [Math.round(r), Math.round(g), Math.round(b)];
+    }
+
+    const PILL_SHADERS = {
+      liquidMercury(nx, ny, t, burst) {
+        const ax = Math.abs(nx);
+        const ay = Math.abs(ny);
+        const wx = ax + Math.sin(ay * 8.0 - t * 3.8) * 0.055;
+        const wy = ay + Math.cos(ax * 11.0 - t * 3.8) * 0.055;
+        const d = wx * 2.4 + wy;
+        const wave = Math.sin(d * 8.5 - t * 4.8) * 0.5 + 0.5;
+        const specular = Math.pow(wave, 3.2) * 0.35;
+        const core = Math.max(0, 1 - d * 2.6) * (0.35 + burst * 0.9);
+        return redWhiteMirrorPalette(wave * 0.92 + core, specular);
+      },
+
+      venetianMirror(nx, ny, t, burst, px, py, w) {
+        const slatWidth = w / 31;
+        const slatPos = px / slatWidth;
+        const slat = Math.floor(slatPos);
+        const slatFrac = slatPos - slat;
+        const isReflectedSlat = (slat & 1) === 1;
+        const d = Math.abs(nx * 2.45) + Math.abs(ny);
+        const shift = isReflectedSlat ? 0.5 : 0.0;
+        const wave = ((d * 1.9 - t * 1.3 + shift) % 1 + 1) % 1;
+        const slatHighlight = Math.exp(-slatFrac * 6.5) * 0.18;
+        const core = Math.max(0, 1 - d * 2.6) * (0.35 + burst * 0.9);
+        return redWhiteMirrorPalette(wave * (isReflectedSlat ? 0.88 : 1.0) + core, slatHighlight);
+      }
+    };
+
+    const pillRow = document.getElementById("pillRow");
+    const pillInstances = [];
+    const PILL_W = 320;
+    const PILL_H = 68;
+
+    PILL_CONFIGS.forEach((cfg, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "mirror-pill";
+      btn.type = "button";
+      btn.innerHTML = `
+        <canvas width="${PILL_W}" height="${PILL_H}"></canvas>
+        <span class="label">${cfg.name}</span>
+      `;
+
+      const canvas = btn.querySelector("canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const inst = {
+        cfg,
+        ctx,
+        imgData: ctx.createImageData(PILL_W, PILL_H),
+        hovered: false,
+        burst: 0,
+        localTime: idx * 1.1
+      };
+
+      btn.addEventListener("mouseenter", () => { inst.hovered = true; });
+      btn.addEventListener("mouseleave", () => { inst.hovered = false; });
+      btn.addEventListener("touchstart", () => { inst.hovered = true; }, { passive: true });
+      btn.addEventListener("touchend", () => { inst.hovered = false; }, { passive: true });
+      btn.addEventListener("focus", () => { inst.hovered = true; });
+      btn.addEventListener("blur", () => { inst.hovered = false; });
+      btn.addEventListener("click", () => { inst.burst = 1.0; });
+
+      pillRow.appendChild(btn);
+      pillInstances.push(inst);
+    });
+
+    /* =========================================================
+       2. SYNCHRONIZED HEARTBEAT ORBS (Rot, Gelb, Blau)
+       ========================================================= */
+    const ORB_CONFIGS = [
+      { label: "Rot",  color: "red"    },
+      { label: "Gelb", color: "yellow" },
+      { label: "Blau", color: "blue"   }
+    ];
+
+    const ORB_PALETTES = {
+      red(intensity) {
+        const v = Math.min(1.25, Math.max(0, intensity));
+        if (v > 0.85) {
+          const w = Math.min(1, (v - 0.85) / 0.2);
+          return [255, Math.round(55 + w * 185), Math.round(65 + w * 175)];
+        }
+        if (v > 0.35) {
+          const t = (v - 0.35) / 0.5;
+          return [Math.round(135 + t * 120), Math.round(4 + t * 24), Math.round(12 + t * 28)];
+        }
+        const tail = v / 0.35;
+        return [Math.round(14 + tail * 121), Math.round(1 + tail * 3), Math.round(3 + tail * 9)];
+      },
+
+      yellow(intensity) {
+        const v = Math.min(1.25, Math.max(0, intensity));
+        if (v > 0.85) {
+          const w = Math.min(1, (v - 0.85) / 0.2);
+          return [255, Math.round(220 + w * 35), Math.round(40 + w * 190)];
+        }
+        if (v > 0.35) {
+          const t = (v - 0.35) / 0.5;
+          return [Math.round(140 + t * 115), Math.round(98 + t * 122), 0];
+        }
+        const tail = v / 0.35;
+        return [Math.round(16 + tail * 124), Math.round(10 + tail * 88), 0];
+      },
+
+      blue(intensity) {
+        const v = Math.min(1.25, Math.max(0, intensity));
+        if (v > 0.85) {
+          const w = Math.min(1, (v - 0.85) / 0.2);
+          return [Math.round(55 + w * 180), Math.round(150 + w * 100), 255];
+        }
+        if (v > 0.35) {
+          const t = (v - 0.35) / 0.5;
+          return [Math.round(4 + t * 22), Math.round(45 + t * 95), Math.round(145 + t * 110)];
+        }
+        const tail = v / 0.35;
+        return [Math.round(2 + tail * 2), Math.round(6 + tail * 39), Math.round(18 + tail * 127)];
+      }
+    };
+
+    const orbRow = document.getElementById("orbRow");
+    const orbInstances = [];
+    const ORB_SIZE = 136;
+
+    ORB_CONFIGS.forEach((cfg) => {
+      const btn = document.createElement("button");
+      btn.className = "heartbeat-orb";
+      btn.type = "button";
+      btn.dataset.color = cfg.color;
+      btn.innerHTML = `
+        <canvas width="${ORB_SIZE}" height="${ORB_SIZE}"></canvas>
+        <span class="label">${cfg.label}</span>
+      `;
+
+      const canvas = btn.querySelector("canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const inst = {
+        cfg,
+        ctx,
+        imgData: ctx.createImageData(ORB_SIZE, ORB_SIZE),
+        hovered: false,
+        burst: 0
+      };
+
+      btn.addEventListener("mouseenter", () => { inst.hovered = true; });
+      btn.addEventListener("mouseleave", () => { inst.hovered = false; });
+      btn.addEventListener("touchstart", () => { inst.hovered = true; }, { passive: true });
+      btn.addEventListener("touchend", () => { inst.hovered = false; }, { passive: true });
+      btn.addEventListener("focus", () => { inst.hovered = true; });
+      btn.addEventListener("blur", () => { inst.hovered = false; });
+      btn.addEventListener("click", () => { inst.burst = 1.0; });
+
+      orbRow.appendChild(btn);
+      orbInstances.push(inst);
+    });
+
+    /* =========================================================
+       3. GEMEINSAMER RENDER-LOOP
+       ========================================================= */
+    let sharedOrbTime = 0;
+    let lastTime = performance.now();
+
+    function renderLoop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      // A) Mirror-Pills rendern
+      for (let i = 0; i < pillInstances.length; i++) {
+        const inst = pillInstances[i];
+        inst.localTime += dt * (inst.hovered ? 1.75 : 1.0);
+        inst.burst = Math.max(0, inst.burst - dt * 2.1);
+
+        const data = inst.imgData.data;
+        const shader = PILL_SHADERS[inst.cfg.fn];
+
+        let ptr = 0;
+        for (let py = 0; py < PILL_H; py++) {
+          const ny = ((py + 0.5) / PILL_H) * 2 - 1;
+          for (let px = 0; px < PILL_W; px++) {
+            const nx = ((px + 0.5) / PILL_W) * 2 - 1;
+            const [r, g, b] = shader(nx, ny, inst.localTime, inst.burst, px, py, PILL_W);
+
+            data[ptr]     = r;
+            data[ptr + 1] = g;
+            data[ptr + 2] = b;
+            data[ptr + 3] = 255;
+            ptr += 4;
+          }
+        }
+
+        inst.ctx.putImageData(inst.imgData, 0, 0);
+      }
+
+      // B) Drei Farb-Buttons zu 100 % synchron rendern
+      const anyOrbHovered = orbInstances.some((inst) => inst.hovered);
+      sharedOrbTime += dt * (anyOrbHovered ? 1.5 : 1.0);
+
+      const beat1 = (sharedOrbTime * 1.1) % 1;
+      const beat2 = (beat1 - 0.22 + 1) % 1;
+      const corePulse = Math.exp(-beat1 * 8.5) + Math.exp(-beat2 * 9.5) * 0.75;
+
+      for (let i = 0; i < orbInstances.length; i++) {
+        const inst = orbInstances[i];
+        inst.burst = Math.max(0, inst.burst - dt * 2.0);
+
+        const data = inst.imgData.data;
+        const paletteFn = ORB_PALETTES[inst.cfg.color];
+        const burst = inst.burst;
+
+        let ptr = 0;
+        for (let py = 0; py < ORB_SIZE; py++) {
+          const ny = ((py + 0.5) / ORB_SIZE) * 2 - 1;
+          for (let px = 0; px < ORB_SIZE; px++) {
+            const nx = ((px + 0.5) / ORB_SIZE) * 2 - 1;
+            const d = Math.hypot(nx, ny);
+
+            const wave1 = Math.exp(-Math.pow((d - beat1 * 1.25) * 7.2, 2));
+            const wave2 = Math.exp(-Math.pow((d - beat2 * 1.25) * 8.2, 2)) * 0.72;
+            const core = Math.exp(-d * 3.8) * (0.28 + corePulse * 0.62 + burst * 0.9);
+            const clickRing = burst > 0.01
+              ? Math.exp(-Math.pow((d - (1 - burst) * 1.25) * 8.0, 2)) * burst * 0.9
+              : 0;
+
+            const [r, g, b] = paletteFn(wave1 + wave2 + core + clickRing);
+
+            data[ptr]     = r;
+            data[ptr + 1] = g;
+            data[ptr + 2] = b;
+            data[ptr + 3] = 255;
+            ptr += 4;
+          }
+        }
+
+        inst.ctx.putImageData(inst.imgData, 0, 0);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    requestAnimationFrame(renderLoop);
+  </script>
+</body>
+</html>
