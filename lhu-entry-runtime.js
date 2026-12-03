@@ -371,8 +371,12 @@ function drawBg(now = performance.now()) {
   if (!buttons.length && !orbs.length) return;
 
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
-  const frameInterval = reducedMotion ? 1000 / 8 : 1000 / (window.LHU_LOW_END ? 24 : 30);
-  const motionScale = reducedMotion ? 0.28 : 1;
+  // Keep the decorative material visibly alive on desktop. Reduced-motion
+  // lowers the cadence gently instead of freezing the canvas after one frame.
+  const frameInterval = reducedMotion
+    ? 1000 / 24
+    : 1000 / (window.LHU_LOW_END ? 30 : 45);
+  const motionScale = reducedMotion ? 0.78 : 2.15;
   let lastDraw = 0;
   let sharedTime = 0;
   let hasDrawn = false;
@@ -518,7 +522,7 @@ function drawBg(now = performance.now()) {
     sharedTime += dt * (orbInstances.some(item => item.hovered) ? 1.5 : 1);
     for (const instance of mirrorInstances) {
       if (!isVisible(instance)) continue;
-      instance.time += dt * (instance.hovered ? 1.75 : 1) * motionScale;
+      instance.time += dt * (instance.hovered ? 1.35 : 1) * motionScale;
       instance.burst = Math.max(0, instance.burst - dt * 2.1);
       drawMirror(instance);
     }
