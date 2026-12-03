@@ -13,9 +13,18 @@ shared helper runtime and their own inline code. Only one WebGL context each.
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <base href="/"/>
+<script id="lhu-base-path">
+(function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+</script>
 <title>3D Heads - Lightning Horn Unicorn</title>
 
-<link rel="canonical" href="/3dheads"/>
+<link rel="canonical" href="https://www.lightninghornunicorn.com/3dheads"/>
 <link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
 <link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
@@ -1726,7 +1735,7 @@ body.intro-mode {
 <div class="lhu-fallback-box">
 <h2 data-lang-de="3D NICHT VERFÜGBAR" data-lang-en="3D NOT AVAILABLE">3D NICHT VERFÜGBAR</h2>
 <p data-lang-de="Dieses Gerät oder dieser Browser unterstützt kein WebGL bzw. der Grafikkontext wurde verloren. Die restliche Website funktioniert trotzdem." data-lang-en="This device or browser does not support WebGL, or the graphics context was lost. The rest of the website still works.">Dieses Gerät oder dieser Browser unterstützt kein WebGL bzw. der Grafikkontext wurde verloren. Die restliche Website funktioniert trotzdem.</p>
-<a href="/about.html" data-lang-de="Zur Website" data-lang-en="To the website">Zur Website</a>
+<a href="about.html" data-lang-de="Zur Website" data-lang-en="To the website">Zur Website</a>
 </div>
 </div>
 <a class="skip-link" href="#mainContent" data-lang-de="Zum Inhalt springen" data-lang-en="Skip to content">Zum Inhalt springen</a>
@@ -2297,7 +2306,7 @@ function drawBg(now = performance.now()) {
 document.addEventListener('click', function (event) {
   var el = event.target.closest ? event.target : event.target.parentElement;
   if (!el) return;
-  if (el.closest('#btn-skip-main, #navigate-to-main')) { event.stopPropagation(); event.preventDefault(); window.location.assign('/about.html'); }
+  if (el.closest('#btn-skip-main, #navigate-to-main')) { event.stopPropagation(); event.preventDefault(); window.location.assign('about.html'); }
   if (el.closest('#btn-skip-heads')) { event.stopPropagation(); event.preventDefault(); }
 }, true);
 </script>

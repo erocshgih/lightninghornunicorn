@@ -438,38 +438,40 @@ function setCategoryMenuOpen(open) {
   // Category content lives in the standalone HTML pages. Route changes use
   // normal document navigation; no text fragments are fetched or injected.
   // Clean canonical routes: no numbers, no file extensions.
+  const LHU_BASE_PATH = new URL(document.baseURI).pathname.replace(/\/+$/, '');
+  const lhuPath = (path) => LHU_BASE_PATH + path;
   const categoryPaths = {
-    'ABOUT': '/about',
-    'VHS MULTIVERSE': '/vhsmultiverse',
-    'HUMANART': '/humanart',
-    'PROJECTS': '/projects',
-    'STORYTIME': '/storytime',
-    'MUSIC': '/music',
-    'CONTACT': '/contact',
-    'DONATE': '/donate'
+    'ABOUT': lhuPath('/about'),
+    'VHS MULTIVERSE': lhuPath('/vhsmultiverse'),
+    'HUMANART': lhuPath('/humanart'),
+    'PROJECTS': lhuPath('/projects'),
+    'STORYTIME': lhuPath('/storytime'),
+    'MUSIC': lhuPath('/music'),
+    'CONTACT': lhuPath('/contact'),
+    'DONATE': lhuPath('/donate')
   };
   // Old numbered routes and old .html bookmark URLs stay valid as aliases.
   const legacyCategoryPaths = {
-    'ABOUT': '/01_about',
-    'VHS MULTIVERSE': '/02_vhsmultiverse',
-    'HUMANART': '/03_humanart',
-    'PROJECTS': '/04_projects',
-    'STORYTIME': '/05_storytime',
-    'MUSIC': '/06_music',
-    'CONTACT': '/07_contact',
-    'DONATE': '/08_donate'
+    'ABOUT': lhuPath('/01_about'),
+    'VHS MULTIVERSE': lhuPath('/02_vhsmultiverse'),
+    'HUMANART': lhuPath('/03_humanart'),
+    'PROJECTS': lhuPath('/04_projects'),
+    'STORYTIME': lhuPath('/05_storytime'),
+    'MUSIC': lhuPath('/06_music'),
+    'CONTACT': lhuPath('/07_contact'),
+    'DONATE': lhuPath('/08_donate')
   };
   // The old UI label "HIRE ME" produced this bookmark; keep it as an alias.
-  const legacyUiAliases = { 'CONTACT': '/hire-me' };
+  const legacyUiAliases = { 'CONTACT': lhuPath('/hire-me') };
   const legacyFileRoutes = {
-    'ABOUT': '/01_about.html',
-    'VHS MULTIVERSE': '/02_vhsmultiverse.html',
-    'HUMANART': '/03_humanart.html',
-    'PROJECTS': '/04_projects.html',
-    'STORYTIME': '/05_storytime.html',
-    'MUSIC': '/06_music.html',
-    'CONTACT': '/07_contact.html',
-    'DONATE': '/08_donate.html'
+    'ABOUT': lhuPath('/01_about.html'),
+    'VHS MULTIVERSE': lhuPath('/02_vhsmultiverse.html'),
+    'HUMANART': lhuPath('/03_humanart.html'),
+    'PROJECTS': lhuPath('/04_projects.html'),
+    'STORYTIME': lhuPath('/05_storytime.html'),
+    'MUSIC': lhuPath('/06_music.html'),
+    'CONTACT': lhuPath('/07_contact.html'),
+    'DONATE': lhuPath('/08_donate.html')
   };
   const routeCategories = Object.fromEntries(
     [...Object.entries(categoryPaths), ...Object.entries(legacyCategoryPaths), ...Object.entries(legacyUiAliases), ...Object.entries(legacyFileRoutes)]
@@ -481,7 +483,7 @@ function setCategoryMenuOpen(open) {
 
 function setCanonical(category) {
     const route = categoryPaths[category];
-    if (canonicalEl && route) canonicalEl.href = new URL(route, window.location.origin).href;
+    if (canonicalEl && route) canonicalEl.href = 'https://www.lightninghornunicorn.com' + route.slice(LHU_BASE_PATH.length);
   }
 
 function restoreGithubPagesRoute() {
@@ -504,7 +506,7 @@ function restoreGithubPagesRoute() {
 function categoryFromHash(hash = window.location.hash) {
     const normalized = (hash ? (hash.startsWith('#/') ? hash : '#/' + hash.slice(1).replace(/^\//, '')) : '').toLowerCase();
     const hashRoutes = Object.fromEntries(
-      Object.entries(routeCategories).map(([route, category]) => [route.replace(/^\//, '#/'), category])
+      Object.entries(routeCategories).map(([route, category]) => [route.slice(LHU_BASE_PATH.length).replace(/^\//, '#/'), category])
     );
     return hashRoutes[normalized.replace(/\/+$/, '')] || null;
   }
@@ -512,8 +514,8 @@ function categoryFromHash(hash = window.location.hash) {
 function categoryFromLocation() {
 
     // (seit Entfernung der Verzeichnis-Stubs gibt es dafür keine Datei mehr).
-    if (normalizePath(window.location.pathname) === '/downloads') {
-      window.location.replace('/downloads.html' + window.location.search + window.location.hash);
+    if (normalizePath(window.location.pathname) === lhuPath('/downloads')) {
+      window.location.replace(lhuPath('downloads.html') + window.location.search + window.location.hash);
       return null;
     }
     const restored = restoreGithubPagesRoute();
@@ -907,7 +909,7 @@ function loop(time) {
     }
     const atRoot = window.location.pathname.replace(/\/+$/, '') === '';
     if (atRoot) window.location.reload();
-    else window.location.assign('/');
+    else window.location.assign(lhuPath('index.html'));
   };
 
   // From the intro, MAIN PAGE enters the site. From inside a category page,
@@ -953,15 +955,17 @@ function restoreCategoryFromLocation() {
   /* SHARED: lhu-page-runtime v1 — 8 copies, change all together */
   /* Purpose-built for standalone category pages. Derived from lhu-shared-js. */
 
+  var LHU_BASE_PATH = new URL(document.baseURI).pathname.replace(/\/+$/, '');
+  var lhuPath = function (path) { return LHU_BASE_PATH + '/' + path.replace(/^\//, ''); };
   var ROUTES = {
-    'ABOUT': '/about.html',
-    'VHS MULTIVERSE': '/vhsmultiverse.html',
-    'HUMANART': '/humanart.html',
-    'PROJECTS': '/projects.html',
-    'STORYTIME': '/storytime.html',
-    'MUSIC': '/music.html',
-    'CONTACT': '/contact.html',
-    'DONATE': '/donate.html'
+    'ABOUT': lhuPath('about.html'),
+    'VHS MULTIVERSE': lhuPath('vhsmultiverse.html'),
+    'HUMANART': lhuPath('humanart.html'),
+    'PROJECTS': lhuPath('projects.html'),
+    'STORYTIME': lhuPath('storytime.html'),
+    'MUSIC': lhuPath('music.html'),
+    'CONTACT': lhuPath('contact.html'),
+    'DONATE': lhuPath('donate.html')
   };
   var CATS = ['ABOUT', 'VHS MULTIVERSE', 'HUMANART', 'PROJECTS', 'STORYTIME', 'MUSIC', 'CONTACT', 'DONATE'];
 

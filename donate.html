@@ -19,9 +19,18 @@ Routing: /<category> is served by 404.html and redirected here.
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <base href="/"/>
+<script id="lhu-base-path">
+(function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+</script>
 <title>Donate - Lightning Horn Unicorn</title>
 
-<link rel="canonical" href="/donate"/>
+<link rel="canonical" href="https://www.lightninghornunicorn.com/donate"/>
 <link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
 <link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
