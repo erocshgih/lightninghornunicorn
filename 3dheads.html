@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<!--
+LH UNICORN — SELF-CONTAINED ENTRY PAGE
+index.html: intro portal, three signal pills, hit-enter GLB, buttons.
+3dheads.html: 3D stage, head gallery, Kobo studio, effects, quotes, music-driven dance.
+Both carry the shared design CSS, a small module for their 3D renderer, the
+shared helper runtime and their own inline code. Only one WebGL context each.
+-->
+<html data-lhu-css="f20 f01 f02 f03 f10 f05 f06 f16 p10_01 f17 f12" data-lhu-page="3dheads" data-theme="dark" lang="de">
+ <!-- LHU main page: shell, audio, 2d bg, 3d stage, shared js, marble, 404 mirror -->
+ <head>
+  <script>
+   try{var t=localStorage.getItem("lhu-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <base href="/"/>
+  <script id="lhu-base-path">
+   (function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+  </script>
+  <title>
+   3D Heads - Lightning Horn Unicorn
+  </title>
+  <link href="https://www.lightninghornunicorn.com/3dheads" rel="canonical"/>
+  <link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
+  <link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
+  <meta content="3D Heads - Lightning Horn Unicorn - 3D heads, sound packs and creative experiments." name="description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://www.lightninghornunicorn.com/3dheads" property="og:url"/>
+  <meta content="3D Heads - Lightning Horn Unicorn" property="og:title"/>
+  <meta content="Independent creative universe of Vienna-based artist Vedran Lukic." property="og:description"/>
+  <meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="3D Heads - Lightning Horn Unicorn" name="twitter:title"/>
+  <meta content="Independent creative universe of Vienna-based artist Vedran Lukic." name="twitter:description"/>
+  <meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" name="twitter:image"/>
+  <meta content="Vedran Lukic" name="author"/>
+  <meta content="#070708" name="theme-color"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+  <script type="importmap">
+   {
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+  </script>
+  <link href="lhu-entry.css" rel="stylesheet"/>
+  <link href="lhu-core-01.css" rel="stylesheet"/>
+  <link href="lhu-core-02.css" rel="stylesheet"/>
+ </head>
+ <body class="heads-mode">
+  <div class="lhu-fallback" role="alert">
+   <div class="lhu-fallback-box">
+    <h2 data-lang-de="3D NICHT VERF&Uuml;GBAR" data-lang-en="3D NOT AVAILABLE">
+     3D NICHT VERF&Uuml;GBAR
+    </h2>
+    <p data-lang-de="Dieses Ger&auml;t oder dieser Browser unterst&uuml;tzt kein WebGL bzw. der Grafikkontext wurde verloren. Die restliche Website funktioniert trotzdem." data-lang-en="This device or browser does not support WebGL, or the graphics context was lost. The rest of the website still works.">
+     Dieses Ger&auml;t oder dieser Browser unterst&uuml;tzt kein WebGL bzw. der Grafikkontext wurde verloren. Die restliche Website funktioniert trotzdem.
+    </p>
+    <a data-lang-de="Zur Website" data-lang-en="To the website" href="about.html">
+     Zur Website
+    </a>
+   </div>
+  </div>
+  <a class="skip-link" data-lang-de="Zum Inhalt springen" data-lang-en="Skip to content" href="#mainContent">
+   Zum Inhalt springen
+  </a>
+  <audio id="quackAudio" preload="metadata" src="soundfx/quack01.mp3">
+  </audio>
+  <audio crossorigin="anonymous" id="background-music" loop="" preload="metadata">
+   <source src="demosongs/GOAT.mp3" type="audio/mpeg"/>
+  </audio>
+  <audio id="snd-wolf" preload="metadata" src="soundfx/wolfwhistle.mp3">
+  </audio>
+  <audio id="snd-rizz" preload="metadata" src="soundfx/rizz-sound-effect.mp3">
+  </audio>
+  <audio id="snd-rainbow" preload="metadata" src="soundfx/rainbow.mp3">
+  </audio>
+  <div id="lhu-index-experience">
+   <canvas id="matrix-bg">
+   </canvas>
+   <div id="heart-emojis">
+   </div>
+   <div id="rainbow-emojis">
+   </div>
+   <div aria-atomic="true" aria-live="polite" id="wisdom-display">
+   </div>
+   <div id="shmup-container">
+    <div class="shmup-center">
+     <div class="shmup-beam right" style="--angle: 0deg; --speed: 0.25s; --delay: 0s;">
+     </div>
+     <div class="shmup-beam right" style="--angle: 18deg; --speed: 0.25s; --delay: 0.08s;">
+     </div>
+     <div class="shmup-beam right" style="--angle: -18deg; --speed: 0.25s; --delay: 0.08s;">
+     </div>
+     <div class="shmup-beam left" style="--angle: 0deg; --speed: 0.25s; --delay: 0s;">
+     </div>
+     <div class="shmup-beam left" style="--angle: -18deg; --speed: 0.25s; --delay: 0.08s;">
+     </div>
+     <div class="shmup-beam left" style="--angle: 18deg; --speed: 0.25s; --delay: 0.08s;">
+     </div>
+    </div>
+   </div>
+   <div id="rainbow-aura">
+   </div>
+   <div id="container3D">
+   </div>
+   <p class="sr-only" id="lhu-site-description">
+    Lightning Horn Unicorn (LHU) is the independent creative universe of Vienna-based artist Vedran Lukic, with cocreator and creative partner Aether Veylan.
+   </p>
+   <div aria-hidden="true" id="index-loading">
+    <canvas class="hypnoload-ascii" height="360" id="index-hypno-ascii" width="360">
+    </canvas>
+    <span class="loading-text">
+     LOADING
+    </span>
+   </div>
+   <div aria-label="3D stage effects" data-mood="daylight" hidden="" id="kobo-3d-overlay">
+    <div aria-hidden="true" class="kobo-drop-hint" id="kobo-drop-hint">
+     DROP GLB TO LOAD
+    </div>
+    <div aria-hidden="true" id="kobo-marble-sheen">
+    </div>
+   </div>
+   <div aria-hidden="true" class="kobo-dock-wrap" id="kobo-dock-wrap">
+    <section aria-label="3D settings" class="kobo-panel-card" id="kobo-drawer-card">
+     <div aria-live="polite" class="kobo-load-status" hidden="" id="kobo-load-status" role="status">
+      <div>
+       <span id="kobo-load-title">
+        LOADING GLB
+       </span>
+       <strong id="kobo-load-percent">
+        0%
+       </strong>
+      </div>
+      <div class="kobo-load-track">
+       <span id="kobo-load-bar">
+       </span>
+      </div>
+      <small id="kobo-load-detail">
+       Preparing model&hellip;
+      </small>
+     </div>
+     <div class="kobo-panel-card-inner">
+      <div class="kobo-panel-card" id="kobo-panel-surface">
+       <div class="kobo-row kobo-import-row">
+        <span class="kobo-row-label">
+         IMPORT
+        </span>
+        <button class="kobo-chip" id="kobo-upload-btn" type="button">
+         ＋ GLB IMPORT
+        </button>
+        <span class="kobo-import-hint">
+         DROP .GLB INTO THE VIEWPORT
+        </span>
+        <input accept=".glb" aria-label="Import GLB model" hidden="" id="kobo-file-input" type="file"/>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         MATERIAL
+        </span>
+        <div class="kobo-chip-scroll" id="kobo-shader-modes">
+         <button class="kobo-chip is-active" data-mode="texture" type="button">
+          TEXTURE
+         </button>
+         <button class="kobo-chip" data-mode="solid" type="button">
+          SOLID
+         </button>
+         <button class="kobo-chip" data-mode="wire" type="button">
+          WIRE
+         </button>
+         <button class="kobo-chip" data-mode="holo" type="button">
+          HOLO
+         </button>
+         <button class="kobo-chip" data-mode="granite" type="button">
+          GRANITE
+         </button>
+         <button class="kobo-chip" data-mode="gold" type="button">
+          GOLD
+         </button>
+         <button class="kobo-chip" data-mode="chrome" type="button">
+          CHROME
+         </button>
+         <button class="kobo-chip" data-mode="glitch" type="button">
+          GLITCH
+         </button>
+         <button class="kobo-chip" data-mode="netrix" type="button">
+          NETRIX
+         </button>
+         <button class="kobo-chip" data-mode="normals" type="button">
+          NORMALS
+         </button>
+        </div>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         LIGHT MOOD
+        </span>
+        <div class="kobo-chip-scroll" id="kobo-mood-modes">
+         <button class="kobo-chip is-active" data-mood-btn="daylight" type="button">
+          DAYLIGHT
+         </button>
+         <button class="kobo-chip" data-mood-btn="midnight" type="button">
+          MIDNIGHT
+         </button>
+         <button class="kobo-chip" data-mood-btn="sunset" type="button">
+          SUNSET
+         </button>
+         <button class="kobo-chip" data-mood-btn="neon" type="button">
+          NEON
+         </button>
+        </div>
+       </div>
+      </div>
+      <div class="kobo-panel-card" hidden="" id="kobo-panel-optics">
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         CAMERA
+        </span>
+        <div class="kobo-chip-scroll" id="kobo-cam-angles">
+         <button class="kobo-chip" data-angle="front" type="button">
+          FRONT
+         </button>
+         <button class="kobo-chip is-active" data-angle="threequarter" type="button">
+          3/4 HERO
+         </button>
+         <button class="kobo-chip" data-angle="profile" type="button">
+          PROFILE
+         </button>
+         <button class="kobo-chip" data-angle="top" type="button">
+          TOP
+         </button>
+         <button class="kobo-chip" data-angle="reset" type="button">
+          RESET
+         </button>
+         <button class="kobo-chip is-active" id="kobo-turntable-btn" type="button">
+          TURNTABLE
+         </button>
+         <button class="kobo-chip" id="kobo-zoom-in" type="button">
+          ZOOM +
+         </button>
+         <button class="kobo-chip" id="kobo-zoom-out" type="button">
+          ZOOM &minus;
+         </button>
+        </div>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         OPTICS
+        </span>
+        <label class="kobo-slider-group">
+         <span>
+          FOV
+          <strong id="kobo-fov-val">
+           42&deg;
+          </strong>
+         </span>
+         <input id="kobo-fov-slider" max="85" min="24" step="1" type="range" value="42"/>
+        </label>
+        <label class="kobo-slider-group">
+         <span>
+          NEAR SLICER
+          <strong id="kobo-clip-val">
+           0%
+          </strong>
+         </span>
+         <input id="kobo-clip-slider" max="100" min="0" step="1" type="range" value="0"/>
+        </label>
+       </div>
+      </div>
+      <div class="kobo-panel-card" hidden="" id="kobo-panel-engine">
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         PRESETS
+        </span>
+        <div class="kobo-chip-scroll" id="kobo-presets">
+         <button class="kobo-chip" data-preset="potato" type="button">
+          POTATO
+         </button>
+         <button class="kobo-chip" data-preset="handheld" type="button">
+          HANDHELD
+         </button>
+         <button class="kobo-chip is-active" data-preset="studio" type="button">
+          STUDIO
+         </button>
+         <button class="kobo-chip" data-preset="overkill" type="button">
+          OVERKILL
+         </button>
+        </div>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         RENDER
+        </span>
+        <button class="kobo-chip" id="kobo-fps-btn" type="button">
+         FPS: 45
+        </button>
+        <button class="kobo-chip is-active" id="kobo-shadow-btn" type="button">
+         SHADOWS: ON
+        </button>
+        <select aria-label="Shadow map resolution" class="kobo-select" id="kobo-shadow-quality">
+         <option value="off">
+          SHADOW OFF
+         </option>
+         <option selected="" value="256">
+          SHADOW 256
+         </option>
+         <option value="1024">
+          SHADOW 1K
+         </option>
+         <option value="2048">
+          SHADOW 2K
+         </option>
+        </select>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         FILTER
+        </span>
+        <button class="kobo-chip" id="kobo-antialias-btn" type="button">
+         MSAA: ON
+        </button>
+        <button class="kobo-chip" id="kobo-pixel-btn" type="button">
+         PIXEL: OFF
+        </button>
+        <button class="kobo-chip" id="kobo-dither-btn" type="button">
+         16-BIT DITHER: OFF
+        </button>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         TEX FILTER
+        </span>
+        <button class="kobo-chip is-active" data-tex-filter="smooth" type="button">
+         SMOOTH
+        </button>
+        <button class="kobo-chip" data-tex-filter="nearest" type="button">
+         NEAREST
+        </button>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         RETRO
+        </span>
+        <button class="kobo-chip" id="kobo-vertex-snap-btn" type="button">
+         VERTEX SNAP: OFF
+        </button>
+        <label class="kobo-slider-group">
+         <span>
+          VERTEX JITTER
+          <strong id="kobo-jitter-val">
+           0%
+          </strong>
+         </span>
+         <input id="kobo-jitter-slider" max="100" min="0" step="1" type="range" value="0"/>
+        </label>
+       </div>
+      </div>
+      <div class="kobo-panel-card" hidden="" id="kobo-panel-stage">
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         BACKDROP
+        </span>
+        <div class="kobo-chip-scroll">
+         <button class="kobo-chip is-active" data-backdrop="matrix7" type="button">
+          7
+         </button>
+         <button class="kobo-chip" data-backdrop="words" type="button">
+          MUTUALISM
+         </button>
+         <button class="kobo-chip" data-backdrop="balls" type="button">
+          PARTICLES
+         </button>
+        </div>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         SOLID
+        </span>
+        <div class="kobo-chip-scroll">
+         <button class="kobo-chip" data-solid-color="#f6d7bd" type="button">
+          CREAM
+         </button>
+         <button class="kobo-chip" data-solid-color="#111119" type="button">
+          NIGHT
+         </button>
+         <button class="kobo-chip" data-solid-color="#000000" type="button">
+          BLACK
+         </button>
+         <label class="kobo-slider-group">
+          <span>
+           FREE COLOR
+          </span>
+          <input aria-label="Custom background color" id="kobo-bg-color" type="color" value="#f6d7bd"/>
+         </label>
+        </div>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         STAGE
+        </span>
+        <div class="kobo-chip-scroll">
+         <button class="kobo-chip is-active" data-pedestal="none" type="button">
+          NONE
+         </button>
+         <button class="kobo-chip" data-pedestal="grid" type="button">
+          GRID
+         </button>
+         <button class="kobo-chip" data-pedestal="marble" type="button">
+          MARBLE PLINTH
+         </button>
+         <button class="kobo-chip" id="kobo-frame-btn" type="button">
+          FRAME: OFF
+         </button>
+        </div>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         LIGHTING
+        </span>
+        <label class="kobo-slider-group">
+         <span>
+          ANGLE
+          <strong id="kobo-light-angle-val">
+           000&deg;
+          </strong>
+         </span>
+         <input id="kobo-light-angle" max="359" min="0" step="1" type="range" value="0"/>
+        </label>
+        <label class="kobo-slider-group">
+         <span>
+          EXPOSURE
+          <strong id="kobo-exposure-val">
+           2.0
+          </strong>
+         </span>
+         <input id="kobo-exposure" max="2.5" min="0.2" step="0.1" type="range" value="2"/>
+        </label>
+        <button class="kobo-chip" id="kobo-bloom-btn" type="button">
+         BLOOM: OFF
+        </button>
+       </div>
+      </div>
+      <div class="kobo-panel-card" hidden="" id="kobo-panel-motion">
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         MOTION
+        </span>
+        <select aria-label="Animation clip" class="kobo-select" id="kobo-animation-select">
+         <option value="">
+          No animation
+         </option>
+        </select>
+        <button class="kobo-chip is-active" id="kobo-play-btn" type="button">
+         PAUSE
+        </button>
+        <button class="kobo-chip is-active" id="kobo-anim-toggle" type="button">
+         ANIM: ON
+        </button>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         TIMELINE
+        </span>
+        <input aria-label="Animation timeline" class="kobo-timeline" disabled="" id="kobo-timeline-slider" max="1" min="0" step="0.01" type="range" value="0"/>
+        <strong id="kobo-time-val">
+         0.00s
+        </strong>
+        <label class="kobo-slider-group">
+         <span>
+          SPEED
+          <strong id="kobo-speed-val">
+           1.0&times;
+          </strong>
+         </span>
+         <input id="kobo-speed-slider" max="2.5" min="0.1" step="0.1" type="range" value="1"/>
+        </label>
+       </div>
+      </div>
+      <div class="kobo-panel-card" hidden="" id="kobo-panel-fx">
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         SPAWN FX
+        </span>
+        <div class="kobo-chip-scroll" id="kobo-spawn-modes">
+         <button class="kobo-chip" data-spawn="pop" type="button">
+          POP
+         </button>
+         <button class="kobo-chip" data-spawn="push" type="button">
+          PUSH
+         </button>
+         <button class="kobo-chip" data-spawn="pew" type="button">
+          PEW
+         </button>
+         <button class="kobo-chip" data-spawn="noodly" type="button">
+          NOODLY
+         </button>
+         <button class="kobo-chip" data-spawn="boing" type="button">
+          BOING
+         </button>
+         <button class="kobo-chip" data-spawn="dong" type="button">
+          DONG
+         </button>
+        </div>
+       </div>
+       <div class="kobo-row">
+        <span class="kobo-row-label">
+         SFX MODE
+        </span>
+        <select aria-label="Spawn sound and animation" class="kobo-select" id="kobo-sfx-mode">
+         <option selected="" value="random">
+          RANDOM
+         </option>
+         <option value="pop">
+          POP
+         </option>
+         <option value="push">
+          PUSH
+         </option>
+         <option value="pew">
+          PEW
+         </option>
+         <option value="noodly">
+          NOODLY
+         </option>
+         <option value="boing">
+          BOING
+         </option>
+         <option value="dong">
+          DONG
+         </option>
+        </select>
+       </div>
+      </div>
+     </div>
+     <div aria-label="3D settings" class="kobo-tab-bar" role="tablist">
+      <button aria-controls="kobo-panel-surface" aria-selected="true" class="kobo-pill-btn is-active" data-kobo-tab="surface" role="tab" tabindex="0" type="button">
+       MATERIAL
+      </button>
+      <button aria-controls="kobo-panel-optics" aria-selected="false" class="kobo-pill-btn" data-kobo-tab="optics" role="tab" tabindex="-1" type="button">
+       OPTICS
+      </button>
+      <button aria-controls="kobo-panel-engine" aria-selected="false" class="kobo-pill-btn" data-kobo-tab="engine" role="tab" tabindex="-1" type="button">
+       ENGINE
+      </button>
+      <button aria-controls="kobo-panel-stage" aria-selected="false" class="kobo-pill-btn" data-kobo-tab="stage" role="tab" tabindex="-1" type="button">
+       STAGE
+      </button>
+      <button aria-controls="kobo-panel-motion" aria-selected="false" class="kobo-pill-btn" data-kobo-tab="motion" role="tab" tabindex="-1" type="button">
+       MOTION
+      </button>
+      <button aria-controls="kobo-panel-fx" aria-selected="false" class="kobo-pill-btn" data-kobo-tab="fx" role="tab" tabindex="-1" type="button">
+       SPAWN FX
+      </button>
+     </div>
+    </section>
+   </div>
+   <div id="ui-layer">
+    <div class="ui-top">
+     <div aria-label="Interactive effects" id="effect-buttons">
+      <button aria-label="Heart effect" class="btn glass effect-btn" id="heart-btn" title="Heart effect" type="button">
+       &hearts;
+      </button>
+      <button aria-label="Rainbow effect" class="btn glass effect-btn" id="rainbow-btn" title="Rainbow effect" type="button">
+       🌈
+      </button>
+      <button aria-label="Show a quote" class="btn glass effect-btn" id="wisdom-btn" title="Show a quote" type="button">
+       🗿
+       <span class="quote-counter" id="quote-counter">
+        0
+       </span>
+      </button>
+      <button aria-label="Toggle X-ray view of the head" aria-pressed="false" class="btn glass effect-btn" id="xray-toggle" title="X-Ray: Einblick in den Kopf" type="button">
+       🧠
+      </button>
+     </div>
+     <div id="ui-wrapper">
+      <button class="btn glass" id="music-toggle" type="button">
+       MUSIC
+      </button>
+      <button aria-label="MAIN PAGE" class="btn glass btn-primary lhu-mirror-nav-btn" data-mirror="venetian-mirror" id="navigate-to-main" type="button">
+       <canvas aria-hidden="true" height="40" width="180">
+       </canvas>
+       <span class="lhu-mirror-nav-label">
+        MAIN PAGE
+       </span>
+      </button>
+     </div>
+    </div>
+    <div class="ui-bottom">
+     <div class="ui-bottom-bar">
+      <div class="head-picker">
+       <label class="sr-only" for="head-select" id="head-control-label">
+        Select 3D head
+       </label>
+       <select aria-label="Select 3D head" id="head-select">
+       </select>
+      </div>
+      <button aria-controls="kobo-dock-wrap" aria-expanded="false" class="index-utility-btn kobo-panel-toggle" id="kobo-panel-toggle" title="3D-Einstellungen &ouml;ffnen" type="button">
+       ⚙
+      </button>
+      <div class="index-utility-actions">
+       <button aria-label="Suggest a quote" class="index-utility-btn" id="quote-btn" title="Suggest a quote" type="button">
+        +
+       </button>
+       <button aria-label="Legal disclaimer" class="index-utility-btn" id="disclaimer-btn" title="Legal disclaimer" type="button">
+        i
+       </button>
+      </div>
+     </div>
+     <label aria-label="3D-Aufl&ouml;sung einstellen" class="quick-resolution" for="kobo-res-slider" id="quick-resolution">
+      <span>
+       RES
+       <strong id="kobo-res-val">
+        1.00&times;
+       </strong>
+      </span>
+      <input id="kobo-res-slider" max="1.0" min="0.10" step="0.05" type="range" value="1.0"/>
+     </label>
+    </div>
+   </div>
+   <div aria-hidden="true" aria-label="Zitat vorschlagen" aria-modal="true" id="quote-modal" role="dialog">
+    <p id="quote-prompt">
+     Willst du ein Zitat beisteuern? Du kannst es auf Deutsch oder Englisch senden.
+    </p>
+    <div style="display: flex; gap: 10px; justify-content: center;">
+     <a class="btn glass" href="mailto:lightninghornunicorn@gmail.com" id="quote-mail-link">
+      Spruch senden ⚡
+     </a>
+     <button class="btn glass" id="close-quote" type="button">
+      Schlie&szlig;en
+     </button>
+    </div>
+   </div>
+   <div aria-hidden="true" aria-label="Legal Disclaimer" aria-modal="true" id="disclaimer-modal" role="dialog">
+    <p id="disclaimer-text">
+     Diese Inhalte sind fiktive Parodien zu Unterhaltungszwecken.
+    </p>
+    <button class="btn glass" id="close-disclaimer" type="button">
+     OK
+    </button>
+   </div>
+  </div>
+  <div aria-label="Lightning Horn Unicorn Hauptseite" hidden="hidden" id="site-shell">
+   <div class="open" data-category="ABOUT" id="door-overlay">
+    <div class="door-panel">
+    </div>
+   </div>
+   <header class="header" id="headerEl">
+    <h1 class="sr-only" id="site-title">
+     Lightning Horn Unicorn
+    </h1>
+    <div class="strip-wrapper sphere-nav-toolbar" id="stripWrapper">
+     <div class="nav-toolbar-row">
+      <button aria-label="Farbmodus wechseln" class="theme-btn" id="themeToggle" title="Farbmodus" type="button">
+       ☀
+      </button>
+      <nav aria-label="Kategorien" class="duck-crt category-marquee" id="duckCrt">
+       <div class="duck-crt-track category-marquee-track" id="categoryMarqueeTrack">
+       </div>
+      </nav>
+      <button aria-label="Duck-Sound stummschalten" class="audio-btn" id="audioToggle" title="Duck-Sound stummschalten" type="button">
+       <img alt="" data-duck-muted="pixelart/ghostduck.png" data-duck-on="pixelart/duck.png" height="120" src="pixelart/duck.png" width="120"/>
+      </button>
+      <button aria-controls="duckCrt" aria-expanded="true" aria-label="Kategorienleiste schlie&szlig;en" class="collapse-btn" id="collapseToggle" title="Kategorieauswahl" type="button">
+       <img alt="" height="120" src="pixelart/duck.png" width="120"/>
+      </button>
+     </div>
+     <section aria-hidden="true" aria-label="Kategorieauswahl" class="sphere-menu is-closed" id="categorySpherePanel">
+      <div class="sphere-category-grid" id="categorySphereGrid">
+      </div>
+     </section>
+    </div>
+    <div aria-hidden="true" class="legacy-nav-runtime">
+     <div aria-label="Kategorien" class="cat-strip" id="catStrip" role="list" tabindex="-1">
+      <div class="cat-track" id="catTrack">
+      </div>
+     </div>
+     <div class="slider-container-wrap" id="sliderWrap">
+      <div class="slider-track" id="sliderTrack">
+       <div class="slider-thumb" id="sliderThumb">
+       </div>
+      </div>
+     </div>
+    </div>
+   </header>
+   <main aria-label="Inhalt" id="mainContent" tabindex="-1">
+    <div class="welcome-card">
+     <h2 id="welcome-title">
+      LIGHTNING HORN UNICORN
+     </h2>
+     <p id="welcome-text">
+      W&auml;hle eine Kategorie aus dem Men&uuml;, um die Inhalte direkt hier zu laden.
+     </p>
+    </div>
+   </main>
+   <p aria-live="polite" class="sr-only" id="a11yStatus" role="status">
+   </p>
+  </div>
+  <script src="3dheads-experience.js" type="module">
+  </script>
+  <script data-lhu-runtime="head" src="site-runtime.js">
+  </script>
+  <script src="lhu-entry-runtime.js">
+  </script>
+  <!-- LHU: marble-nav omitted on entry pages (no site shell) -->
+ </body>
+</html>

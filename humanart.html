@@ -1,0 +1,819 @@
+<!--
+LH UNICORN — STANDALONE CATEGORY PAGE
+Read this file top to bottom:
+1. Head: importmap (three.js), SEO + JSON-LD, then the shared design CSS.
+2. Shared style blocks: identical in all eight category files — design CSS,
+   category typography, rounded image frames, centred contact layout.
+3. Body: skip link, language globals, audio elements, site shell with the
+   category strip, the door overlay and the complete category content.
+4. Scripts: lightbox helpers, then the shared runtime (language, theme, audio,
+   marquee drag/collapse, door loop, cleanups), then this category's own code.
+Language: every translatable node carries data-lang-de and data-lang-en.
+Routing: /<category> is served by 404.html and redirected here.
+-->
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-lhu-css="f07 f18 f20 f01 f02 f15 f10 f05 f04 f14 f21 f19 f08 f11 p04_01 f09 f17 f12">
+<!-- LHU standalone category page: HumanArt -->
+<head>
+<script>try{var t=localStorage.getItem("lhu-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<base href="/"/>
+<script id="lhu-base-path">
+(function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+</script>
+<title>HumanArt - Lightning Horn Unicorn</title>
+
+<link rel="canonical" href="https://www.lightninghornunicorn.com/humanart"/>
+<link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
+<link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
+<meta content="HumanArt - Lightning Horn Unicorn — Original art from the artist." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://www.lightninghornunicorn.com/humanart" property="og:url"/>
+<meta content="HumanArt - Lightning Horn Unicorn" property="og:title"/>
+<meta content="Original art from the artist." property="og:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="HumanArt - Lightning Horn Unicorn" name="twitter:title"/>
+<meta content="Original art from the artist." name="twitter:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" name="twitter:image"/>
+
+<meta content="Vedran Lukic" name="author"/>
+<meta content="#070708" name="theme-color"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"/>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="application/ld+json" id="lhu-category-jsonld">{"@context":"https://schema.org","@type":"WebPage","name":"HumanArt - Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/humanart","description":"Original art from the artist.","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/"}}</script>
+<!-- SHARED: design-css v1 — 8 copies, change all together -->
+<link rel="stylesheet" href="lhu-core-01.css">
+<link rel="stylesheet" href="lhu-core-02.css">
+<!-- /SHARED: design-css v1 -->
+
+
+
+
+
+
+
+
+<script id="lhu-humanart-capability">
+(function () {
+  var ok = false;
+  try {
+    var c = document.createElement('canvas');
+    ok = !!(c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
+  } catch (e) { ok = false; }
+  window.LHU_NO_WEBGL = !ok;
+  window.LHU_LOW_END = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  window.LHU_MID_RANGE = !window.LHU_LOW_END &&
+    ((navigator.hardwareConcurrency || 8) <= 8 || (navigator.deviceMemory || 8) <= 8);
+  if (!ok) document.documentElement.classList.add('lhu-no-webgl');
+})();
+</script>
+<script type="module" id="lhu-humanart-three">
+(async function () {
+  if (window.LHU_NO_WEBGL || window.LHU_LOW_END) { document.documentElement.classList.add('lhu-humanart-2d'); return; }
+  try {
+    const [T, O] = await Promise.all([import('three'), import('three/addons/controls/OrbitControls.js')]);
+    window.THREE = Object.assign({}, T, { OrbitControls: O.OrbitControls });
+  } catch (e) { document.documentElement.classList.add('lhu-humanart-2d'); }
+})();
+</script>
+
+
+
+
+
+
+
+</head>
+<body class="site-mode">
+<a class="skip-link" href="#mainContent" data-lang-de="Zum Inhalt springen" data-lang-en="Skip to content">Zum Inhalt springen</a>
+<script>
+/* SHARED: early-globals v1 */window.LHU_LANGUAGE=(navigator.language||navigator.userLanguage||"en").toLowerCase().startsWith("de")?"de":"en";document.documentElement.lang=window.LHU_LANGUAGE;window.__lhuCleanups=[];window.__lhuRegisterCleanup=function(fn){if(typeof fn==="function")window.__lhuCleanups.push(fn);};
+</script>
+<audio id="quackAudio" preload="metadata" src="soundfx/quack01.mp3"></audio>
+<audio id="lhu-intro-audio" preload="metadata" src="introsounds/lhuyellow.mp3"></audio>
+<audio crossorigin="anonymous" id="background-music" loop="" preload="metadata">
+  <source src="demosongs/GOAT.mp3" type="audio/mpeg"/>
+</audio>
+<audio id="snd-wolf" preload="metadata" src="soundfx/wolfwhistle.mp3"></audio>
+<audio id="snd-rizz" preload="metadata" src="soundfx/rizz-sound-effect.mp3"></audio>
+<audio id="snd-rainbow" preload="metadata" src="soundfx/rainbow.mp3"></audio>
+<div id="site-shell" data-category="HUMANART">
+<div class="closed" data-category="HUMANART" id="door-overlay"><div class="door-panel"><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div></div></div>
+<!-- SHARED: stripe-panel v1 — 8 copies, change all together -->
+  <header class="header" id="headerEl">
+    
+    <h1 class="sr-only" id="site-title">Lightning Horn Unicorn</h1>
+    <div class="strip-wrapper sphere-nav-toolbar" id="stripWrapper">
+      <div class="nav-toolbar-row">
+        <button aria-label="Farbmodus wechseln" class="theme-btn" id="themeToggle" title="Farbmodus" type="button">☀</button>
+        <nav class="duck-crt category-marquee" id="duckCrt" aria-label="Kategorien">
+          <div class="duck-crt-track category-marquee-track" id="categoryMarqueeTrack"></div>
+        </nav>
+        <button aria-label="Duck-Sound stummschalten" class="audio-btn" id="audioToggle" title="Duck-Sound stummschalten" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png" data-duck-on="pixelart/duck.png" data-duck-muted="pixelart/ghostduck.png"/>
+        </button>
+        <button aria-label="Kategorienleiste schließen" aria-expanded="true" aria-controls="duckCrt" class="collapse-btn" id="collapseToggle" title="Kategorieauswahl" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png"/>
+        </button>
+      </div>
+      <section aria-label="Kategorieauswahl" aria-hidden="true" class="sphere-menu is-closed" id="categorySpherePanel">
+        <div class="sphere-category-grid" id="categorySphereGrid"></div>
+      </section>
+    </div>
+    <div aria-hidden="true" class="legacy-nav-runtime">
+      <div aria-label="Kategorien" class="cat-strip" id="catStrip" role="list" tabindex="-1"><div class="cat-track" id="catTrack"></div></div>
+      <div class="slider-container-wrap" id="sliderWrap"><div class="slider-track" id="sliderTrack"><div class="slider-thumb" id="sliderThumb"></div></div></div>
+    </div>
+  </header>
+<!-- /SHARED: stripe-panel v1 -->
+  <main aria-label="Inhalt" id="mainContent" tabindex="-1">
+        <style>
+ 
+
+             
+            html:not([data-theme]) #HUMANART {
+                --accent-red:  #e02424;
+                --accent-blue: #1a73e8;
+            }
+
+             
+            #three-container {
+                width: 100%;
+                height: 55vh;
+                min-height: 380px;
+                margin: 0 auto var(--space-sm, 16px) auto;
+                position: relative;
+                background: transparent;
+                border-radius: var(--radius, 10px);
+                cursor: grab;
+                overflow: hidden;
+                touch-action: none;
+                isolation: isolate;
+            }
+            #three-container:active { cursor: grabbing; }
+            #three-container canvas {
+                display: block;
+                width: 100% !important;
+                height: 100% !important;
+                touch-action: none;
+            }
+
+             
+            .loading-text {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: 0.55rem;
+                letter-spacing: 0.18em;
+                color: var(--accent-blue, #1a73e8);
+                text-shadow: 0 0 12px rgba(26, 115, 232, 0.55);
+                z-index: 5;
+                pointer-events: none;
+                text-align: center;
+                max-width: 90%;
+                animation: pulse 1.4s ease-in-out infinite alternate;
+            }
+            @keyframes pulse {
+                from { opacity: 0.45; }
+                to   { opacity: 1; }
+            }
+            .loading-text.is-error {
+                color: var(--accent-red, #e02424);
+                text-shadow: 0 0 12px rgba(224, 36, 36, 0.55);
+                animation: none;
+                opacity: 1;
+            }
+
+             
+            .three-hint {
+                position: absolute;
+                bottom: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-family: var(--font-body, 'VT323', monospace);
+                font-size: 0.85rem;
+                letter-spacing: 0.06em;
+                color: var(--text-muted, #57504a);
+                background: rgba(0, 0, 0, 0.45);
+                color: #fff;
+                padding: 6px 14px;
+                border-radius: 20px;
+                pointer-events: none;
+                z-index: 6;
+                opacity: 0;
+                animation: hintFade 4.2s ease forwards;
+            }
+            @keyframes hintFade {
+                0%   { opacity: 0; transform: translate(-50%, 6px); }
+                15%  { opacity: 1; transform: translate(-50%, 0); }
+                80%  { opacity: 1; }
+                100% { opacity: 0; }
+            }
+
+             
+            .three-zoom-controls {
+                display: flex;
+                justify-content: center;
+                gap: 14px;
+                margin-bottom: var(--space-md, 24px);
+            }
+            .zoom-btn {
+                background: var(--card-bg, #fff);
+                border: 2px solid var(--border-medium, #cec6b8);
+                color: var(--accent-blue, #1a73e8);
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                font-size: 22px;
+                font-weight: 700;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.18s ease, transform 0.1s ease,
+                            box-shadow 0.2s ease, border-color 0.18s ease;
+                box-shadow: 0 0 10px rgba(26, 115, 232, 0.2);
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .zoom-btn:hover,
+            .zoom-btn:focus-visible {
+                background: var(--accent-blue, #1a73e8);
+                color: #fff;
+                border-color: var(--accent-blue, #1a73e8);
+                box-shadow: 0 0 18px rgba(26, 115, 232, 0.55);
+                outline: none;
+            }
+            .zoom-btn:active { transform: scale(0.92); }
+
+             
+            .atom-disclaimer {
+                font-family: var(--font-body, 'VT323', monospace);
+                font-size: 0.9rem !important;
+                margin: var(--space-sm, 16px) auto var(--space-md, 24px);
+                color: var(--accent-blue, #1a73e8);
+                letter-spacing: 0.12em;
+                text-align: center;
+                max-width: 90%;
+                opacity: 0.85;
+            }
+
+             
+            @media (min-width: 769px) {
+                #three-container { height: 62vh; min-height: 460px; }
+                .loading-text { font-size: 0.62rem; }
+            }
+            @media (max-width: 480px) {
+                #three-container { height: 48vh; min-height: 320px; }
+                .zoom-btn { width: 44px; height: 44px; font-size: 20px; }
+                .atom-disclaimer { font-size: 0.82rem !important; letter-spacing: 0.08em; }
+            section#HUMANART > p {
+                font-family: var(--font-body, 'VT323', monospace);
+                font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+                line-height: 1.65;
+                max-width: 72ch;
+                margin: 18px auto;
+                text-align: center;
+            }
+            section#HUMANART > p span[style*="font-weight: bold"] {
+                font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+                letter-spacing: 0.04em;
+            }
+            section#HUMANART .category-opening-title {
+                letter-spacing: 0.12em;
+                text-shadow: 0 0 18px rgba(224, 36, 36, 0.35);
+            }
+            }
+
+             
+            @media (prefers-reduced-motion: reduce) {
+                .loading-text { animation: none; opacity: 1; }
+                .three-hint   { animation: none; opacity: 0.8; }
+            }
+
+             
+            @media (hover: none) and (pointer: coarse) {
+                #three-container { cursor: default; }
+                #three-container:active { cursor: default; }
+            }
+        </style>
+
+        <section id="HUMANART">
+            <h2 class="category-opening-title" data-lang-en="HUMANART" data-lang-de="HUMANART">HUMANART</h2>
+
+            <div id="three-container" role="group" tabindex="0" aria-label="Interaktive 3D-Kugel mit 14 Kunstwerken des Künstlers Vedran Lukic. Pfeiltasten drehen die Kugel, die Buttons darunter zoomen.">
+                <div id="three-loader" class="loading-text" aria-live="polite">LADE 3D UMGEBUNG…</div>
+            </div>
+
+            <div class="three-zoom-controls">
+                <button id="zoom-out" class="zoom-btn" title="Herauszoomen" aria-label="Herauszoomen">−</button>
+                <button id="zoom-in"  class="zoom-btn" title="Hineinzoomen" aria-label="Hineinzoomen">+</button>
+            </div>
+
+            <p class="atom-disclaimer">
+                ART BY VEDRAN LUKIC : everything is connected...
+            </p>
+
+            <p data-lang-en="Explore the beauty of Human Art, entirely crafted by me.<br><br>Each piece starts with my <span style='color: var(--accent-red); font-weight: bold;'>original ideas</span> and is brought to life with careful attention. Using both digital tools and traditional methods, I often work with pencils and minimal color, focusing on <span style='color: var(--accent-blue);'>simplicity and elegance</span>.<br><br>When I add color, it's to create a special touch.<br><br><span style='color: var(--accent-red);'>Enjoy the purity of handcrafted art.</span>"
+               data-lang-de="Erkunde die Schönheit der menschlichen Kunst, vollständig von mir gestaltet.<br><br>Jedes Stück beginnt mit meinen <span style='color: var(--accent-red); font-weight: bold;'>originellen Ideen</span> und wird mit Sorgfalt zum Leben erweckt. Ich arbeite sowohl mit digitalen Werkzeugen als auch mit traditionellen Methoden, oft mit Bleistift und minimaler Farbe, wobei der Schwerpunkt auf <span style='color: var(--accent-blue);'>Einfachheit und Eleganz</span> liegt.<br><br>Wenn ich Farbe hinzufüge, geschieht dies, um einen besonderen Akzent zu setzen.<br><br><span style='color: var(--accent-red);'>Genieße die Reinheit handgefertigter Kunst.</span>">
+            </p>
+
+            <div id="image-data-source" style="display: none;" aria-hidden="true">
+                <span data-src="humanart/mynameisrain.webp"></span>
+                <span data-src="humanart/candle.webp"></span>
+                <span data-src="humanart/rainbowonyx.webp"></span>
+                <span data-src="humanart/clown.webp"></span>
+                <span data-src="humanart/bigwavecube.webp"></span>
+                <span data-src="humanart/bananismagainstgorillas.webp"></span>
+                <span data-src="humanart/augapfel.webp"></span>
+                <span data-src="humanart/apffel2.webp"></span>
+                <span data-src="humanart/acircleofcolors.webp"></span>
+                <span data-src="humanart/eagletriangle.webp"></span>
+                <span data-src="humanart/face001.webp"></span>
+                <span data-src="humanart/girlwithseashell.webp"></span>
+                <span data-src="humanart/blackmountainlandscape.webp"></span>
+                <span data-src="humanart/chillin.webp"></span>
+            </div>
+        </section>
+
+        <script>
+
+             
+            (async function initHumanart3D() {
+                const container  = document.getElementById('three-container');
+                const loaderText = document.getElementById('three-loader');
+                if (!container) return;
+
+                
+                
+                
+                if (typeof THREE === 'undefined') {
+                    const available = await new Promise((resolve) => {
+                        const started = Date.now();
+                        const poll = () => {
+                            if (typeof THREE !== 'undefined') return resolve(true);
+                            if (Date.now() - started > 10000) return resolve(false);
+                            window.setTimeout(poll, 120);
+                        };
+                        poll();
+                    });
+                    if (!available || !container.isConnected) {
+                        if (loaderText) {
+                            loaderText.innerText = '⚠ 3D ENGINE NICHT VERFÜGBAR';
+                            loaderText.classList.add('is-error');
+                        }
+                        console.warn('[HUMANART] THREE ist nicht global verfügbar.');
+                        return;
+                    }
+                }
+
+                 
+                const localCleanups = [];
+                let isDestroyed = false;
+                let hintTimer = null;
+
+                function registerCleanup(fn) {
+                    if (typeof window.__lhuRegisterCleanup === 'function') {
+                        window.__lhuRegisterCleanup(fn);
+                    } else {
+                        localCleanups.push(fn);
+                    }
+                }
+
+                
+                if (typeof window.__lhuRegisterCleanup !== 'function') {
+                    window.addEventListener('pagehide', () => {
+                        isDestroyed = true;
+                        localCleanups.forEach(fn => { try { fn(); } catch(e) {} });
+                        localCleanups.length = 0;
+                    }, { once: true });
+                }
+
+                 
+                const isMobile = window.matchMedia('(max-width: 768px)').matches ||
+                    /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const saveData = !!(navigator.connection && navigator.connection.saveData);
+                const targetFps = isMobile ? 30 : 45;
+                const frameInterval = 1000 / targetFps;
+
+                function getDPR(width = container.clientWidth || innerWidth, height = container.clientHeight || innerHeight) {
+                    const perfScale = window.LHU_LOW_END ? 0.72 : (window.LHU_MID_RANGE ? 0.85 : 1);
+const maxEdge = (saveData ? 768 : (isMobile ? 1024 : 1440)) * perfScale;
+                    const dprCap = (saveData ? 0.85 : (isMobile ? 1.10 : 1.25)) * perfScale;
+                    return Math.max(0.25, Math.min(
+                        window.devicePixelRatio || 1,
+                        dprCap,
+                        maxEdge / Math.max(1, width, height)
+                    ));
+                }
+
+                 
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(
+                    60,
+                    Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
+                    0.1,
+                    1000
+                );
+
+                function fitCamera() {
+                    const w = container.clientWidth;
+                    const h = container.clientHeight;
+                    if (!w || !h) return;
+                    const aspect = w / h;
+                    const baseZ = 220;
+                    
+                    const z = aspect < 1 ? baseZ * (1 + (1 - aspect) * 0.65) : baseZ;
+                    camera.position.set(0, 0, z);
+                    camera.updateProjectionMatrix();
+                }
+
+                let renderer;
+                try {
+                    renderer = new THREE.WebGLRenderer({
+                        alpha: true,
+                        antialias: false,
+                        powerPreference: 'low-power',
+                        
+                        failIfMajorPerformanceCaveat: false
+                    });
+                } catch (error) {
+                    
+                    
+                    if (loaderText) {
+                        loaderText.innerText = '⚠ 3D-KONTEXT NICHT VERFÜGBAR';
+                        loaderText.classList.add('is-error');
+                    }
+                    console.warn('[HUMANART] WebGL renderer konnte nicht erzeugt werden.', error);
+                    return;
+                }
+                try {
+                    renderer.setPixelRatio(getDPR(container.clientWidth || 1, container.clientHeight || 1));
+                    renderer.setSize(container.clientWidth || 1, container.clientHeight || 1);
+                    renderer.setClearColor(0x000000, 0);
+                    container.appendChild(renderer.domElement);
+                    fitCamera();
+                } catch (error) {
+                    if (loaderText) {
+                        loaderText.innerText = '⚠ 3D-DARSTELLUNG FEHLGESCHLAGEN';
+                        loaderText.classList.add('is-error');
+                    }
+                    console.warn('[HUMANART] Renderer-Setup fehlgeschlagen.', error);
+                    return;
+                }
+
+                 
+                if (typeof THREE.OrbitControls !== 'function') {
+                    if (loaderText) {
+                        loaderText.innerText = '⚠ 3D-STEUERUNG NICHT VERFÜGBAR';
+                        loaderText.classList.add('is-error');
+                    }
+                    console.warn('[HUMANART] THREE.OrbitControls fehlt.');
+                    renderer.dispose();
+                    return;
+                }
+                const controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = !reduceMotion;
+                controls.dampingFactor = 0.06;
+                controls.enablePan = false;
+                controls.autoRotate = !reduceMotion;
+                controls.autoRotateSpeed = 0.9;
+                controls.minDistance = 20;
+                controls.maxDistance = 350;
+                controls.rotateSpeed = isMobile ? 0.7 : 1.0;
+                controls.zoomSpeed = isMobile ? 0.8 : 1.0;
+
+                
+                
+                
+                const onContainerKeydown = (event) => {
+                    const step = 0.14;
+                    let dTheta = 0, dPhi = 0;
+                    if (event.key === 'ArrowLeft') dTheta = -step;
+                    else if (event.key === 'ArrowRight') dTheta = step;
+                    else if (event.key === 'ArrowUp') dPhi = -step;
+                    else if (event.key === 'ArrowDown') dPhi = step;
+                    else return;
+                    event.preventDefault();
+                    const offset = camera.position.clone().sub(controls.target);
+                    const spherical = new THREE.Spherical().setFromVector3(offset);
+                    spherical.theta += dTheta;
+                    spherical.phi = Math.max(0.1, Math.min(Math.PI - 0.1, spherical.phi + dPhi));
+                    offset.setFromSpherical(spherical);
+                    camera.position.copy(controls.target).add(offset);
+                    camera.lookAt(controls.target);
+                    controls.update();
+                };
+                container.addEventListener('keydown', onContainerKeydown);
+
+                 
+                const zoomInBtn  = document.getElementById('zoom-in');
+                const zoomOutBtn = document.getElementById('zoom-out');
+                const zoomListeners = [];
+
+                function attachZoom(btn, factor) {
+                    if (!btn) return;
+                    const handler = () => {
+                        const dir = camera.position.clone().sub(controls.target);
+                        const currentDist = dir.length();
+                        let newDist = currentDist * factor;
+                        newDist = Math.max(controls.minDistance, Math.min(controls.maxDistance, newDist));
+                        dir.normalize().multiplyScalar(newDist).add(controls.target);
+                        camera.position.copy(dir);
+                        controls.update();
+                    };
+                    btn.addEventListener('click', handler);
+                    zoomListeners.push({ btn, handler });
+                }
+                attachZoom(zoomInBtn, 0.78);
+                attachZoom(zoomOutBtn, 1.28);
+
+                 
+                const sourceNodes = document.querySelectorAll('#image-data-source span');
+                const imageUrls = Array.from(sourceNodes).map(n => n.getAttribute('data-src')).filter(Boolean);
+                const total = imageUrls.length;
+
+                let loadedCount = 0;
+                let failedCount = 0;
+
+                function updateProgress() {
+                    if (!loaderText || isDestroyed) return;
+                    const done = loadedCount + failedCount;
+                    if (done < total) {
+                        loaderText.textContent = `RENDERING ${done}/${total}`;
+                    } else {
+                        loaderText.style.display = 'none';
+                        
+                        if (!reduceMotion) {
+                            const hint = document.createElement('div');
+                            hint.className = 'three-hint';
+                            hint.textContent = isMobile
+                                ? (window.LHU_LANGUAGE === 'de' ? '👆 Wischen zum Drehen' : '👆 Swipe to rotate')
+                                : (window.LHU_LANGUAGE === 'de' ? '🖱 Ziehen zum Drehen · Scrollen zum Zoomen' : '🖱 Drag to rotate · Scroll to zoom');
+                            container.appendChild(hint);
+                            hintTimer = window.setTimeout(() => {
+                                if (hint.parentNode) hint.parentNode.removeChild(hint);
+                                hintTimer = null;
+                            }, 4500);
+                        }
+                    }
+                }
+                updateProgress();
+
+                 
+                const nodesData = [];
+                const radius = 80;
+                const baseSize = isMobile ? 26 : 32;
+
+                for (let i = 0; i < total; i++) {
+                    const phi   = Math.acos(-1 + (2 * i) / total);
+                    const theta = Math.sqrt(total * Math.PI) * phi;
+                    nodesData.push(new THREE.Vector3(
+                        radius * Math.sin(phi) * Math.cos(theta),
+                        radius * Math.sin(phi) * Math.sin(theta),
+                        radius * Math.cos(phi)
+                    ));
+                }
+
+                 
+                const textureLoader = new THREE.TextureLoader();
+                const textures = [];       
+                const materials = [];      
+                const sprites = [];        
+
+                imageUrls.forEach((url, i) => {
+                    const pendingTexture = textureLoader.load(
+                        url,
+                        (texture) => {
+                            if (isDestroyed) { texture.dispose(); return; }
+
+                            
+                            texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+                            texture.minFilter = THREE.LinearFilter;
+                            texture.magFilter = THREE.LinearFilter;
+                            if (THREE.SRGBColorSpace) texture.colorSpace = THREE.SRGBColorSpace;
+
+                            const img = texture.image;
+                            if (!img || !img.width || !img.height) {
+                                
+                                failedCount++;
+                                texture.dispose();
+                                updateProgress();
+                                return;
+                            }
+
+                            const aspect = img.width / img.height;
+                            const material = new THREE.SpriteMaterial({
+                                map: texture,
+                                depthTest: false,
+                                transparent: true
+                            });
+                            const sprite = new THREE.Sprite(material);
+
+                            const scaleX = baseSize * (aspect > 1 ? aspect : 1);
+                            const scaleY = baseSize * (aspect < 1 ? 1 / aspect : 1);
+                            sprite.scale.set(scaleX, scaleY, 1);
+                            sprite.position.copy(nodesData[i]);
+                            scene.add(sprite);
+
+                            textures.push(texture);
+                            materials.push(material);
+                            sprites.push(sprite);
+
+                            loadedCount++;
+                            updateProgress();
+                        },
+                        undefined,
+                        (err) => {
+                            
+                            
+                            
+                            if (pendingTexture) pendingTexture.dispose();
+                            if (isDestroyed) return;
+                            failedCount++;
+                            console.warn(`[HUMANART] Bild fehlgeschlagen: ${url}`, err);
+                            updateProgress();
+                        }
+                    );
+                    if (isDestroyed && pendingTexture) pendingTexture.dispose();
+                });
+
+                 
+                let animationId = null;
+                let lastFrameTime = 0;
+                const clock = new THREE.Clock();
+
+                function animate(now = performance.now()) {
+                    animationId = requestAnimationFrame(animate);
+                    if (isDestroyed) return;
+                    if (document.hidden) return;
+                    if (!container.clientWidth || !container.clientHeight) return;
+                    if (now - lastFrameTime < frameInterval) return;
+                    lastFrameTime = now;
+
+                    const delta = clock.getDelta();
+
+                    if (!reduceMotion) {
+                        
+                        scene.rotation.y -= 0.0005 * (delta * 60);
+                        scene.rotation.x -= 0.0002 * (delta * 60);
+                    }
+
+                    controls.update();
+                    renderer.render(scene, camera);
+                }
+
+                function startAnimate() {
+                    if (animationId === null) {
+                        clock.getDelta(); 
+                        lastFrameTime = 0;
+                        animationId = requestAnimationFrame(animate);
+                    }
+                }
+                function stopAnimate() {
+                    if (animationId !== null) {
+                        cancelAnimationFrame(animationId);
+                        animationId = null;
+                    }
+                }
+
+                 
+                const onVisibility = () => {
+                    if (document.hidden) stopAnimate();
+                    else startAnimate();
+                };
+                document.addEventListener('visibilitychange', onVisibility);
+
+                 
+                let resizeRAF = null;
+
+                function handleResize() {
+                    if (isDestroyed) return;
+                    if (!container.clientWidth || !container.clientHeight) return;
+                    if (resizeRAF) cancelAnimationFrame(resizeRAF);
+                    resizeRAF = requestAnimationFrame(() => {
+                        if (isDestroyed) return;
+                        const w = container.clientWidth;
+                        const h = container.clientHeight;
+                        renderer.setPixelRatio(getDPR(w, h));
+                        renderer.setSize(w, h);
+                        camera.aspect = w / h;
+                        fitCamera();
+                        controls.update();
+                    });
+                }
+
+                let resizeObserver = null;
+                if ('ResizeObserver' in window) {
+                    resizeObserver = new ResizeObserver(handleResize);
+                    resizeObserver.observe(container);
+                }
+                window.addEventListener('resize', handleResize, { passive: true });
+
+                 
+                registerCleanup(() => {
+                    if (isDestroyed) return;
+                    isDestroyed = true;
+
+                    stopAnimate();
+
+                    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+
+                    
+                    document.removeEventListener('visibilitychange', onVisibility);
+                    window.removeEventListener('resize', handleResize);
+                    if (resizeObserver) { resizeObserver.disconnect(); resizeObserver = null; }
+                    if (resizeRAF) { cancelAnimationFrame(resizeRAF); resizeRAF = null; }
+                    container.removeEventListener('keydown', onContainerKeydown);
+                    zoomListeners.forEach(({ btn, handler }) => {
+                        if (btn) btn.removeEventListener('click', handler);
+                    });
+                    zoomListeners.length = 0;
+
+                    
+                    sprites.forEach(sprite => {
+                        if (sprite.parent) sprite.parent.remove(sprite);
+                    });
+                    sprites.length = 0;
+
+                    materials.forEach(mat => {
+                        if (mat.map) mat.map = null;
+                        mat.dispose();
+                    });
+                    materials.length = 0;
+
+                    textures.forEach(tex => tex.dispose());
+                    textures.length = 0;
+
+                    
+                    if (controls) {
+                        controls.enabled = false;
+                        if (controls.dispose) controls.dispose();
+                    }
+
+                    
+                    try {
+                        if (renderer.forceContextLoss) renderer.forceContextLoss();
+                        renderer.dispose();
+                    } catch (e) {
+                        
+                    }
+                    if (renderer.domElement && renderer.domElement.parentNode) {
+                        renderer.domElement.parentNode.removeChild(renderer.domElement);
+                    }
+
+                    
+                    if (loaderText) {
+                        loaderText.textContent = '';
+                        loaderText.style.display = 'none';
+                    }
+                });
+
+                 
+                startAnimate();
+            })();
+        </script>
+<div class="lhu-humanart-2d-gallery"><div class="lhu-humanart-2d-grid">
+      <div class="lhu-image-frame"><img src="humanart/mynameisrain.webp" width="2301" height="3062" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/candle.webp" width="1275" height="2897" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/rainbowonyx.webp" width="768" height="568" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/clown.webp" width="2002" height="2865" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/bigwavecube.webp" width="768" height="768" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/bananismagainstgorillas.webp" width="768" height="768" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/augapfel.webp" width="2153" height="1412" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/apffel2.webp" width="768" height="768" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/acircleofcolors.webp" width="2444" height="2250" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/eagletriangle.webp" width="800" height="800" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/face001.webp" width="2183" height="1799" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/girlwithseashell.webp" width="723" height="1022" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/blackmountainlandscape.webp" width="2145" height="1600" alt="HumanArt" loading="lazy"/></div>
+      <div class="lhu-image-frame"><img src="humanart/chillin.webp" width="1500" height="1125" alt="HumanArt" loading="lazy"/></div>
+    </div></div>
+  </main>
+  <p aria-live="polite" class="sr-only" id="a11yStatus" role="status"></p>
+</div>
+<script src="site-runtime.js" data-lhu-runtime="mainpages"></script>
+</body>
+</html>

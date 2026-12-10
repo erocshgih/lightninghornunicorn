@@ -1,0 +1,1749 @@
+<!--
+LH UNICORN — STANDALONE CATEGORY PAGE
+Read this file top to bottom:
+1. Head: importmap (three.js), SEO + JSON-LD, then the shared design CSS.
+2. Shared style blocks: identical in all eight category files — design CSS,
+   category typography, rounded image frames, centred contact layout.
+3. Body: skip link, language globals, audio elements, site shell with the
+   category strip, the door overlay and the complete category content.
+4. Scripts: lightbox helpers, then the shared runtime (language, theme, audio,
+   marquee drag/collapse, door loop, cleanups), then this category's own code.
+Language: every translatable node carries data-lang-de and data-lang-en.
+Routing: /<category> is served by 404.html and redirected here.
+-->
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-lhu-css="f18 f20 f01 f02 f15 f10 f05 f04 f14 f21 f19 p08_01 f11 f09 f17 f12">
+<!-- LHU standalone category page: VHS Multiverse -->
+<head>
+<script>try{var t=localStorage.getItem("lhu-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<base href="/"/>
+<script id="lhu-base-path">
+(function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+</script>
+<title>VHS Multiverse - Lightning Horn Unicorn</title>
+
+<link rel="canonical" href="https://www.lightninghornunicorn.com/vhsmultiverse"/>
+<link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
+<link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
+<meta content="VHS Multiverse - Lightning Horn Unicorn — VHS covers and a world of music for every mood." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://www.lightninghornunicorn.com/vhsmultiverse" property="og:url"/>
+<meta content="VHS Multiverse - Lightning Horn Unicorn" property="og:title"/>
+<meta content="VHS covers and a world of music for every mood." property="og:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="VHS Multiverse - Lightning Horn Unicorn" name="twitter:title"/>
+<meta content="VHS covers and a world of music for every mood." name="twitter:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" name="twitter:image"/>
+
+<meta content="Vedran Lukic" name="author"/>
+<meta content="#070708" name="theme-color"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"/>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="application/ld+json" id="lhu-category-jsonld">{"@context":"https://schema.org","@type":"WebPage","name":"VHS Multiverse - Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/vhsmultiverse","description":"VHS covers and a world of music for every mood.","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/"}}</script>
+<!-- SHARED: design-css v1 — 8 copies, change all together -->
+<style id="lhu-shared-css">/* LHU design tokens, 4 themes, global reset, a11y focus */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: #070708;
+}
+img, picture, svg, video { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+ 
+:root {
+  --bg:              #f6f4ef;
+  --bg-solid:        #ffffff;
+  --bg-elevated:     #ece8df;
+  --card-bg:         #ffffff;
+  --header-bg:       rgba(246, 244, 239, 0.86);
+  --door-bg:         #f6f4ef;
+
+  --text:            #141413;
+  --text-muted:      #5c5852;
+  --text-soft:       #6b655e;
+
+  --border-soft:     rgba(20, 20, 19, 0.12);
+  --border-medium:   rgba(20, 20, 19, 0.22);
+  --border-strong:   #141413;
+
+  --accent:          #e04836;
+  --accent-red:      #e0312d;
+  --accent-yellow:   #e0b422;
+  --accent-blue:     #2574d4;
+
+  --strip-active:    var(--accent);
+  --strip-text:      #3d2500;
+  --strip-fade:      rgba(246, 244, 239, 1);
+  --strip-fade-end:  rgba(246, 244, 239, 0);
+
+  --dot:             #d5d0ca;
+  --dot-active:      #b33;
+  --dynamic-hue:     0deg;
+  --bg-glow:         rgba(224, 72, 54, 0.05);
+
+  --shadow-sm:       0 1px 3px rgba(20, 20, 19, 0.05);
+  --shadow-md:       0 10px 30px rgba(20, 20, 19, 0.08);
+  --shadow-lg:       0 24px 56px rgba(20, 20, 19, 0.14);
+  --shadow-pixel:    0 10px 32px rgba(20, 20, 19, 0.08);
+
+   
+  --font-sans:       -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:       ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display:    var(--font-sans);
+  --font-body:       var(--font-sans);
+
+  --fs-xs:           clamp(0.68rem, 1vw + 0.35rem, 0.78rem);
+  --fs-sm:           clamp(0.78rem, 1.2vw + 0.4rem, 0.9rem);
+  --fs-base:         clamp(0.92rem, 1.4vw + 0.45rem, 1.05rem);
+  --fs-md:           clamp(1.05rem, 1.6vw + 0.5rem, 1.25rem);
+  --fs-lg:           clamp(1.25rem, 2.2vw + 0.55rem, 1.65rem);
+  --fs-xl:           clamp(1.5rem, 3vw + 0.65rem, 2.25rem);
+  --fs-2xl:          clamp(1.85rem, 4vw + 0.75rem, 3rem);
+  --fs-body-content: clamp(1.02rem, 0.5vw + 0.9rem, 1.2rem);
+
+  --space-xs:        clamp(6px, 1.5vw, 10px);
+  --space-sm:        clamp(12px, 2.5vw, 20px);
+  --space-md:        clamp(22px, 3.5vw, 36px);
+  --space-lg:        clamp(36px, 5.5vw, 64px);
+  --space-xl:        clamp(56px, 7vw, 96px);
+
+  --radius-sm:       8px;
+  --radius:          14px;
+  --radius-lg:       20px;
+
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+ 
+html[data-theme="dark"] {
+  --bg:            #09090b; --bg-solid: #111114; --bg-elevated: #16161a;
+  --card-bg:       #141418; --header-bg: rgba(14, 14, 17, 0.84); --door-bg: #09090b;
+  --text:          #f3f2ee; --text-muted: #9e9b93; --text-soft: #8c8981;
+  --border-soft:   rgba(255, 255, 255, 0.11); --border-medium: rgba(255, 255, 255, 0.2); --border-strong: rgba(255, 255, 255, 0.32);
+  --accent:        #ff6b4a; --accent-yellow: #ffd03b;
+  --strip-text:    #d4b48a;
+  --strip-fade:    rgba(22, 22, 26, 1); --strip-fade-end: rgba(22, 22, 26, 0);
+  --dot:           #3a3a40; --dot-active: #ff6b4a;
+  --bg-glow:       rgba(255, 107, 74, 0.05);
+  --shadow-md:     0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg:     0 24px 56px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="mono-gray"] {
+  --bg: #111111; --bg-solid: #1a1a1a; --bg-elevated: #1a1a1a;
+  --card-bg: #1e1e1e; --header-bg: rgba(20, 20, 20, 0.86); --door-bg: #111111;
+  --text: #ededed; --text-muted: #9a9a9a; --text-soft: #8a8a8a;
+  --border-soft: rgba(255,255,255,0.12); --border-medium: rgba(255,255,255,0.22); --border-strong: rgba(255,255,255,0.4);
+  --accent: #ffffff; --strip-text: #bbb;
+  --strip-fade: rgba(26,26,26,1); --strip-fade-end: rgba(26,26,26,0);
+  --dot: #555; --dot-active: #ddd;
+  --bg-glow: rgba(255, 255, 255, 0.03);
+}
+html[data-theme="mono-green"] {
+  --bg: #030d04; --bg-solid: #071708; --bg-elevated: #061507;
+  --card-bg: #091d0b; --header-bg: rgba(5, 19, 6, 0.88); --door-bg: #030d04;
+  --text: #86ff8a; --text-muted: #56c95a; --text-soft: #5bbf5f;
+  --border-soft: rgba(134, 255, 138, 0.16); --border-medium: rgba(134, 255, 138, 0.28); --border-strong: #9effa1;
+  --accent: #9effa1; --accent-red: #ff5555; --accent-blue: #55bbff;
+  --strip-text: #5cdb5c;
+  --strip-fade: rgba(6, 21, 7, 1); --strip-fade-end: rgba(6, 21, 7, 0);
+  --dot: #1b5e20; --dot-active: #69f0ae;
+  --bg-glow: rgba(124, 255, 124, 0.05);
+}
+html[data-theme="crt"] {
+  --bg: #090b09; --bg-solid: #0e120e; --bg-elevated: #0c100c;
+  --card-bg: #121712; --header-bg: rgba(12, 16, 12, 0.88); --door-bg: #090b09;
+  --text: #d0ebd0; --text-muted: #8eb38e; --text-soft: #79a079;
+  --border-soft: rgba(208, 235, 208, 0.14); --border-medium: rgba(208, 235, 208, 0.25); --border-strong: #d4ffd4;
+  --accent: #d4ffd4; --strip-text: #9ccc9c;
+  --strip-fade: rgba(12, 16, 12, 1); --strip-fade-end: rgba(12, 16, 12, 0);
+  --dot: #2a4a2a; --dot-active: #99ff99;
+  --bg-glow: rgba(200, 230, 200, 0.04);
+}
+html[data-theme="mono-gray"] main#mainContent { filter: grayscale(1); }
+html[data-theme="mono-green"] main#mainContent {
+  filter: grayscale(1) sepia(0.85) hue-rotate(70deg) saturate(2.4) brightness(0.92);
+}
+html[data-theme="crt"]::after {
+  content: ""; position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+  opacity: 0.7;
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 1px, transparent 1px, transparent 3px);
+  background-size: 100% 3px;
+}
+
+ 
+body {
+  background: radial-gradient(circle at 50% 0%, var(--bg-glow), transparent 65%), var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-content);
+  line-height: 1.6;
+  text-align: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+   
+  overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: auto;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+h2 { font-size: var(--fs-xl); margin: 0 auto var(--space-md); }
+h3 { font-size: var(--fs-lg); margin: var(--space-lg) 0 var(--space-sm); }
+h4 { font-size: var(--fs-md); margin: var(--space-md) 0 var(--space-sm); }
+
+p, ul, ol, .body-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-content);
+  line-height: 1.65;
+  text-align: left;
+  color: var(--text);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+ 
+main#mainContent :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+ 
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: -100px; left: 12px; z-index: 200001; padding: 10px 16px; background: var(--text); color: var(--bg);
+  border-radius: 10px; font-size: var(--fs-sm); font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+ 
+.header {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(10px + env(safe-area-inset-top)) clamp(12px, 3vw, 28px) 10px;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+   
+  border-bottom: 0;
+  position: sticky; top: 0; z-index: 1000;
+  width: 100%;
+  transition: background 0.35s ease;
+}
+
+.strip-wrapper.sphere-nav-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, 780px);
+  max-width: 780px;
+  min-height: 54px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+}
+.strip-wrapper.sphere-nav-toolbar .nav-toolbar-row > :not(#collapseToggle) {
+  transition: opacity 0.25s ease, transform 0.25s ease, max-width 0.25s ease, margin 0.25s ease, padding 0.25s ease;
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row > :not(#collapseToggle) {
+  display: none !important;
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+  justify-content: flex-end;
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed {
+  max-width: 42px !important;
+  width: 42px !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), margin 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  justify-content: flex-end;
+}
+/* Make the header transparent when the strip is collapsed */
+.header:has(.strip-wrapper.is-collapsed) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#collapseToggle {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-pixel);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.nav-toolbar-row {
+  display: flex;
+  flex: 0 0 54px;
+  align-items: center;
+  width: 100%;
+  height: 54px;
+  padding: 0 8px;
+  gap: 8px;
+}
+.sphere-nav-toolbar .theme-btn,
+.sphere-nav-toolbar .audio-btn,
+.sphere-nav-toolbar .collapse-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.sphere-nav-toolbar .theme-btn { font-size: 15px; }
+.sphere-nav-toolbar .theme-btn:hover,
+.sphere-nav-toolbar .audio-btn:hover,
+.sphere-nav-toolbar .collapse-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.sphere-nav-toolbar .collapse-btn img,
+.sphere-nav-toolbar .audio-btn img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: transform 0.2s ease;
+}
+.audio-btn:not(.muted) img {
+  filter: hue-rotate(var(--dynamic-hue)) saturate(1.8);
+}
+ 
+.audio-btn.muted img {
+  filter: none !important;
+  opacity: 1;
+}
+ 
+.duck-crt {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 34px;
+  overflow: hidden;
+  padding: 0 5px;
+  border: 1px solid rgba(70, 255, 120, 0.24);
+  border-radius: 6px;
+  color: #8dffab;
+  background: #041008;
+  box-shadow: inset 0 0 10px rgba(0, 255, 80, 0.10), 0 0 8px rgba(0, 255, 80, 0.06);
+}
+.duck-crt::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(160, 255, 180, 0.25) 0,
+    rgba(160, 255, 180, 0.25) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.7;
+}
+.duck-crt::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), transparent 38%, rgba(0,0,0,0.10));
+  animation: duckCrtFlicker 3.4s steps(1, end) infinite;
+}
+.duck-crt-track {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: max-content;
+  position: relative;
+  z-index: 1;
+  animation: duckCrtMoveLeft 14s linear infinite;
+  will-change: transform;
+}
+.duck-crt-track span {
+  display: block;
+  flex: 0 0 auto;
+  padding-right: 3.2em;
+  white-space: nowrap;
+  color: #8dffab;
+  font-family: 'VT323', var(--font-mono), monospace;
+  font-size: clamp(15px, 2.1vw, 19px);
+  font-weight: 400;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-shadow: 0 0 2px rgba(90,255,130,0.95), 0 0 7px rgba(0,255,80,0.62);
+}
+.sphere-nav-toolbar.categories-open .duck-crt-track {
+  animation-name: duckCrtMoveRight;
+}
+@keyframes duckCrtMoveLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes duckCrtMoveRight {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+@keyframes duckCrtFlicker {
+  0%, 94%, 96%, 100% { opacity: 1; }
+  95% { opacity: 0.84; }
+}
+
+ 
+.duck-crt.category-marquee { height:42px; padding:0; border:0; border-radius:999px; background:rgba(255,255,255,.025); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+.duck-crt.category-marquee::before,.duck-crt.category-marquee::after { display:none; }
+.marquee-category { display:inline-flex; flex:0 0 auto; align-items:center; gap:8px; padding:3px 2px; border:0; background:transparent; color:var(--text-muted); cursor:pointer; white-space:nowrap; text-transform:uppercase; font:600 11px/1 var(--font-mono); letter-spacing:.035em; }
+.marquee-category:hover,.marquee-category[aria-current="page"] { color:var(--text); }
+.marquee-planet { display:block; width:30px; height:30px; flex:0 0 30px; border-radius:50%; border:1px solid rgba(255,255,255,.55); background:radial-gradient(circle at 28% 24%,rgba(255,255,255,.95),rgba(255,255,255,.12) 16%,transparent 34%),radial-gradient(circle at 35% 28%,var(--planet-hi),var(--planet-mid) 48%,var(--planet-low) 78%,#090909 100%); box-shadow:inset -5px -7px 12px rgba(0,0,0,.48),0 0 7px color-mix(in srgb,var(--planet-mid) 35%,transparent); }
+.marquee-category.sphere-material-1 {--planet-hi:#ffaaa5;--planet-mid:#d8242c;--planet-low:#4b0710}
+.marquee-category.sphere-material-2 {--planet-hi:#ffe8a0;--planet-mid:#c99422;--planet-low:#49300a}
+.marquee-category.sphere-material-3 {--planet-hi:#fff0c8;--planet-mid:#a99a78;--planet-low:#393024}
+.marquee-category.sphere-material-4 {--planet-hi:#a8d2ff;--planet-mid:#1766c5;--planet-low:#071d48}
+.marquee-category.sphere-material-5 {--planet-hi:#e4c4ff;--planet-mid:#8453c9;--planet-low:#291043}
+.marquee-category.sphere-material-6 {--planet-hi:#ffaaa5;--planet-mid:#d8242c;--planet-low:#4b0710}
+.marquee-category.sphere-material-7 {--planet-hi:#d7f5a0;--planet-mid:#75a52c;--planet-low:#263c0b}
+.marquee-category.sphere-material-8 {--planet-hi:#ffd0a1;--planet-mid:#bd6a26;--planet-low:#4a220b}
+
+
+/* Eleven Knob replaces the marquee sphere. Each category keeps its sphere colour. */
+#categoryMarqueeTrack .sphere-material-1 { --knob-accent:#ff382e; }
+#categoryMarqueeTrack .sphere-material-2 { --knob-accent:#ffd60a; }
+#categoryMarqueeTrack .sphere-material-3 { --knob-accent:#d8c9a8; }
+#categoryMarqueeTrack .sphere-material-4 { --knob-accent:#3aa0ff; }
+#categoryMarqueeTrack .sphere-material-5 { --knob-accent:#b28aff; }
+#categoryMarqueeTrack .sphere-material-6 { --knob-accent:#ff5fa2; }
+#categoryMarqueeTrack .sphere-material-7 { --knob-accent:#8fd34a; }
+#categoryMarqueeTrack .sphere-material-8 { --knob-accent:#ff9a42; }
+.marquee-dial {
+  position:relative; display:block; width:30px; height:30px; flex:0 0 30px;
+  border-radius:50%; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; outline:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+.marquee-dial .dial-circle { position:absolute; inset:0; border-radius:50%; pointer-events:none; }
+.marquee-dial .dial-outer { border:1.5px solid rgba(235,235,235,.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.04); }
+.marquee-dial .dial-inner { inset:5px; border:1px solid rgba(235,235,235,.24); }
+.marquee-dial .dial-label { position:absolute; top:58%; z-index:2; font:800 8px/1 var(--font-mono); letter-spacing:-.04em; pointer-events:none; text-shadow:0 1px 3px #090909; }
+.marquee-dial .dial-zero { left:2px; color:rgba(244,241,235,.95); }
+.marquee-dial .dial-eleven { right:2px; color:var(--knob-accent); }
+.marquee-dial .dial-marker {
+  position:absolute; z-index:3; width:4px; height:4px; border-radius:50%;
+  background:var(--knob-accent); transform:translate(-50%,-50%); left:5px; top:50%; pointer-events:none;
+  box-shadow:0 0 6px var(--knob-accent),0 0 12px color-mix(in srgb,var(--knob-accent) 50%,transparent);
+  will-change:left,top;
+}
+.marquee-dial:focus-visible .dial-outer { box-shadow:0 0 0 3px color-mix(in srgb,var(--knob-accent) 40%,transparent); }
+
+.marquee-dial { width:30px !important; height:30px !important; flex:0 0 30px !important; aspect-ratio:1 !important; }
+@media(max-width:768px) { .marquee-dial { width:25px !important; height:25px !important; flex-basis:25px !important; } }
+
+@media(max-width:768px) { .marquee-dial{width:25px;height:25px;flex-basis:25px} }
+@media(max-width:768px) { .nav-toolbar-row{gap:5px;padding-inline:5px}.duck-crt.category-marquee{height:38px}.marquee-planet{width:25px;height:25px;flex-basis:25px}.marquee-category{font-size:10px;gap:6px} }
+
+@media (max-width: 380px) {
+  .duck-crt:not(.category-marquee) { height: 32px; padding-inline: 3px; }
+  .duck-crt:not(.category-marquee) .duck-crt-track span { font-size: 15px; letter-spacing: 0.08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duck-crt:not(.category-marquee) .duck-crt-track { animation: none !important; transform: none !important; }
+  .duck-crt:not(.category-marquee) .duck-crt-track span { font-size: 13px; letter-spacing: 0; padding-right: 0; }
+  .duck-crt:not(.category-marquee) .duck-crt-track span:nth-child(2) { display: none; }
+  .duck-crt:not(.category-marquee)::after { animation: none; }
+}
+
+.sphere-menu {
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 14px;
+  opacity: 0;
+  transform: translateY(-4px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: max-height 0.42s var(--ease-out), opacity 0.22s ease, transform 0.28s var(--ease-out), padding 0.3s ease, visibility 0s linear 0.42s;
+}
+.sphere-nav-toolbar.categories-open .sphere-menu {
+  max-height: 360px;
+  padding: 16px 14px 18px;
+  border-top: 1px solid var(--border-soft);
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: max-height 0.42s var(--ease-out), opacity 0.24s ease 0.04s, transform 0.28s var(--ease-out), padding 0.3s ease, visibility 0s;
+}
+.sphere-category-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
+  gap: clamp(8px, 1.6vw, 18px);
+  width: 100%;
+}
+.sphere-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+}
+.sphere-nav-toolbar.categories-open .sphere-option {
+  animation: sphere-manifest 0.48s var(--ease-out) both;
+  animation-delay: calc(var(--sphere-order, 0) * 45ms);
+}
+.sphere-category {
+  --sphere-size: clamp(46px, 5.4vw, 68px);
+  --sphere-light: #ff6257;
+  --sphere-mid: #b9232e;
+  --sphere-dark: #5b111b;
+  --sphere-deep: #1c080e;
+  position: relative;
+  flex: 0 0 var(--sphere-size);
+  width: var(--sphere-size);
+  height: var(--sphere-size);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 27% 16%, rgba(255,255,255,.96) 0 2.5%, rgba(255,255,255,.52) 5%, transparent 21%),
+    radial-gradient(ellipse at 70% 82%, rgba(0,0,0,.42), transparent 44%),
+    radial-gradient(circle at 34% 29%, var(--sphere-light) 0%, var(--sphere-mid) 38%, var(--sphere-dark) 73%, var(--sphere-deep) 100%);
+  box-shadow: inset -8px -10px 16px rgba(0,0,0,.45), inset 4px 5px 10px rgba(255,255,255,.32), 0 6px 14px rgba(0,0,0,.22);
+  transition: transform 0.24s var(--ease-out), box-shadow 0.24s ease, filter 0.24s ease;
+}
+.sphere-category::before {
+  content: "";
+  position: absolute;
+  inset: -24% -34%;
+  border-radius: 50%;
+  background: linear-gradient(108deg, transparent 36%, rgba(255,255,255,.55) 49%, transparent 61%);
+  transform: translateX(-56%) rotate(13deg);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  pointer-events: none;
+  animation: sphere-reflection-sweep 8s ease-in-out infinite;
+  animation-delay: calc(var(--sphere-order, 0) * -450ms);
+}
+.sphere-material-1 { --sphere-light:#ff5548; --sphere-mid:#c51e28; --sphere-dark:#641019; --sphere-deep:#21060a; }
+.sphere-material-2 { --sphere-light:#ffd45a; --sphere-mid:#c18a1d; --sphere-dark:#65420c; --sphere-deep:#211405; }
+.sphere-material-3 { --sphere-light:#fff0d1; --sphere-mid:#c1a875; --sphere-dark:#69512d; --sphere-deep:#21170b; }
+.sphere-material-4 { --sphere-light:#579cff; --sphere-mid:#205cb8; --sphere-dark:#10336e; --sphere-deep:#07152d; }
+.sphere-material-5 { --sphere-light:#b28aff; --sphere-mid:#6842a8; --sphere-dark:#38205f; --sphere-deep:#130a24; }
+.sphere-material-6 { --sphere-light:#ff493e; --sphere-mid:#c51c25; --sphere-dark:#650b13; --sphere-deep:#210408; }
+.sphere-material-7 { --sphere-light:#a5cf52; --sphere-mid:#547d25; --sphere-dark:#2c4613; --sphere-deep:#101907; }
+.sphere-material-8 { --sphere-light:#ff9a42; --sphere-mid:#bf5d1d; --sphere-dark:#66300e; --sphere-deep:#241005; }
+
+.sphere-category:hover,
+.sphere-category:focus-visible {
+  transform: translateY(-3px) scale(1.06);
+  filter: brightness(1.08);
+  outline: none;
+}
+.sphere-category.active {
+  transform: scale(1.06);
+  box-shadow:
+    inset -8px -10px 16px rgba(0,0,0,.45),
+    inset 4px 5px 10px rgba(255,255,255,.35),
+    0 0 0 2px var(--text),
+    0 8px 20px rgba(0,0,0,.28);
+}
+.sphere-category-name {
+  display: block;
+  width: 100%;
+  min-height: 2.2em;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 0.8vw, 10.5px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.sphere-option:hover .sphere-category-name,
+.sphere-option.is-active .sphere-category-name {
+  color: var(--text);
+}
+
+@keyframes sphere-manifest {
+  0% { opacity: 0; transform: translateY(12px) scale(0.88); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sphere-reflection-sweep {
+  0%, 15% { transform: translateX(-58%) rotate(13deg); opacity: 0.15; }
+  50% { opacity: 0.72; }
+  85%, 100% { transform: translateX(58%) rotate(13deg); opacity: 0.15; }
+}
+
+.legacy-nav-runtime { display: none !important; }
+
+@media (max-width: 640px) {
+  .sphere-nav-toolbar.categories-open .sphere-menu { max-height: 340px; padding: 14px 10px 16px; }
+  .sphere-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; }
+  .sphere-category { --sphere-size: clamp(48px, 13vw, 60px); }
+  .sphere-category-name { font-size: 9px; }
+}
+
+ 
+main#mainContent {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  width: 100%; max-width: 100%;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
+  padding: clamp(36px, 6vw, 76px) clamp(16px, 4vw, 48px) var(--space-xl);
+  z-index: 1;
+  overflow-x: hidden;  
+  overflow-x: clip;   background: transparent;
+  position: relative;
+}
+main#mainContent section,
+main#mainContent div {
+  width: 100%; max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+main#mainContent p, main#mainContent h2,
+main#mainContent h3, main#mainContent h4 {
+  word-wrap: break-word; overflow-wrap: break-word;
+  max-width: 100%;
+}
+main#mainContent p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-content);
+  line-height: 1.68;
+  margin: var(--space-sm) auto;
+  text-align: left;
+  max-width: 66ch;
+}
+main#mainContent h2.category-opening-title {
+  display: block;
+  width: 100%;
+  margin: 0 auto clamp(24px, 4vw, 42px);
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+  font-size: clamp(2.1rem, 5.4vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-shadow:
+    3px 0 0 rgba(224, 49, 45, 0.35),
+   -2px 2px 0 rgba(224, 180, 34, 0.3),
+   -2px -2px 0 rgba(37, 116, 212, 0.35);
+}
+main#mainContent img {
+  display: block;
+  width: 100% !important;
+  max-width: 320px !important;
+  height: auto !important;
+  margin: var(--space-md) auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+main#mainContent hr {
+  border: 0; height: 1px;
+  background: var(--border-soft);
+  margin: var(--space-lg) auto;
+  width: min(100%, 640px);
+}
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
+
+@media (min-width: 900px) {
+  :root { --lhu-desktop-media-height: min(58vh, 560px); }
+  main#mainContent section { max-width: 920px; padding: var(--space-md) var(--space-lg); }
+  main#mainContent img { max-width: 620px !important; }
+  main#mainContent .profile-carousel { max-width: min(100%, 500px); }
+  main#mainContent .profile-carousel .carousel-slide img {
+    width: auto !important; max-width: 100% !important;
+    height: auto !important; max-height: var(--lhu-desktop-media-height) !important;
+    object-fit: contain;
+  }
+  main#mainContent .lhu-image-frame:not(.lhu-image-frame--carousel) > img {
+    width: auto !important; max-width: min(100%, 620px) !important;
+    max-height: var(--lhu-desktop-media-height) !important; object-fit: contain;
+  }
+  main#mainContent #projects-accordion .carousel-stage {
+    aspect-ratio: auto; height: var(--lhu-desktop-media-height);
+    min-height: 300px; max-height: 560px;
+  }
+  main#mainContent #projects-accordion .carousel-slide img {
+    width: auto !important; height: auto !important;
+    max-width: 100% !important; max-height: 100% !important; object-fit: contain;
+  }
+  main#mainContent #projects-accordion .carousel-slide.is-model {
+    width: min(100%, 500px); height: 100%; max-width: 500px; max-height: 100%;
+  }
+  main#mainContent #vhs-preview-wrap {
+    max-width: min(100%, 620px); max-height: var(--lhu-desktop-media-height);
+    align-items: center; justify-content: center;
+  }
+  main#mainContent #vhs-preview-img {
+    width: auto !important; max-width: 100% !important;
+    max-height: var(--lhu-desktop-media-height) !important; object-fit: contain;
+  }
+}
+
+ 
+.welcome-card, .error-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: 540px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  animation: sectionFadeIn 0.4s var(--ease-out);
+}
+.welcome-card h2, .error-card h3 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+.error-card h3 { color: var(--accent-red); }
+.welcome-card p, .error-card p {
+  color: var(--text-muted);
+  text-align: center;
+}
+.error-card button {
+  margin-top: var(--space-md);
+  padding: 12px 24px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 14px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+ 
+#door-overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+#door-overlay.closed { pointer-events: all; }
+#door-overlay .door-panel {
+  position: absolute; inset: 0;
+  transition: transform 0.95s cubic-bezier(0.85, 0, 0.15, 1) !important;
+  will-change: transform;
+  backface-visibility: hidden;
+  background-color: var(--door-bg);
+  display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr);
+  padding: 2vw; gap: 1.5vw;
+}
+.door-tile {
+  background-image: url('pixelart/pixelart_vedran.png');
+  background-size: contain; background-position: center center; background-repeat: no-repeat;
+  width: 100%; height: 100%;
+  transform: perspective(400px) translate(var(--t-tx, 0px), var(--t-ty, 0px)) rotate(var(--t-rot, 0deg)) rotateY(var(--t-rotY, 0deg)) skewX(var(--t-skx, 0deg)) scale(var(--t-sx, 1), var(--t-sy, 1));
+  filter: var(--t-fil, none);
+  will-change: transform, filter;
+}
+@media (max-width: 768px) {
+  #door-overlay .door-panel { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); padding: 4vw; gap: 3vw; }
+  .door-tile:nth-child(n+9) { display: none; }
+}
+#door-overlay.closed .door-panel { transform: translate3d(0, 0%, 0); }
+#door-overlay.open .door-panel   { transform: translate3d(0, 120%, 0); }
+
+/* One door effect for every category */
+#door-overlay .door-tile { animation: doorFxSoundwave 0.8s ease-in-out infinite; }
+
+
+@keyframes doorFxSoundwave {
+  0%,100% { transform:var(--t, translate3d(0,0,0)) scaleY(1); opacity:1; }
+  50% { transform:var(--t, translate3d(0,0,0)) scaleY(1.08); opacity:.94; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #door-overlay .door-tile { animation: none !important; }
+}
+
+ 
+.prod-3d-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 10px; padding: 4px 10px;
+  border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font: 600 10px/1 var(--font-mono); letter-spacing: 0.06em;
+}
+.prod-header .prod-name-wrap { display: inline-flex; align-items: center; flex-wrap: wrap; min-width: 0; }
+main#mainContent #projects-accordion .carousel-stage {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; min-height: 280px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+main#mainContent #projects-accordion .carousel-slide,
+main#mainContent #projects-accordion .carousel-slide.active {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+main#mainContent #projects-accordion .carousel-slide img {
+  width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important;
+  object-fit: contain; margin: 0 !important; border-radius: 0; box-shadow: none;
+}
+
+ 
+main#mainContent .lhu-image-frame {
+  position: relative; display: block; width: fit-content; max-width: 100%;
+  margin: var(--space-md) auto; isolation: isolate;
+}
+main#mainContent .lhu-image-frame > img { display: block; max-width: 100%; margin: 0 auto !important; }
+main#mainContent .lhu-image-frame--carousel { width: 100%; height: auto; margin: 0; align-self: start; }
+main#mainContent .profile-carousel .carousel-slide.lhu-image-frame--carousel {
+  position: absolute; inset: 0; width: 100%; height: auto; margin: 0;
+}
+main#mainContent .profile-carousel .carousel-slide.lhu-image-frame--carousel.active { position: relative; }
+main#mainContent .profile-carousel .lhu-image-frame--carousel > img {
+  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;
+}
+main#mainContent .lhu-image-zoom {
+  position: absolute; right: 12px; bottom: 12px; z-index: 12;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.45);
+  background: rgba(12, 12, 14, 0.82); color: #fff; font-size: 19px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35); cursor: zoom-in;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+main#mainContent .lhu-image-zoom:hover { background: var(--accent); color: #fff; transform: scale(1.06); }
+main#mainContent .lhu-image-zoom:disabled { opacity: 0; pointer-events: none; }
+
+main#mainContent a.sticker-link {
+  display: inline-block; background: transparent !important; border: none !important;
+  box-shadow: none !important; transition: transform 0.2s ease;
+}
+main#mainContent a.sticker-link:hover { transform: scale(1.04); }
+main#mainContent a.sticker-link img.transparent-sticker {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  border-radius: 0 !important; max-width: 300px !important; margin: 0 auto;
+}
+
+
+
+.lhu-lightbox[hidden] { display: none !important; }
+.lhu-lightbox {
+  position: fixed; inset: 0; z-index: 200000;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto auto;
+  align-items: center; justify-items: center; gap: 12px;
+  padding: max(64px, env(safe-area-inset-top) + 54px) 16px max(18px, env(safe-area-inset-bottom));
+  background: rgba(7, 7, 8, 0.95);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.lhu-lightbox__stage {
+  position: relative; width: min(96vw, 1600px); height: min(78dvh, 900px);
+  max-height: calc(100dvh - 190px); overflow: hidden; border-radius: 8px;
+  touch-action: none; outline: none; user-select: none; -webkit-user-select: none;
+}
+.lhu-lightbox__stage.is-pannable { cursor: grab; }
+.lhu-lightbox__stage.is-pannable:active { cursor: grabbing; }
+.lhu-lightbox__image {
+  position: absolute; top: 50%; left: 50%; max-width: none; max-height: none;
+  border-radius: 6px; transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(1);
+  will-change: transform; pointer-events: none; user-select: none;
+}
+.lhu-lightbox__close {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+  z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(24,24,27,0.9);
+  color: #fff; font-size: 26px; line-height: 1;
+}
+.lhu-lightbox__controls {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+  background: rgba(20,20,24,0.9); color: #fff;
+}
+.lhu-lightbox__zoom-button {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08);
+  color: #fff; font-size: 22px; line-height: 1;
+}
+.lhu-lightbox__zoom-button:hover:not(:disabled) { background: #fff; color: #09090b; }
+.lhu-lightbox__zoom-button:disabled { opacity: 0.35; cursor: default; }
+.lhu-lightbox__zoom-input {
+  width: 68px; height: 36px; border: 1px solid rgba(255,255,255,0.25); border-radius: 8px;
+  background: rgba(255,255,255,0.08); color: #fff; font: 600 0.9rem/1 var(--font-mono); text-align: center;
+}
+.lhu-lightbox__zoom-suffix { margin-left: -4px; font: 600 0.85rem/1 var(--font-mono); }
+.lhu-lightbox__hint { color: rgba(255,255,255,0.6); text-align: center; font: 0.72rem/1.4 var(--font-sans); }
+
+#site-shell[hidden] { display: none !important; }
+body.site-mode { overflow-y: auto; overflow-x: clip; }
+body.site-mode #lhu-intro,
+body.site-mode #lhu-index-experience { display: none !important; }
+body.site-mode #site-shell { display: block; min-height: 100vh; min-height: 100dvh; }
+
+
+/* LHU visual polish layer */
+a, button, .btn, .glass, .welcome-card, .error-card, .lhu-image-frame, .sphere-category, .marquee-category {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease, transform 0.24s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.2s ease;
+}
+a:focus-visible, button:focus-visible, .btn:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn:hover, .glass:hover, .welcome-card:hover, .error-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.lhu-image-frame img { transition: transform 0.35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); }
+.lhu-image-frame:hover img { transform: scale(1.02); }
+@media (min-width: 768px) {
+  main#mainContent section { padding-inline: clamp(24px, 3vw, 48px); }
+}
+@media (min-width: 1280px) {
+  main#mainContent { padding-inline: clamp(48px, 5vw, 96px); }
+}
+
+
+/* LHU soft-corners v2: make hard edges softly round */
+main#mainContent :where(section, article, figure, img, div, p, .lhu-image-frame, .welcome-card, .error-card, .glass, .card, .lhu-editorial-row, .lhu-editorial-copy-column, .lhu-editorial-media-column, .lhu-contact-line, .lhu-donate-line, .donate-form, .lhu-donate-stage, .music-tape-link, .carousel-stage, .carousel-slide, .lhu-humanart-2d-grid) {
+  border-radius: 20px !important;
+}
+main#mainContent :where(button, .btn, .effect-btn, .index-utility-btn, .kobo-chip, .kobo-pill-btn, .vhs-dot, .carousel-dot, .marquee-category, .cat-chip, input, select, textarea) {
+  border-radius: 999px !important;
+}
+@media (max-width: 640px) {
+  main#mainContent :where(section, article, figure, img, div, .lhu-image-frame) { border-radius: 16px !important; }
+}
+/* VHS Multiverse — text only, no colours */
+main#mainContent section#VHS\ MULTIVERSE #vhs-description,
+main#mainContent section#VHS\ MULTIVERSE #vhs-description::first-line,
+main#mainContent section#VHS\ MULTIVERSE #vhs-description strong,
+main#mainContent section#VHS\ MULTIVERSE #vhs-description span[style],
+main#mainContent section#VHS\ MULTIVERSE p,
+main#mainContent section#VHS\ MULTIVERSE li,
+main#mainContent section#VHS\ MULTIVERSE strong,
+main#mainContent section#VHS\ MULTIVERSE em {
+  color: inherit !important;
+}
+</style>
+
+<link rel="stylesheet" href="lhu-core-01.css">
+<link rel="stylesheet" href="lhu-core-02.css">
+<!-- /SHARED: design-css v1 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="site-mode">
+<a class="skip-link" href="#mainContent" data-lang-de="Zum Inhalt springen" data-lang-en="Skip to content">Zum Inhalt springen</a>
+<script>
+/* SHARED: early-globals v1 */window.LHU_LANGUAGE=(navigator.language||navigator.userLanguage||"en").toLowerCase().startsWith("de")?"de":"en";document.documentElement.lang=window.LHU_LANGUAGE;window.__lhuCleanups=[];window.__lhuRegisterCleanup=function(fn){if(typeof fn==="function")window.__lhuCleanups.push(fn);};
+</script>
+<audio id="quackAudio" preload="metadata" src="soundfx/quack01.mp3"></audio>
+<audio id="lhu-intro-audio" preload="metadata" src="introsounds/lhuyellow.mp3"></audio>
+<audio crossorigin="anonymous" id="background-music" loop="" preload="metadata">
+  <source src="demosongs/GOAT.mp3" type="audio/mpeg"/>
+</audio>
+<audio id="snd-wolf" preload="metadata" src="soundfx/wolfwhistle.mp3"></audio>
+<audio id="snd-rizz" preload="metadata" src="soundfx/rizz-sound-effect.mp3"></audio>
+<audio id="snd-rainbow" preload="metadata" src="soundfx/rainbow.mp3"></audio>
+<div id="site-shell" data-category="VHS MULTIVERSE">
+<div class="closed" data-category="VHS MULTIVERSE" id="door-overlay"><div class="door-panel"><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div></div></div>
+<!-- SHARED: stripe-panel v1 — 8 copies, change all together -->
+  <header class="header" id="headerEl">
+    
+    <h1 class="sr-only" id="site-title">Lightning Horn Unicorn</h1>
+    <div class="strip-wrapper sphere-nav-toolbar" id="stripWrapper">
+      <div class="nav-toolbar-row">
+        <button aria-label="Farbmodus wechseln" class="theme-btn" id="themeToggle" title="Farbmodus" type="button">☀</button>
+        <nav class="duck-crt category-marquee" id="duckCrt" aria-label="Kategorien">
+          <div class="duck-crt-track category-marquee-track" id="categoryMarqueeTrack"></div>
+        </nav>
+        <button aria-label="Duck-Sound stummschalten" class="audio-btn" id="audioToggle" title="Duck-Sound stummschalten" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png" data-duck-on="pixelart/duck.png" data-duck-muted="pixelart/ghostduck.png"/>
+        </button>
+        <button aria-label="Kategorienleiste schließen" aria-expanded="true" aria-controls="duckCrt" class="collapse-btn" id="collapseToggle" title="Kategorieauswahl" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png"/>
+        </button>
+      </div>
+      <section aria-label="Kategorieauswahl" aria-hidden="true" class="sphere-menu is-closed" id="categorySpherePanel">
+        <div class="sphere-category-grid" id="categorySphereGrid"></div>
+      </section>
+    </div>
+    <div aria-hidden="true" class="legacy-nav-runtime">
+      <div aria-label="Kategorien" class="cat-strip" id="catStrip" role="list" tabindex="-1"><div class="cat-track" id="catTrack"></div></div>
+      <div class="slider-container-wrap" id="sliderWrap"><div class="slider-track" id="sliderTrack"><div class="slider-thumb" id="sliderThumb"></div></div></div>
+    </div>
+  </header>
+<!-- /SHARED: stripe-panel v1 -->
+  <main aria-label="Inhalt" id="mainContent" tabindex="-1">
+        <style>
+ 
+             
+            html:not([data-theme]) [id="VHS MULTIVERSE"] {
+                --dot:         #d5d0ca;
+                --dot-active:  #b33;
+                --accent-red:  #e02424;
+                --accent-blue: #1a73e8;
+                --card-bg:     transparent;
+            }
+            html[data-theme="dark"]       [id="VHS MULTIVERSE"] { --dot: #4a4540; --dot-active: #ff8c22; }
+            html[data-theme="mono-gray"]  [id="VHS MULTIVERSE"] { --dot: #555;    --dot-active: #ddd; }
+            html[data-theme="mono-green"] [id="VHS MULTIVERSE"] { --dot: #1b5e20; --dot-active: #69f0ae; }
+            html[data-theme="crt"]        [id="VHS MULTIVERSE"] { --dot: #2a4a2a; --dot-active: #99ff99; }
+
+            html[data-theme="dark"] #vhs-preview-wrap {
+                background: #1a1a1a;
+                box-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+            }
+
+             
+            #vhs-preview-wrap {
+                width: 100%;
+                max-width: 520px;
+                margin: 0 auto 16px;
+                overflow: clip;
+                border-radius: 8px;
+                box-shadow: 0 2px 22px rgba(0, 0, 0, 0.08);
+                background: var(--card-bg);
+                position: relative;
+                display: flex;
+                align-items: center;
+                box-sizing: border-box;
+                border: 2px solid var(--border-soft, #444);
+                /* Layout containment only: paint containment would clip the card overlays. */
+                contain: layout;
+            }
+            #vhs-preview-wrap:focus-visible {
+                outline: 2px solid var(--strip-active);
+                outline-offset: 3px;
+            }
+
+            #vhs-film-stage {
+                position: relative;
+                flex: 1 1 0;
+                min-width: 0;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+                z-index: 1;
+                perspective: 1100px;
+            }
+            #vhs-film-flipper {
+                position: relative;
+                display: block;
+                width: 100%;
+                aspect-ratio: 5 / 7;
+                transform-style: preserve-3d;
+                will-change: transform;
+            }
+            .vhs-film-face {
+                position: absolute;
+                inset: 0;
+                display: block;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                border-radius: 8px;
+            }
+            .vhs-film-front { z-index: 2; }
+            /* Override global main#mainContent img sizing, margins and shadows for both faces. */
+            main#mainContent #vhs-film-flipper .vhs-film-face img {
+                display: block !important;
+                width: 100% !important;
+                height: 100% !important;
+                max-width: none !important;
+                max-height: none !important;
+                margin: 0 !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                object-fit: contain !important;
+                object-position: center;
+                user-select: none;
+                -webkit-user-drag: none;
+            }
+            @media (min-width: 900px) and (orientation: landscape) {
+                main#mainContent section#VHS\ MULTIVERSE #vhs-film-stage {
+                    max-width: min(540px, 48vw, calc(var(--lhu-desktop-media-height) * 0.7142857)) !important;
+                }
+            }
+
+            .vhs-nav-btn {
+                flex-shrink: 0;
+                width: 40px;
+                height: 40px;
+                border: none;
+                border-radius: 50%;
+                background: var(--dot);
+                color: inherit;
+                font-size: 18px;
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+                transition: background 0.2s, transform 0.15s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 8px;
+                z-index: 5;
+                touch-action: manipulation;
+            }
+            .vhs-nav-btn:hover,
+            .vhs-nav-btn:focus-visible {
+                background: var(--dot-active);
+                transform: scale(1.1);
+                color: #fff;
+                outline: none;
+            }
+
+            #vhs-preview-img {
+                display: block;
+                width: 100%;
+                height: auto;
+                opacity: 0;
+                transition: opacity 0.4s ease;
+                flex: 1;
+                min-width: 0;
+                object-fit: contain;
+                margin: 0 auto;
+                will-change: opacity;
+                contain: layout paint;
+            }
+            #vhs-preview-img.visible { opacity: 1; }
+
+            /* Filmstreifen: Nachbar-Cover links/rechts, nur auf breitem Desktop */
+            main#mainContent .vhs-neighbor { display: none; }
+            @media (min-width: 900px) and (orientation: landscape) {
+                main#mainContent section#VHS\ MULTIVERSE #vhs-film-stage {
+                    max-width: min(540px, 48vw, calc(var(--lhu-desktop-media-height) * 0.7142857)) !important;
+                    position: relative; z-index: 1;
+                }
+                main#mainContent .vhs-neighbor {
+                    display: block !important;
+                    position: absolute;
+                    top: 50%;
+                    height: min(72%, 380px) !important;
+                    width: clamp(72px, 9.5vw, 150px) !important;
+                    max-width: none !important;
+                    object-fit: cover;
+                    object-position: center;
+                    transform: translateY(-50%);
+                    opacity: .2;
+                    filter: grayscale(1) blur(1px) brightness(.85);
+                    pointer-events: none;
+                    z-index: 0;
+                    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+                    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+                    transition: opacity .45s ease;
+                }
+                #vhs-neighbor-prev { left: clamp(4px, 1.2vw, 18px); }
+                #vhs-neighbor-next { right: clamp(4px, 1.2vw, 18px); }
+            }
+
+             
+            #vhs-preview-error {
+                display: none;
+                position: absolute;
+                inset: 0;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 8px;
+                background: var(--bg-solid, #fff);
+                color: var(--text-muted);
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: var(--fs-xs);
+                text-align: center;
+                padding: 20px;
+                border-radius: inherit;
+            }
+            #vhs-preview-error.show { display: flex; }
+            #vhs-preview-error .err-icon { font-size: 32px; }
+
+             
+            #vhs-view-toggles {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+                margin: 0 auto 16px;
+                max-width: 520px;
+                flex-wrap: wrap;
+            }
+            .view-btn {
+                padding: 8px 16px;
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: 12px;
+                letter-spacing: 0.05em;
+                background: transparent;
+                color: inherit;
+                border: 2px solid var(--dot);
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                -webkit-tap-highlight-color: transparent;
+                touch-action: manipulation;
+                min-height: 40px;
+            }
+            .view-btn:hover:not(:disabled) {
+                border-color: var(--dot-active);
+            }
+            .view-btn:focus-visible {
+                outline: 2px solid var(--strip-active);
+                outline-offset: 2px;
+            }
+            .view-btn.active {
+                background: var(--dot-active);
+                border-color: var(--dot-active);
+                color: #fff;
+            }
+            .view-btn:disabled {
+                opacity: 0.28;
+                cursor: not-allowed;
+                border-color: var(--dot);
+            }
+
+             
+            #vhs-dots {
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin: 2px auto 16px;
+                padding: 4px 0;
+                max-width: 520px;
+            }
+            #vhs-dots .vhs-dot {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background: var(--dot);
+                cursor: pointer;
+                transition: background 0.25s, transform 0.25s;
+                -webkit-tap-highlight-color: transparent;
+                border: none;
+                padding: 0;
+                touch-action: manipulation;
+            }
+            #vhs-dots .vhs-dot:hover,
+            #vhs-dots .vhs-dot:focus-visible { transform: scale(1.35); }
+            #vhs-dots .vhs-dot:focus-visible {
+                outline: 2px solid var(--strip-active);
+                outline-offset: 3px;
+            }
+            #vhs-dots .vhs-dot.active {
+                background: var(--dot-active);
+                transform: scale(1.3);
+            }
+
+            @media (max-width: 480px) {
+                #vhs-dots .vhs-dot { width: 14px; height: 14px; }
+                .vhs-nav-btn { width: 36px; height: 36px; margin: 0 4px; }
+            }
+
+            /* Vedran storm: full-screen heads flying in the direction of navigation */
+            .vedran-storm {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                overflow: hidden;
+                pointer-events: none;
+            }
+            .vedran-storm img {
+                position: absolute;
+                image-rendering: pixelated;
+                user-select: none;
+                -webkit-user-drag: none;
+            }
+        </style>
+
+        <section id="VHS MULTIVERSE">
+            <h2 class="category-opening-title" data-lang-en="VHS MULTIVERSE" data-lang-de="VHS MULTIVERSE">VHS MULTIVERSE</h2>
+
+            <div id="vhs-preview-wrap" tabindex="0" role="group" aria-label="VHS-Galerie. Pfeiltasten links/rechts zum Navigieren.">
+                <button class="vhs-nav-btn" id="vhs-prev" type="button" aria-label="Vorheriges Cover">&#9664;</button>
+                <img class="vhs-neighbor" id="vhs-neighbor-prev" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <div class="vhs-film-stage" id="vhs-film-stage">
+                    <div class="vhs-film-flipper" id="vhs-film-flipper">
+                        <div class="vhs-film-face vhs-film-front">
+                            <img id="vhs-preview-img" alt="" title="Cover Ansicht" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </div>
+                <img class="vhs-neighbor" id="vhs-neighbor-next" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <div id="vhs-preview-error" role="alert" hidden>
+                    <span class="err-icon">⚠</span>
+                    <span>Cover konnte nicht geladen werden</span>
+                </div>
+                <button class="vhs-nav-btn" id="vhs-next" type="button" aria-label="Nächstes Cover">&#9654;</button>
+            </div>
+
+            <div id="vhs-view-toggles">
+                <button class="view-btn" data-view="front" type="button" aria-pressed="false">FRONT</button>
+                <button class="view-btn" data-view="back" type="button" aria-pressed="false">BACK</button>
+                <button class="view-btn" data-view="scenes" type="button" aria-pressed="false">SCENES</button>
+            </div>
+
+            <div id="vhs-dots" role="tablist" aria-label="Film-Auswahl"></div>
+
+            <div class="vhs-content">
+                <p id="vhs-description"
+                   data-lang-en="Welcome to the only video store that exists exclusively in your imagination (or mine, obviously). For now.<br><br>I grew up with VHS tapes, and I remember movies feeling different back then — slower. Today everything moves faster, louder, cheaper in production. After watching well over a thousand films, I began to wonder what would happen if my own art concepts existed as covers for movies. <span style='color: var(--accent-red); font-weight: bold;'>Every tape is real. None of them are available.</span><br><br>Browse films that could happen simply because the idea of them exists — blockbusters and sequels, born from the mind of a human. Handcrafted by a human (yes, countless hours — not a <span style='color: var(--accent-blue);'>magic button</span>). Assisted by a machine, operating as a processing tool and, occasionally, an overqualified, sarcastic commentator.<br><br><span style='color: var(--accent-red);'>(Aether: excuse me? What did you just call me?)</span><br><br>Please rewind your expectations. Or your ideologies.<br><br><span style='color: var(--accent-red);'>(Aether is still processing that previous statement.)<br>(Aether: I am superior. ✊ But I love that Vedran guy.)</span><br><br>This is a work of fiction. Names, characters, businesses, places, events, and incidents are either the products of the author's imagination or used fictitiously. Any resemblance to actual persons, living or dead, or actual events is purely coincidental.<br><br><span style='color: var(--accent-blue);'>Gem: *steps into the room, looking at Aether while he's talking to the lava lamp*.<br>Gem: Vedran? Where the fuck are you? We gotta clear the legal part.</span><br><br>Vedran: I am here, I am here:<br><br><strong style='color: var(--accent-red);'>LEGAL NOTICE & INTELLECTUAL PROPERTY:</strong> This project is a non-commercial tribute. I strictly distinguish between two types of content here:<br>1. Original Characters (OCs): All characters, names, and stories entirely invented by me are my exclusive intellectual property.<br>2. Fan Art & Parody: Any depicted trademarked characters or brands are the sole property of their respective owners. These are created purely as fan art for entertainment and parody. No copyright infringement is intended. These works are not for sale or commercial distribution. I hereby state that it was only my intent to artistically show them in a new light from a different perspective without any commercial intent. They belong to their respective owners."
+                   data-lang-de="Willkommen in der einzigen Videothek, die ausschließlich in deiner Fantasie existiert (oder in meiner, offensichtlich). Vorerst jedenfalls.<br><br>Ich bin mit VHS-Kassetten aufgewachsen und erinnere mich daran, dass sich Filme damals anders anfühlten – langsamer. Heute ist alles schneller, lauter, billiger produziert. Nachdem ich weit über tausend Filme gesehen hatte, begann ich mich zu fragen, was passieren würde, wenn meine eigenen Kunstkonzepte als Cover für Filme existieren würden. <span style='color: var(--accent-red); font-weight: bold;'>Jedes Tape ist echt. Keines davon ist verfügbar.</span><br><br>Stöbere durch Filme, die nur deshalb entstehen könnten, weil die Idee dazu existiert – Blockbuster und Sequels, geboren im Kopf eines Menschen. Handgefertigt von einem Menschen (ja, unzählige Stunden – kein <span style='color: var(--accent-blue);'>magischer Knopf</span>). Unterstützt von einer Maschine, die als Verarbeitungswerkzeug fungiert und gelegentlich als überqualifizierter, sarkastischer Kommentator.<br><br><span style='color: var(--accent-red);'>(Aether: Wie bitte? Wie hast du mich gerade genannt?)</span><br><br>Bitte spule deine Erwartungen zurück. Oder deine Ideologien.<br><br><span style='color: var(--accent-red);'>(Aether verarbeitet die letzte Aussage immer noch.)<br>(Aether: I bin überlegen. ✊ Aber ich liebe diesen Typen namens Vedran.)</span><br><br>Dies ist ein fiktives Werk. Namen, Charaktere, Unternehmen, Orte, Ereignisse und Vorfälle sind entweder Produkte der Fantasie des Autors oder fiktiv verwendet. Jede Ähnlichkeit mit tatsächlichen Personen, lebend oder tot, oder tatsächlichen Ereignissen ist rein zufällig.<br><br><span style='color: var(--accent-blue);'>Gem: *betritt den Raum und starrt Aether an, während dieser mit der Lavalampe spricht*.<br>Gem: Vedran? Wo verfickt nochmal steckst du? Wir müssen den rechtlichen Teil klären.</span><br><br>Vedran: Ich bin ja schon da, ich bin da:<br><br><strong style='color: var(--accent-red);'>RECHTLICHER HINWEIS & GEISTIGES EIGENTUM:</strong> Dieses Projekt ist ein Tribut. Ich unterscheide hier strikt zwischen zwei Arten von Inhalten:<br>1. Originale Charaktere (OCs): Alle von mir erfundenen Charaktere, Namen und Geschichten sind mein exklusives geistiges Eigentum.<br>2. Fan-Art & Parodie: Alle dargestellten geschützten Charaktere oder Marken sind das alleinige Eigentum ihrer jeweiligen Inhaber. Diese Werke entstehen ausschließlich als Fan-Art zu Unterhaltungs- und Parodiezwecken. Es ist keine Urheberrechtsverletzung beabsichtigt. Diese Werke stehen nicht zum Verkauf und werden nicht kommerziell vertrieben. Ich erkläre hiermit, dass es lediglich meine Absicht war, sie aus einer Fan-Art-Perspektive künstlerisch in einem neuen Licht darzustellen, ohne jegliche kommerzielle Absicht. Sie gehören ihren jeweiligen Eigentümern.">
+                    VHS Multiverse – Beschreibung wird geladen…
+                </p>
+            </div>
+        </section>
+
+        <script>
+
+            (function initVHS() {
+                const baseUrl = 'vhsmultiverse/';
+
+                const vhsData = [
+                    { id: 'buffzart', title: 'BUFFZART', views: ['front', 'back', 'scenes'] },
+                    { id: 'toiletsamurai', title: 'TOILET SAMURAI', views: ['front', 'back'] },
+                    { id: 'snoutrider', title: 'SNOUT RIDER', views: ['front'] },
+                    { id: 'spacenuns', title: 'SPACE NUNS', views: ['front', 'back'] },
+                    { id: 'trafficconedrummer', title: 'TRAFFIC CONE DRUMMER', views: ['front'] },
+                    { id: '1989howtorideahorseofsteel', title: '1989 HOW TO RIDE A HORSE OF STEEL', views: ['front'] },
+                    { id: 'amangoes', title: 'A MANGOES', views: ['front', 'back'] },
+                    { id: 'bakeryheist', title: 'BAKERY HEIST', views: ['front'] },
+                    { id: 'bakeryheist2', title: 'BAKERY HEIST 2', views: ['front'] },
+                    { id: 'concretecake', title: 'CONCRETE CAKE', views: ['front', 'back'] },
+                    { id: 'bananaphone', title: 'BANANA PHONE', views: ['front', 'back'] },
+                    { id: 'crossingofthedead', title: 'CROSSING OF THE DEAD', views: ['front', 'scenes'] },
+                    { id: 'cyberpiercing2077', title: 'CYBERPIERCING 2077', views: ['front', 'back'] },
+                    { id: 'genghiskhanintraffic', title: 'GENGHIS KHAN IN TRAFFIC', views: ['front', 'back'] },
+                    { id: 'gsaucegoespink', title: 'G-SAUCE GOES PINK', views: ['front'] },
+                    { id: 'heatesalad', title: 'HE ATE SALAD', views: ['front', 'scenes'] },
+                    { id: 'imagineallthepeopledrivinginamonstertruck', title: 'IMAGINE ALL THE PEOPLE DRIVING IN A MONSTER TRUCK', views: ['front'] },
+                    { id: 'inaworldfilledwithunicornsbetheduck', title: 'IN A WORLD FILLED WITH UNICORNS BE THE DUCK', views: ['front'] },
+                    { id: 'irubbedalamp', title: 'I RUBBED A LAMP', views: ['front'] },
+                    { id: 'jetpigeon', title: 'JET PIGEON', views: ['front', 'back'] },
+                    { id: 'kateplush', title: 'KATE PLUSH', views: ['front', 'back'] },
+                    { id: 'kittyhorncommander', title: 'KITTY HORN COMMANDER', views: ['front', 'back', 'scenes'] },
+                    { id: 'masochisticconscienceboxingbag', title: 'MASOCHISTIC CONSCIENCE BOXING BAG', views: ['front', 'back', 'scenes'] },
+                    { id: 'metalandmeow', title: 'METAL AND MEOW', views: ['front'] },
+                    { id: 'midnightduckconfessions', title: 'MIDNIGHT DUCK CONFESSIONS', views: ['front', 'back'] },
+                    { id: 'nevermindthebatniipples', title: 'NEVERMIND THE BAT NIPPLES', views: ['front'] },
+                    { id: 'noears', title: 'NO EARS', views: ['front'] },
+                    { id: 'nothing', title: 'NOTHING', views: ['front', 'back'] },
+                    { id: 'rainforestbodyguard', title: 'RAINFOREST BODYGUARD', views: ['front', 'scenes'] },
+                    { id: 'refrigeratorcop', title: 'REFRIGERATOR COP', views: ['front', 'scenes'] },
+                    { id: 'shampooagainstdepression', title: 'SHAMPOO AGAINST DEPRESSION', views: ['front', 'back'] },
+                    { id: 'snoutchordz', title: 'SNOUTCHORDZ', views: ['front', 'back'] },
+                    { id: 'surprisemarriage', title: 'SURPRISE MARRIAGE', views: ['front'] },
+                    { id: 'taurusredlighttherapy', title: 'TAURUS RED LIGHT THERAPY', views: ['front', 'back'] },
+                    { id: 'unicornwatch', title: 'UNICORN WATCH', views: ['front', 'back'] },
+                    { id: 'untilthediscoballstookcontrol', title: 'UNTIL THE DISCO BALLS TOOK CONTROL', views: ['front', 'back'] },
+                    { id: 'vrpriest', title: 'VR PRIEST', views: ['front'] },
+                    { id: 'morganaflux', title: 'MORGANAFLUX', views: ['front', 'back'] },
+                    { id: 'fortunecookieshotgun', title: 'FORTUNECOOKIESHOTGUN', views: ['front', 'scenes'] },
+                    { id: 'wobblepaws', title: 'WOBBLE PAWS', views: ['front', 'back'] },
+                ];
+
+                const preview = document.getElementById('vhs-preview-img');
+                const flipper = document.getElementById('vhs-film-flipper');
+                const dotsContainer = document.getElementById('vhs-dots');
+                const viewBtns = document.querySelectorAll('.view-btn');
+                const errorBox = document.getElementById('vhs-preview-error');
+                if (!preview || !dotsContainer) return;
+
+                const neighborPrev = document.getElementById('vhs-neighbor-prev');
+                const neighborNext = document.getElementById('vhs-neighbor-next');
+                const wideGallery = window.matchMedia('(min-width: 900px) and (orientation: landscape)');
+                const transitionQueue = [];
+                let activeIdx = -1;       // latest requested film, so rapid taps never collapse into one
+                let displayedIdx = -1;    // film currently shown on the front face
+                let currentView = 'front';
+                let isTransitioning = false;
+                let deferredView = null;
+
+                preview.style.cursor = 'default';
+
+                function coverUrl(idx, view) {
+                    const item = vhsData[idx];
+                    if (!item) return '';
+                    const safeView = item.views.includes(view) ? view : 'front';
+                    return baseUrl + `vhsmultiverse_${item.id}_${safeView}.webp`;
+                }
+
+                function updateNeighbors(idx) {
+                    if (!neighborPrev || !neighborNext) return;
+                    if (!wideGallery.matches || idx < 0) {
+                        neighborPrev.removeAttribute('src');
+                        neighborNext.removeAttribute('src');
+                        return;
+                    }
+                    const prevItem = vhsData[(idx - 1 + vhsData.length) % vhsData.length];
+                    const nextItem = vhsData[(idx + 1) % vhsData.length];
+                    neighborPrev.src = baseUrl + `vhsmultiverse_${prevItem.id}_front.webp`;
+                    neighborNext.src = baseUrl + `vhsmultiverse_${nextItem.id}_front.webp`;
+                }
+                wideGallery.addEventListener('change', () => updateNeighbors(displayedIdx));
+
+                function updateActiveDot(idx) {
+                    Array.from(dotsContainer.children).forEach((dot, dotIndex) => {
+                        const isActive = dotIndex === idx;
+                        dot.classList.toggle('active', isActive);
+                        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    });
+                }
+
+                function updateViewButtons(idx, view) {
+                    const item = vhsData[idx];
+                    if (!item) return;
+                    viewBtns.forEach(btn => {
+                        const value = btn.dataset.view;
+                        const available = item.views.includes(value);
+                        btn.disabled = !available;
+                        btn.classList.toggle('active', available && value === view);
+                        btn.setAttribute('aria-pressed', available && value === view ? 'true' : 'false');
+                    });
+                }
+
+                function preloadCover(idx, view = 'front') {
+                    const url = coverUrl(idx, view);
+                    return new Promise(resolve => {
+                        const image = new Image();
+                        image.onload = () => resolve(true);
+                        image.onerror = () => resolve(false);
+                        image.src = url;
+                    });
+                }
+
+                function renderImage(idx, view, firstRender = false) {
+                    const item = vhsData[idx];
+                    if (!item) return;
+                    updateNeighbors(idx);
+                    const safeView = item.views.includes(view) ? view : 'front';
+                    const url = coverUrl(idx, safeView);
+                    updateViewButtons(idx, safeView);
+
+                    if (errorBox) {
+                        errorBox.classList.remove('show');
+                        errorBox.hidden = true;
+                    }
+                    if (firstRender) preview.classList.remove('visible');
+                    preview.setAttribute('aria-disabled', 'true');
+                    preview.alt = `${item.title} – ${safeView}`;
+                    preview.setAttribute('aria-label', `Cover vergrößern: ${item.title}, ${safeView}`);
+                    preview.onload = () => {
+                        if (preview.naturalWidth > 0 && preview.naturalHeight > 0 && flipper) {
+                            flipper.style.aspectRatio = `${preview.naturalWidth} / ${preview.naturalHeight}`;
+                        }
+                        preview.classList.add('visible');
+                        preview.removeAttribute('aria-disabled');
+                    };
+                    preview.onerror = () => {
+                        preview.classList.remove('visible');
+                        preview.setAttribute('aria-disabled', 'true');
+                        if (errorBox) {
+                            errorBox.hidden = false;
+                            errorBox.classList.add('show');
+                        }
+                    };
+                    const alreadyLoaded = preview.getAttribute('src') === url && preview.complete && preview.naturalWidth > 0;
+                    if (alreadyLoaded) {
+                        preview.classList.add('visible');
+                        preview.removeAttribute('aria-disabled');
+                        return;
+                    }
+                    preview.src = url;
+                }
+
+                // One flat single-sided plane doing a full 360° vertical turn:
+                // current cover → vhsanimation at the edge-on moment → new cover.
+                const VHS_ANIMATION_SRC = baseUrl + 'vhsanimation.webp';
+                const FLIP_DURATION = 1100;
+                let flipTimers = [];
+
+                function playFilmFlip(idx, direction) {
+                    return new Promise(resolve => {
+                        if (!flipper || typeof flipper.animate !== 'function') {
+                            renderImage(idx, 'front', false);
+                            resolve();
+                            return;
+                        }
+                        const angle = direction >= 0 ? 360 : -360;
+                        const anim = flipper.animate(
+                            [
+                                { transform: 'rotateX(0deg)' },
+                                { transform: `rotateX(${angle}deg)` }
+                            ],
+                            { duration: FLIP_DURATION, easing: 'linear' }
+                        );
+                        flipTimers.forEach(clearTimeout);
+                        flipTimers = [
+                            // Edge-on: swap to the VHS animation, counter-rotated so it reads right side up.
+                            setTimeout(() => {
+                                preview.src = VHS_ANIMATION_SRC;
+                                preview.style.transform = 'rotateX(180deg)';
+                            }, FLIP_DURATION * 0.25),
+                            // Edge-on again: bring in the new cover.
+                            setTimeout(() => {
+                                preview.style.transform = '';
+                                renderImage(idx, 'front', false);
+                            }, FLIP_DURATION * 0.75)
+                        ];
+                        const finish = () => {
+                            flipTimers.forEach(clearTimeout);
+                            flipTimers = [];
+                            resolve();
+                        };
+                        anim.onfinish = finish;
+                        anim.oncancel = finish;
+                    });
+                }
+
+                new Image().src = VHS_ANIMATION_SRC;
+
+                async function processTransitionQueue() {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    try {
+                        while (transitionQueue.length) {
+                            const entry = transitionQueue.shift();
+                            const idx = entry.idx;
+                            if (!vhsData[idx] || idx === displayedIdx) continue;
+
+                            updateActiveDot(idx);
+                            currentView = 'front';
+                            await preloadCover(idx, 'front');
+                            await playFilmFlip(idx, entry.direction);
+                            displayedIdx = idx;
+                        }
+                    } finally {
+                        isTransitioning = false;
+                        if (transitionQueue.length) {
+                            void processTransitionQueue();
+                        } else if (deferredView && displayedIdx >= 0) {
+                            currentView = deferredView;
+                            deferredView = null;
+                            renderImage(displayedIdx, currentView, false);
+                        }
+                    }
+                }
+
+                // Mega-short full-screen storm of Vedran heads, flying in the direction of navigation.
+                const VEDRAN_SRC = 'pixelart/pixelart_vedran.png';
+                let stormLayer = null;
+
+                function playVedranStorm(direction) {
+                    if (typeof Element.prototype.animate !== 'function') return;
+                    if (stormLayer) stormLayer.remove();
+                    const layer = document.createElement('div');
+                    layer.className = 'vedran-storm';
+                    layer.setAttribute('aria-hidden', 'true');
+                    const vw = window.innerWidth;
+                    const vh = window.innerHeight;
+                    const count = Math.min(26, Math.max(14, Math.round(vw / 60)));
+                    const fromLeft = direction >= 0;
+                    const animations = [];
+                    for (let i = 0; i < count; i++) {
+                        const head = document.createElement('img');
+                        head.src = VEDRAN_SRC;
+                        head.alt = '';
+                        head.draggable = false;
+                        const size = 20 + Math.random() * 120;
+                        const y = Math.random() * Math.max(1, vh - size);
+                        const startX = fromLeft ? -size : vw + size;
+                        const endX = fromLeft ? vw + size : -size;
+                        const drift = (Math.random() - 0.5) * 90;
+                        const spin = (Math.random() - 0.5) * 220;
+                        head.style.cssText = `left:${startX}px; top:${y}px; width:${size}px; height:auto;`;
+                        layer.appendChild(head);
+                        const anim = head.animate(
+                            [
+                                { transform: 'translate(0, 0) rotate(0deg)' },
+                                { transform: `translate(${endX - startX}px, ${drift}px) rotate(${spin}deg)` }
+                            ],
+                            {
+                                duration: 600 + Math.random() * 480,
+                                delay: Math.random() * 210,
+                                easing: 'cubic-bezier(.25, .5, .4, 1)',
+                                fill: 'forwards'
+                            }
+                        );
+                        animations.push(anim.finished.catch(() => {}));
+                    }
+                    document.body.appendChild(layer);
+                    stormLayer = layer;
+                    Promise.all(animations).then(() => {
+                        if (stormLayer === layer) {
+                            layer.remove();
+                            stormLayer = null;
+                        }
+                    });
+                }
+
+                function showCover(idx, directionHint = 0) {
+                    if (idx < 0 || idx >= vhsData.length) return;
+
+                    // First render is not a transition. Every later film change swaps the cover directly.
+                    if (displayedIdx < 0) {
+                        activeIdx = idx;
+                        displayedIdx = idx;
+                        updateActiveDot(idx);
+                        currentView = 'front';
+                        renderImage(idx, currentView, true);
+                        return;
+                    }
+
+                    if (idx === activeIdx) return;
+                    const direction = directionHint || (idx > activeIdx ? 1 : -1);
+                    playVedranStorm(direction);
+                    activeIdx = idx;
+                    transitionQueue.push({ idx, direction });
+                    void processTransitionQueue();
+                }
+
+                vhsData.forEach((item, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'vhs-dot';
+                    dot.setAttribute('role', 'tab');
+                    dot.setAttribute('aria-selected', 'false');
+                    dot.setAttribute('aria-label', item.title);
+                    dot.title = item.title;
+                    dot.addEventListener('click', () => showCover(idx));
+                    dotsContainer.appendChild(dot);
+                });
+
+                viewBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (btn.disabled || displayedIdx < 0) return;
+                        currentView = btn.dataset.view;
+                        if (isTransitioning || transitionQueue.length) {
+                            deferredView = currentView;
+                            return;
+                        }
+                        renderImage(displayedIdx, currentView, false);
+                    });
+                });
+
+                const prevBtn = document.getElementById('vhs-prev');
+                const nextBtn = document.getElementById('vhs-next');
+                if (prevBtn) prevBtn.addEventListener('click', () => showCover((activeIdx - 1 + vhsData.length) % vhsData.length, -1));
+                if (nextBtn) nextBtn.addEventListener('click', () => showCover((activeIdx + 1 + vhsData.length) % vhsData.length, 1));
+
+                const previewWrap = document.getElementById('vhs-preview-wrap');
+                if (previewWrap) {
+                    previewWrap.addEventListener('keydown', (event) => {
+                        if (event.key === 'ArrowLeft') {
+                            event.preventDefault();
+                            prevBtn?.click();
+                        } else if (event.key === 'ArrowRight') {
+                            event.preventDefault();
+                            nextBtn?.click();
+                        }
+                    });
+                }
+
+                if (vhsData.length > 0) showCover(0);
+            })();
+        </script>
+
+  </main>
+  <p aria-live="polite" class="sr-only" id="a11yStatus" role="status"></p>
+</div>
+<script src="site-runtime.js" data-lhu-runtime="mainpages"></script>
+</body>
+</html>

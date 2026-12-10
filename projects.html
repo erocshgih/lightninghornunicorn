@@ -1,0 +1,2421 @@
+<!--
+LH UNICORN — STANDALONE CATEGORY PAGE
+Read this file top to bottom:
+1. Head: importmap (three.js), SEO + JSON-LD, then the shared design CSS.
+2. Shared style blocks: identical in all eight category files — design CSS,
+   category typography, rounded image frames, centred contact layout.
+3. Body: skip link, language globals, audio elements, site shell with the
+   category strip, the door overlay and the complete category content.
+4. Scripts: lightbox helpers, then the shared runtime (language, theme, audio,
+   marquee drag/collapse, door loop, cleanups), then this category's own code.
+Language: every translatable node carries data-lang-de and data-lang-en.
+Routing: /<category> is served by 404.html and redirected here.
+-->
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-lhu-css="f18 f20 p06_01 p06_02 f02 f15 f10 p06_03 f04 f14 f21 f19 f08 f11 f09 f17 f12">
+<!-- LHU standalone category page: Projects -->
+<head>
+<script>try{var t=localStorage.getItem("lhu-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<base href="/"/>
+<script id="lhu-base-path">
+(function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+</script>
+<title>Projects - Lightning Horn Unicorn</title>
+
+<link rel="canonical" href="https://www.lightninghornunicorn.com/projects"/>
+<link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
+<link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
+<meta content="Projects - Lightning Horn Unicorn — 3D heads, sound packs and creative experiments." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://www.lightninghornunicorn.com/projects" property="og:url"/>
+<meta content="Projects - Lightning Horn Unicorn" property="og:title"/>
+<meta content="3D heads, sound packs and creative experiments." property="og:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Projects - Lightning Horn Unicorn" name="twitter:title"/>
+<meta content="3D heads, sound packs and creative experiments." name="twitter:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" name="twitter:image"/>
+
+<meta content="Vedran Lukic" name="author"/>
+<meta content="#070708" name="theme-color"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"/>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="application/ld+json" id="lhu-category-jsonld">{"@context":"https://schema.org","@type":"WebPage","name":"Projects - Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/projects","description":"3D heads, sound packs and creative experiments.","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/"}}</script>
+<!-- SHARED: design-css v1 — 8 copies, change all together -->
+<style id="lhu-shared-css">/* LHU design tokens, 4 themes, global reset, a11y focus */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: #070708;
+}
+img, picture, svg, video { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+ 
+:root {
+  --bg:              #f6f4ef;
+  --bg-solid:        #ffffff;
+  --bg-elevated:     #ece8df;
+  --card-bg:         #ffffff;
+  --header-bg:       rgba(246, 244, 239, 0.86);
+  --door-bg:         #f6f4ef;
+
+  --text:            #141413;
+  --text-muted:      #5c5852;
+  --text-soft:       #6b655e;
+
+  --border-soft:     rgba(20, 20, 19, 0.12);
+  --border-medium:   rgba(20, 20, 19, 0.22);
+  --border-strong:   #141413;
+
+  --accent:          #e04836;
+  --accent-red:      #e0312d;
+  --accent-yellow:   #e0b422;
+  --accent-blue:     #2574d4;
+
+  --strip-active:    var(--accent);
+  --strip-text:      #3d2500;
+  --strip-fade:      rgba(246, 244, 239, 1);
+  --strip-fade-end:  rgba(246, 244, 239, 0);
+
+  --dot:             #d5d0ca;
+  --dot-active:      #b33;
+  --dynamic-hue:     0deg;
+  --bg-glow:         rgba(224, 72, 54, 0.05);
+
+  --shadow-sm:       0 1px 3px rgba(20, 20, 19, 0.05);
+  --shadow-md:       0 10px 30px rgba(20, 20, 19, 0.08);
+  --shadow-lg:       0 24px 56px rgba(20, 20, 19, 0.14);
+  --shadow-pixel:    0 10px 32px rgba(20, 20, 19, 0.08);
+
+   
+  --font-sans:       -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:       ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display:    var(--font-sans);
+  --font-body:       var(--font-sans);
+
+  --fs-xs:           clamp(0.68rem, 1vw + 0.35rem, 0.78rem);
+  --fs-sm:           clamp(0.78rem, 1.2vw + 0.4rem, 0.9rem);
+  --fs-base:         clamp(0.92rem, 1.4vw + 0.45rem, 1.05rem);
+  --fs-md:           clamp(1.05rem, 1.6vw + 0.5rem, 1.25rem);
+  --fs-lg:           clamp(1.25rem, 2.2vw + 0.55rem, 1.65rem);
+  --fs-xl:           clamp(1.5rem, 3vw + 0.65rem, 2.25rem);
+  --fs-2xl:          clamp(1.85rem, 4vw + 0.75rem, 3rem);
+  --fs-body-content: clamp(1.02rem, 0.5vw + 0.9rem, 1.2rem);
+
+  --space-xs:        clamp(6px, 1.5vw, 10px);
+  --space-sm:        clamp(12px, 2.5vw, 20px);
+  --space-md:        clamp(22px, 3.5vw, 36px);
+  --space-lg:        clamp(36px, 5.5vw, 64px);
+  --space-xl:        clamp(56px, 7vw, 96px);
+
+  --radius-sm:       8px;
+  --radius:          14px;
+  --radius-lg:       20px;
+
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+ 
+html[data-theme="dark"] {
+  --bg:            #09090b; --bg-solid: #111114; --bg-elevated: #16161a;
+  --card-bg:       #141418; --header-bg: rgba(14, 14, 17, 0.84); --door-bg: #09090b;
+  --text:          #f3f2ee; --text-muted: #9e9b93; --text-soft: #8c8981;
+  --border-soft:   rgba(255, 255, 255, 0.11); --border-medium: rgba(255, 255, 255, 0.2); --border-strong: rgba(255, 255, 255, 0.32);
+  --accent:        #ff6b4a; --accent-yellow: #ffd03b;
+  --strip-text:    #d4b48a;
+  --strip-fade:    rgba(22, 22, 26, 1); --strip-fade-end: rgba(22, 22, 26, 0);
+  --dot:           #3a3a40; --dot-active: #ff6b4a;
+  --bg-glow:       rgba(255, 107, 74, 0.05);
+  --shadow-md:     0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg:     0 24px 56px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="mono-gray"] {
+  --bg: #111111; --bg-solid: #1a1a1a; --bg-elevated: #1a1a1a;
+  --card-bg: #1e1e1e; --header-bg: rgba(20, 20, 20, 0.86); --door-bg: #111111;
+  --text: #ededed; --text-muted: #9a9a9a; --text-soft: #8a8a8a;
+  --border-soft: rgba(255,255,255,0.12); --border-medium: rgba(255,255,255,0.22); --border-strong: rgba(255,255,255,0.4);
+  --accent: #ffffff; --strip-text: #bbb;
+  --strip-fade: rgba(26,26,26,1); --strip-fade-end: rgba(26,26,26,0);
+  --dot: #555; --dot-active: #ddd;
+  --bg-glow: rgba(255, 255, 255, 0.03);
+}
+html[data-theme="mono-green"] {
+  --bg: #030d04; --bg-solid: #071708; --bg-elevated: #061507;
+  --card-bg: #091d0b; --header-bg: rgba(5, 19, 6, 0.88); --door-bg: #030d04;
+  --text: #86ff8a; --text-muted: #56c95a; --text-soft: #5bbf5f;
+  --border-soft: rgba(134, 255, 138, 0.16); --border-medium: rgba(134, 255, 138, 0.28); --border-strong: #9effa1;
+  --accent: #9effa1; --accent-red: #ff5555; --accent-blue: #55bbff;
+  --strip-text: #5cdb5c;
+  --strip-fade: rgba(6, 21, 7, 1); --strip-fade-end: rgba(6, 21, 7, 0);
+  --dot: #1b5e20; --dot-active: #69f0ae;
+  --bg-glow: rgba(124, 255, 124, 0.05);
+}
+html[data-theme="crt"] {
+  --bg: #090b09; --bg-solid: #0e120e; --bg-elevated: #0c100c;
+  --card-bg: #121712; --header-bg: rgba(12, 16, 12, 0.88); --door-bg: #090b09;
+  --text: #d0ebd0; --text-muted: #8eb38e; --text-soft: #79a079;
+  --border-soft: rgba(208, 235, 208, 0.14); --border-medium: rgba(208, 235, 208, 0.25); --border-strong: #d4ffd4;
+  --accent: #d4ffd4; --strip-text: #9ccc9c;
+  --strip-fade: rgba(12, 16, 12, 1); --strip-fade-end: rgba(12, 16, 12, 0);
+  --dot: #2a4a2a; --dot-active: #99ff99;
+  --bg-glow: rgba(200, 230, 200, 0.04);
+}
+html[data-theme="mono-gray"] main#mainContent { filter: grayscale(1); }
+html[data-theme="mono-green"] main#mainContent {
+  filter: grayscale(1) sepia(0.85) hue-rotate(70deg) saturate(2.4) brightness(0.92);
+}
+html[data-theme="crt"]::after {
+  content: ""; position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+  opacity: 0.7;
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 1px, transparent 1px, transparent 3px);
+  background-size: 100% 3px;
+}
+
+ 
+body {
+  background: radial-gradient(circle at 50% 0%, var(--bg-glow), transparent 65%), var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-content);
+  line-height: 1.6;
+  text-align: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+   
+  overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: auto;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+h2 { font-size: var(--fs-xl); margin: 0 auto var(--space-md); }
+h3 { font-size: var(--fs-lg); margin: var(--space-lg) 0 var(--space-sm); }
+h4 { font-size: var(--fs-md); margin: var(--space-md) 0 var(--space-sm); }
+
+p, ul, ol, .body-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-content);
+  line-height: 1.65;
+  text-align: left;
+  color: var(--text);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+ 
+main#mainContent :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+ 
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: -100px; left: 12px; z-index: 200001; padding: 10px 16px; background: var(--text); color: var(--bg);
+  border-radius: 10px; font-size: var(--fs-sm); font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+ 
+.header {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(10px + env(safe-area-inset-top)) clamp(12px, 3vw, 28px) 10px;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+   
+  border-bottom: 0;
+  position: sticky; top: 0; z-index: 1000;
+  width: 100%;
+  transition: background 0.35s ease;
+}
+
+.strip-wrapper.sphere-nav-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, 780px);
+  max-width: 780px;
+  min-height: 54px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+}
+.strip-wrapper.sphere-nav-toolbar .nav-toolbar-row > :not(#collapseToggle) {
+  transition: opacity 0.25s ease, transform 0.25s ease, max-width 0.25s ease, margin 0.25s ease, padding 0.25s ease;
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row > :not(#collapseToggle) {
+  display: none !important;
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+  justify-content: flex-end;
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed {
+  max-width: 42px !important;
+  width: 42px !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), margin 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.strip-wrapper.sphere-nav-toolbar.is-collapsed .nav-toolbar-row {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  justify-content: flex-end;
+}
+/* Make the header transparent when the strip is collapsed */
+.header:has(.strip-wrapper.is-collapsed) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#collapseToggle {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-pixel);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.nav-toolbar-row {
+  display: flex;
+  flex: 0 0 54px;
+  align-items: center;
+  width: 100%;
+  height: 54px;
+  padding: 0 8px;
+  gap: 8px;
+}
+.sphere-nav-toolbar .theme-btn,
+.sphere-nav-toolbar .audio-btn,
+.sphere-nav-toolbar .collapse-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.sphere-nav-toolbar .theme-btn { font-size: 15px; }
+.sphere-nav-toolbar .theme-btn:hover,
+.sphere-nav-toolbar .audio-btn:hover,
+.sphere-nav-toolbar .collapse-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.sphere-nav-toolbar .collapse-btn img,
+.sphere-nav-toolbar .audio-btn img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: transform 0.2s ease;
+}
+.audio-btn:not(.muted) img {
+  filter: hue-rotate(var(--dynamic-hue)) saturate(1.8);
+}
+ 
+.audio-btn.muted img {
+  filter: none !important;
+  opacity: 1;
+}
+ 
+.duck-crt {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 34px;
+  overflow: hidden;
+  padding: 0 5px;
+  border: 1px solid rgba(70, 255, 120, 0.24);
+  border-radius: 6px;
+  color: #8dffab;
+  background: #041008;
+  box-shadow: inset 0 0 10px rgba(0, 255, 80, 0.10), 0 0 8px rgba(0, 255, 80, 0.06);
+}
+.duck-crt::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(160, 255, 180, 0.25) 0,
+    rgba(160, 255, 180, 0.25) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.7;
+}
+.duck-crt::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), transparent 38%, rgba(0,0,0,0.10));
+  animation: duckCrtFlicker 3.4s steps(1, end) infinite;
+}
+.duck-crt-track {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: max-content;
+  position: relative;
+  z-index: 1;
+  animation: duckCrtMoveLeft 14s linear infinite;
+  will-change: transform;
+}
+.duck-crt-track span {
+  display: block;
+  flex: 0 0 auto;
+  padding-right: 3.2em;
+  white-space: nowrap;
+  color: #8dffab;
+  font-family: 'VT323', var(--font-mono), monospace;
+  font-size: clamp(15px, 2.1vw, 19px);
+  font-weight: 400;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-shadow: 0 0 2px rgba(90,255,130,0.95), 0 0 7px rgba(0,255,80,0.62);
+}
+.sphere-nav-toolbar.categories-open .duck-crt-track {
+  animation-name: duckCrtMoveRight;
+}
+@keyframes duckCrtMoveLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes duckCrtMoveRight {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+@keyframes duckCrtFlicker {
+  0%, 94%, 96%, 100% { opacity: 1; }
+  95% { opacity: 0.84; }
+}
+
+ 
+.duck-crt.category-marquee { height:42px; padding:0; border:0; border-radius:999px; background:rgba(255,255,255,.025); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+.duck-crt.category-marquee::before,.duck-crt.category-marquee::after { display:none; }
+.marquee-category { display:inline-flex; flex:0 0 auto; align-items:center; gap:8px; padding:3px 2px; border:0; background:transparent; color:var(--text-muted); cursor:pointer; white-space:nowrap; text-transform:uppercase; font:600 11px/1 var(--font-mono); letter-spacing:.035em; }
+.marquee-category:hover,.marquee-category[aria-current="page"] { color:var(--text); }
+.marquee-planet { display:block; width:30px; height:30px; flex:0 0 30px; border-radius:50%; border:1px solid rgba(255,255,255,.55); background:radial-gradient(circle at 28% 24%,rgba(255,255,255,.95),rgba(255,255,255,.12) 16%,transparent 34%),radial-gradient(circle at 35% 28%,var(--planet-hi),var(--planet-mid) 48%,var(--planet-low) 78%,#090909 100%); box-shadow:inset -5px -7px 12px rgba(0,0,0,.48),0 0 7px color-mix(in srgb,var(--planet-mid) 35%,transparent); }
+.marquee-category.sphere-material-1 {--planet-hi:#ffaaa5;--planet-mid:#d8242c;--planet-low:#4b0710}
+.marquee-category.sphere-material-2 {--planet-hi:#ffe8a0;--planet-mid:#c99422;--planet-low:#49300a}
+.marquee-category.sphere-material-3 {--planet-hi:#fff0c8;--planet-mid:#a99a78;--planet-low:#393024}
+.marquee-category.sphere-material-4 {--planet-hi:#a8d2ff;--planet-mid:#1766c5;--planet-low:#071d48}
+.marquee-category.sphere-material-5 {--planet-hi:#e4c4ff;--planet-mid:#8453c9;--planet-low:#291043}
+.marquee-category.sphere-material-6 {--planet-hi:#ffaaa5;--planet-mid:#d8242c;--planet-low:#4b0710}
+.marquee-category.sphere-material-7 {--planet-hi:#d7f5a0;--planet-mid:#75a52c;--planet-low:#263c0b}
+.marquee-category.sphere-material-8 {--planet-hi:#ffd0a1;--planet-mid:#bd6a26;--planet-low:#4a220b}
+
+
+/* Eleven Knob replaces the marquee sphere. Each category keeps its sphere colour. */
+#categoryMarqueeTrack .sphere-material-1 { --knob-accent:#ff382e; }
+#categoryMarqueeTrack .sphere-material-2 { --knob-accent:#ffd60a; }
+#categoryMarqueeTrack .sphere-material-3 { --knob-accent:#d8c9a8; }
+#categoryMarqueeTrack .sphere-material-4 { --knob-accent:#3aa0ff; }
+#categoryMarqueeTrack .sphere-material-5 { --knob-accent:#b28aff; }
+#categoryMarqueeTrack .sphere-material-6 { --knob-accent:#ff5fa2; }
+#categoryMarqueeTrack .sphere-material-7 { --knob-accent:#8fd34a; }
+#categoryMarqueeTrack .sphere-material-8 { --knob-accent:#ff9a42; }
+.marquee-dial {
+  position:relative; display:block; width:30px; height:30px; flex:0 0 30px;
+  border-radius:50%; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; outline:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+.marquee-dial .dial-circle { position:absolute; inset:0; border-radius:50%; pointer-events:none; }
+.marquee-dial .dial-outer { border:1.5px solid rgba(235,235,235,.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.04); }
+.marquee-dial .dial-inner { inset:5px; border:1px solid rgba(235,235,235,.24); }
+.marquee-dial .dial-label { position:absolute; top:58%; z-index:2; font:800 8px/1 var(--font-mono); letter-spacing:-.04em; pointer-events:none; text-shadow:0 1px 3px #090909; }
+.marquee-dial .dial-zero { left:2px; color:rgba(244,241,235,.95); }
+.marquee-dial .dial-eleven { right:2px; color:var(--knob-accent); }
+.marquee-dial .dial-marker {
+  position:absolute; z-index:3; width:4px; height:4px; border-radius:50%;
+  background:var(--knob-accent); transform:translate(-50%,-50%); left:5px; top:50%; pointer-events:none;
+  box-shadow:0 0 6px var(--knob-accent),0 0 12px color-mix(in srgb,var(--knob-accent) 50%,transparent);
+  will-change:left,top;
+}
+.marquee-dial:focus-visible .dial-outer { box-shadow:0 0 0 3px color-mix(in srgb,var(--knob-accent) 40%,transparent); }
+@media(max-width:768px) { .marquee-dial{width:25px;height:25px;flex-basis:25px} }
+@media(max-width:768px) { .nav-toolbar-row{gap:5px;padding-inline:5px}.duck-crt.category-marquee{height:38px}.marquee-planet{width:25px;height:25px;flex-basis:25px}.marquee-category{font-size:10px;gap:6px} }
+
+@media (max-width: 380px) {
+  .duck-crt:not(.category-marquee) { height: 32px; padding-inline: 3px; }
+  .duck-crt:not(.category-marquee) .duck-crt-track span { font-size: 15px; letter-spacing: 0.08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duck-crt:not(.category-marquee) .duck-crt-track { animation: none !important; transform: none !important; }
+  .duck-crt:not(.category-marquee) .duck-crt-track span { font-size: 13px; letter-spacing: 0; padding-right: 0; }
+  .duck-crt:not(.category-marquee) .duck-crt-track span:nth-child(2) { display: none; }
+  .duck-crt:not(.category-marquee)::after { animation: none; }
+}
+
+.sphere-menu {
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 14px;
+  opacity: 0;
+  transform: translateY(-4px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: max-height 0.42s var(--ease-out), opacity 0.22s ease, transform 0.28s var(--ease-out), padding 0.3s ease, visibility 0s linear 0.42s;
+}
+.sphere-nav-toolbar.categories-open .sphere-menu {
+  max-height: 360px;
+  padding: 16px 14px 18px;
+  border-top: 1px solid var(--border-soft);
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: max-height 0.42s var(--ease-out), opacity 0.24s ease 0.04s, transform 0.28s var(--ease-out), padding 0.3s ease, visibility 0s;
+}
+.sphere-category-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
+  gap: clamp(8px, 1.6vw, 18px);
+  width: 100%;
+}
+.sphere-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+}
+.sphere-nav-toolbar.categories-open .sphere-option {
+  animation: sphere-manifest 0.48s var(--ease-out) both;
+  animation-delay: calc(var(--sphere-order, 0) * 45ms);
+}
+.sphere-category {
+  --sphere-size: clamp(46px, 5.4vw, 68px);
+  --sphere-light: #ff6257;
+  --sphere-mid: #b9232e;
+  --sphere-dark: #5b111b;
+  --sphere-deep: #1c080e;
+  position: relative;
+  flex: 0 0 var(--sphere-size);
+  width: var(--sphere-size);
+  height: var(--sphere-size);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 27% 16%, rgba(255,255,255,.96) 0 2.5%, rgba(255,255,255,.52) 5%, transparent 21%),
+    radial-gradient(ellipse at 70% 82%, rgba(0,0,0,.42), transparent 44%),
+    radial-gradient(circle at 34% 29%, var(--sphere-light) 0%, var(--sphere-mid) 38%, var(--sphere-dark) 73%, var(--sphere-deep) 100%);
+  box-shadow: inset -8px -10px 16px rgba(0,0,0,.45), inset 4px 5px 10px rgba(255,255,255,.32), 0 6px 14px rgba(0,0,0,.22);
+  transition: transform 0.24s var(--ease-out), box-shadow 0.24s ease, filter 0.24s ease;
+}
+.sphere-category::before {
+  content: "";
+  position: absolute;
+  inset: -24% -34%;
+  border-radius: 50%;
+  background: linear-gradient(108deg, transparent 36%, rgba(255,255,255,.55) 49%, transparent 61%);
+  transform: translateX(-56%) rotate(13deg);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  pointer-events: none;
+  animation: sphere-reflection-sweep 8s ease-in-out infinite;
+  animation-delay: calc(var(--sphere-order, 0) * -450ms);
+}
+.sphere-material-1 { --sphere-light:#ff5548; --sphere-mid:#c51e28; --sphere-dark:#641019; --sphere-deep:#21060a; }
+.sphere-material-2 { --sphere-light:#ffd45a; --sphere-mid:#c18a1d; --sphere-dark:#65420c; --sphere-deep:#211405; }
+.sphere-material-3 { --sphere-light:#fff0d1; --sphere-mid:#c1a875; --sphere-dark:#69512d; --sphere-deep:#21170b; }
+.sphere-material-4 { --sphere-light:#579cff; --sphere-mid:#205cb8; --sphere-dark:#10336e; --sphere-deep:#07152d; }
+.sphere-material-5 { --sphere-light:#b28aff; --sphere-mid:#6842a8; --sphere-dark:#38205f; --sphere-deep:#130a24; }
+.sphere-material-6 { --sphere-light:#ff493e; --sphere-mid:#c51c25; --sphere-dark:#650b13; --sphere-deep:#210408; }
+.sphere-material-7 { --sphere-light:#a5cf52; --sphere-mid:#547d25; --sphere-dark:#2c4613; --sphere-deep:#101907; }
+.sphere-material-8 { --sphere-light:#ff3b30; --sphere-mid:#8c1212; --sphere-dark:#3a0808; --sphere-deep:#1a0303; }
+
+.sphere-category:hover,
+.sphere-category:focus-visible {
+  transform: translateY(-3px) scale(1.06);
+  filter: brightness(1.08);
+  outline: none;
+}
+.sphere-category.active {
+  transform: scale(1.06);
+  box-shadow:
+    inset -8px -10px 16px rgba(0,0,0,.45),
+    inset 4px 5px 10px rgba(255,255,255,.35),
+    0 0 0 2px var(--text),
+    0 8px 20px rgba(0,0,0,.28);
+}
+.sphere-category-name {
+  display: block;
+  width: 100%;
+  min-height: 2.2em;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 0.8vw, 10.5px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.sphere-option:hover .sphere-category-name,
+.sphere-option.is-active .sphere-category-name {
+  color: var(--text);
+}
+
+@keyframes sphere-manifest {
+  0% { opacity: 0; transform: translateY(12px) scale(0.88); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sphere-reflection-sweep {
+  0%, 15% { transform: translateX(-58%) rotate(13deg); opacity: 0.15; }
+  50% { opacity: 0.72; }
+  85%, 100% { transform: translateX(58%) rotate(13deg); opacity: 0.15; }
+}
+
+.legacy-nav-runtime { display: none !important; }
+
+@media (max-width: 640px) {
+  .sphere-nav-toolbar.categories-open .sphere-menu { max-height: 340px; padding: 14px 10px 16px; }
+  .sphere-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; }
+  .sphere-category { --sphere-size: clamp(48px, 13vw, 60px); }
+  .sphere-category-name { font-size: 9px; }
+}
+
+ 
+main#mainContent {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  width: 100%; max-width: 100%;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
+  padding: clamp(36px, 6vw, 76px) clamp(16px, 4vw, 48px) var(--space-xl);
+  z-index: 1;
+  overflow-x: hidden;  
+  overflow-x: clip;   background: transparent;
+  position: relative;
+}
+main#mainContent section,
+main#mainContent div {
+  width: 100%; max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+main#mainContent p, main#mainContent h2,
+main#mainContent h3, main#mainContent h4 {
+  word-wrap: break-word; overflow-wrap: break-word;
+  max-width: 100%;
+}
+main#mainContent p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-content);
+  line-height: 1.68;
+  margin: var(--space-sm) auto;
+  text-align: left;
+  max-width: 66ch;
+}
+main#mainContent h2.category-opening-title {
+  display: block;
+  width: 100%;
+  margin: 0 auto clamp(24px, 4vw, 42px);
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+  font-size: clamp(2.1rem, 5.4vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-shadow:
+    3px 0 0 rgba(224, 49, 45, 0.35),
+   -2px 2px 0 rgba(224, 180, 34, 0.3),
+   -2px -2px 0 rgba(37, 116, 212, 0.35);
+}
+main#mainContent img {
+  display: block;
+  width: 100% !important;
+  max-width: 320px !important;
+  height: auto !important;
+  margin: var(--space-md) auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+main#mainContent hr {
+  border: 0; height: 1px;
+  background: var(--border-soft);
+  margin: var(--space-lg) auto;
+  width: min(100%, 640px);
+}
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main#mainContent > section { animation: sectionFadeIn 0.45s var(--ease-out); }
+
+@media (min-width: 900px) {
+  :root { --lhu-desktop-media-height: min(58vh, 560px); }
+  main#mainContent section { max-width: 920px; padding: var(--space-md) var(--space-lg); }
+  main#mainContent img { max-width: 620px !important; }
+  main#mainContent .profile-carousel { max-width: min(100%, 500px); }
+  main#mainContent .profile-carousel .carousel-slide img {
+    width: auto !important; max-width: 100% !important;
+    height: auto !important; max-height: var(--lhu-desktop-media-height) !important;
+    object-fit: contain;
+  }
+  main#mainContent .lhu-image-frame:not(.lhu-image-frame--carousel) > img {
+    width: auto !important; max-width: min(100%, 620px) !important;
+    max-height: var(--lhu-desktop-media-height) !important; object-fit: contain;
+  }
+  main#mainContent #projects-accordion .carousel-stage {
+    aspect-ratio: auto; height: var(--lhu-desktop-media-height);
+    min-height: 300px; max-height: 560px;
+  }
+  main#mainContent #projects-accordion .carousel-slide img {
+    width: auto !important; height: auto !important;
+    max-width: 100% !important; max-height: 100% !important; object-fit: contain;
+  }
+  main#mainContent #projects-accordion .carousel-slide.is-model {
+    width: min(100%, 500px); height: 100%; max-width: 500px; max-height: 100%;
+  }
+  main#mainContent #vhs-preview-wrap {
+    max-width: min(100%, 620px); max-height: var(--lhu-desktop-media-height);
+    align-items: center; justify-content: center;
+  }
+  main#mainContent #vhs-preview-img {
+    width: auto !important; max-width: 100% !important;
+    max-height: var(--lhu-desktop-media-height) !important; object-fit: contain;
+  }
+}
+
+ 
+.welcome-card, .error-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: 540px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  animation: sectionFadeIn 0.4s var(--ease-out);
+}
+.welcome-card h2, .error-card h3 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+.error-card h3 { color: var(--accent-red); }
+.welcome-card p, .error-card p {
+  color: var(--text-muted);
+  text-align: center;
+}
+.error-card button {
+  margin-top: var(--space-md);
+  padding: 12px 24px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 14px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+ 
+#door-overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+#door-overlay.closed { pointer-events: all; }
+#door-overlay .door-panel {
+  position: absolute; inset: 0;
+  transition: transform 0.95s cubic-bezier(0.85, 0, 0.15, 1) !important;
+  will-change: transform;
+  backface-visibility: hidden;
+  background-color: var(--door-bg);
+  display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr);
+  padding: 2vw; gap: 1.5vw;
+}
+.door-tile {
+  background-image: url('pixelart/pixelart_vedran.png');
+  background-size: contain; background-position: center center; background-repeat: no-repeat;
+  width: 100%; height: 100%;
+  transform: perspective(400px) translate(var(--t-tx, 0px), var(--t-ty, 0px)) rotate(var(--t-rot, 0deg)) rotateY(var(--t-rotY, 0deg)) skewX(var(--t-skx, 0deg)) scale(var(--t-sx, 1), var(--t-sy, 1));
+  filter: var(--t-fil, none);
+  will-change: transform, filter;
+}
+@media (max-width: 768px) {
+  #door-overlay .door-panel { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); padding: 4vw; gap: 3vw; }
+  .door-tile:nth-child(n+9) { display: none; }
+}
+#door-overlay.closed .door-panel { transform: translate3d(0, 0%, 0); }
+#door-overlay.open .door-panel   { transform: translate3d(0, 120%, 0); }
+
+/* One door effect for every category */
+#door-overlay .door-tile { animation: doorFxSoundwave 0.8s ease-in-out infinite; }
+
+
+@keyframes doorFxSoundwave {
+  0%,100% { transform:var(--t, translate3d(0,0,0)) scaleY(1); opacity:1; }
+  50% { transform:var(--t, translate3d(0,0,0)) scaleY(1.08); opacity:.94; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #door-overlay .door-tile { animation: none !important; }
+}
+
+ 
+.prod-3d-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 10px; padding: 4px 10px;
+  border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font: 600 10px/1 var(--font-mono); letter-spacing: 0.06em;
+}
+.prod-header .prod-name-wrap { display: inline-flex; align-items: center; flex-wrap: wrap; min-width: 0; }
+main#mainContent #projects-accordion .carousel-stage {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; min-height: 280px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+main#mainContent #projects-accordion .carousel-slide,
+main#mainContent #projects-accordion .carousel-slide.active {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+main#mainContent #projects-accordion .carousel-slide img {
+  width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important;
+  object-fit: contain; margin: 0 !important; border-radius: 0; box-shadow: none;
+}
+
+ 
+main#mainContent .lhu-image-frame {
+  position: relative; display: block; width: fit-content; max-width: 100%;
+  margin: var(--space-md) auto; isolation: isolate;
+}
+main#mainContent .lhu-image-frame > img { display: block; max-width: 100%; margin: 0 auto !important; }
+main#mainContent .lhu-image-frame--carousel { width: 100%; height: auto; margin: 0; align-self: start; }
+main#mainContent .profile-carousel .carousel-slide.lhu-image-frame--carousel {
+  position: absolute; inset: 0; width: 100%; height: auto; margin: 0;
+}
+main#mainContent .profile-carousel .carousel-slide.lhu-image-frame--carousel.active { position: relative; }
+main#mainContent .profile-carousel .lhu-image-frame--carousel > img {
+  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;
+}
+main#mainContent .lhu-image-zoom {
+  position: absolute; right: 12px; bottom: 12px; z-index: 12;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.45);
+  background: rgba(12, 12, 14, 0.82); color: #fff; font-size: 19px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35); cursor: zoom-in;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+main#mainContent .lhu-image-zoom:hover { background: var(--accent); color: #fff; transform: scale(1.06); }
+main#mainContent .lhu-image-zoom:disabled { opacity: 0; pointer-events: none; }
+
+main#mainContent a.sticker-link {
+  display: inline-block; background: transparent !important; border: none !important;
+  box-shadow: none !important; transition: transform 0.2s ease;
+}
+main#mainContent a.sticker-link:hover { transform: scale(1.04); }
+main#mainContent a.sticker-link img.transparent-sticker {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  border-radius: 0 !important; max-width: 300px !important; margin: 0 auto;
+}
+
+.vhs-zoom-wrapper { overflow: hidden !important; border-radius: var(--radius); contain: paint; position: relative; }
+.vhs-wobble-img { animation: vhsIdleWobble 4.5s ease-in-out infinite; will-change: transform; }
+.vhs-zoom-wrapper.glitching .vhs-wobble-img { animation: vhsGlitch 0.75s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes vhsIdleWobble {
+  0%,100% { transform: translateX(0) skewX(0); }
+  25%     { transform: translateX(1.5px) skewX(-0.3deg); }
+  50%     { transform: translateX(-1.5px) skewX(0.25deg); }
+  75%     { transform: translateX(0.8px) skewX(-0.15deg); }
+}
+@keyframes vhsGlitch {
+  0%   { transform: translateX(0) skewX(0); filter: none; }
+  12%  { transform: translateX(-9px) skewX(4deg); filter: hue-rotate(90deg) saturate(2.5); }
+  28%  { transform: translateX(7px) skewX(-4deg); filter: hue-rotate(-60deg) saturate(2); }
+  50%  { transform: translateX(-4px) skewX(2deg); }
+  100% { transform: translateX(0) skewX(0); filter: none; }
+}
+.vhs-crt-overlay {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 3;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9) 0%, rgba(0,255,255,0.3) 35%, transparent 100%);
+  mix-blend-mode: overlay;
+}
+.vhs-crt-overlay.active { animation: crtImagePowerOn 0.8s ease-out forwards; }
+@keyframes crtImagePowerOn {
+  0%   { opacity: 0; transform: scaleY(0.02); }
+  20%  { opacity: 1; transform: scaleY(1.1); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+.lhu-lightbox[hidden] { display: none !important; }
+.lhu-lightbox {
+  position: fixed; inset: 0; z-index: 200000;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto auto;
+  align-items: center; justify-items: center; gap: 12px;
+  padding: max(64px, env(safe-area-inset-top) + 54px) 16px max(18px, env(safe-area-inset-bottom));
+  background: rgba(7, 7, 8, 0.95);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.lhu-lightbox__stage {
+  position: relative; width: min(96vw, 1600px); height: min(78dvh, 900px);
+  max-height: calc(100dvh - 190px); overflow: hidden; border-radius: 8px;
+  touch-action: none; outline: none; user-select: none; -webkit-user-select: none;
+}
+.lhu-lightbox__stage.is-pannable { cursor: grab; }
+.lhu-lightbox__stage.is-pannable:active { cursor: grabbing; }
+.lhu-lightbox__image {
+  position: absolute; top: 50%; left: 50%; max-width: none; max-height: none;
+  border-radius: 6px; transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(1);
+  will-change: transform; pointer-events: none; user-select: none;
+}
+.lhu-lightbox__close {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+  z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(24,24,27,0.9);
+  color: #fff; font-size: 26px; line-height: 1;
+}
+.lhu-lightbox__controls {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+  background: rgba(20,20,24,0.9); color: #fff;
+}
+.lhu-lightbox__zoom-button {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08);
+  color: #fff; font-size: 22px; line-height: 1;
+}
+.lhu-lightbox__zoom-button:hover:not(:disabled) { background: #fff; color: #09090b; }
+.lhu-lightbox__zoom-button:disabled { opacity: 0.35; cursor: default; }
+.lhu-lightbox__zoom-input {
+  width: 68px; height: 36px; border: 1px solid rgba(255,255,255,0.25); border-radius: 8px;
+  background: rgba(255,255,255,0.08); color: #fff; font: 600 0.9rem/1 var(--font-mono); text-align: center;
+}
+.lhu-lightbox__zoom-suffix { margin-left: -4px; font: 600 0.85rem/1 var(--font-mono); }
+.lhu-lightbox__hint { color: rgba(255,255,255,0.6); text-align: center; font: 0.72rem/1.4 var(--font-sans); }
+
+#site-shell[hidden] { display: none !important; }
+body.site-mode { overflow-y: auto; overflow-x: clip; }
+body.site-mode #lhu-intro,
+body.site-mode #lhu-index-experience { display: none !important; }
+body.site-mode #site-shell { display: block; min-height: 100vh; min-height: 100dvh; }
+
+
+/* LHU visual polish layer */
+a, button, .btn, .glass, .welcome-card, .error-card, .lhu-image-frame, .sphere-category, .marquee-category {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease, transform 0.24s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.2s ease;
+}
+a:focus-visible, button:focus-visible, .btn:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn:hover, .glass:hover, .welcome-card:hover, .error-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.lhu-image-frame img { transition: transform 0.35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); }
+.lhu-image-frame:hover img { transform: scale(1.02); }
+@media (min-width: 768px) {
+  main#mainContent section { padding-inline: clamp(24px, 3vw, 48px); }
+}
+@media (min-width: 1280px) {
+  main#mainContent { padding-inline: clamp(48px, 5vw, 96px); }
+}
+
+
+/* LHU soft-corners v2: make hard edges softly round */
+main#mainContent :where(section, article, figure, img, div, p, .lhu-image-frame, .welcome-card, .error-card, .glass, .card, .lhu-editorial-row, .lhu-editorial-copy-column, .lhu-editorial-media-column, .lhu-contact-line, .lhu-donate-line, .donate-form, .lhu-donate-stage, .music-tape-link, .carousel-stage, .carousel-slide, .lhu-humanart-2d-grid) {
+  border-radius: 20px !important;
+}
+main#mainContent :where(button, .btn, .effect-btn, .index-utility-btn, .kobo-chip, .kobo-pill-btn, .vhs-dot, .carousel-dot, .marquee-category, .cat-chip, input, select, textarea) {
+  border-radius: 999px !important;
+}
+@media (max-width: 640px) {
+  main#mainContent :where(section, article, figure, img, div, .lhu-image-frame) { border-radius: 16px !important; }
+}
+/* Projects — text only, no colours */
+main#mainContent section#PROJECTS p,
+main#mainContent section#PROJECTS h1,
+main#mainContent section#PROJECTS h2,
+main#mainContent section#PROJECTS h3,
+main#mainContent section#PROJECTS h4,
+main#mainContent section#PROJECTS li,
+main#mainContent section#PROJECTS strong,
+main#mainContent section#PROJECTS em,
+main#mainContent section#PROJECTS span,
+main#mainContent section#PROJECTS a {
+  color: inherit !important;
+}
+</style>
+
+<link rel="stylesheet" href="lhu-core-01.css">
+<link rel="stylesheet" href="lhu-core-02.css">
+<!-- /SHARED: design-css v1 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="site-mode">
+<a class="skip-link" href="#mainContent" data-lang-de="Zum Inhalt springen" data-lang-en="Skip to content">Zum Inhalt springen</a>
+<script>
+/* SHARED: early-globals v1 */window.LHU_LANGUAGE=(navigator.language||navigator.userLanguage||"en").toLowerCase().startsWith("de")?"de":"en";document.documentElement.lang=window.LHU_LANGUAGE;window.__lhuCleanups=[];window.__lhuRegisterCleanup=function(fn){if(typeof fn==="function")window.__lhuCleanups.push(fn);};
+</script>
+<audio id="quackAudio" preload="metadata" src="soundfx/quack01.mp3"></audio>
+<audio id="lhu-intro-audio" preload="metadata" src="introsounds/lhuyellow.mp3"></audio>
+<audio crossorigin="anonymous" id="background-music" loop="" preload="metadata">
+  <source src="demosongs/GOAT.mp3" type="audio/mpeg"/>
+</audio>
+<audio id="snd-wolf" preload="metadata" src="soundfx/wolfwhistle.mp3"></audio>
+<audio id="snd-rizz" preload="metadata" src="soundfx/rizz-sound-effect.mp3"></audio>
+<audio id="snd-rainbow" preload="metadata" src="soundfx/rainbow.mp3"></audio>
+<div id="site-shell" data-category="PROJECTS">
+<div class="closed" data-category="PROJECTS" id="door-overlay"><div class="door-panel"><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div></div></div>
+<!-- SHARED: stripe-panel v1 — 8 copies, change all together -->
+  <header class="header" id="headerEl">
+    
+    <h1 class="sr-only" id="site-title">Lightning Horn Unicorn</h1>
+    <div class="strip-wrapper sphere-nav-toolbar" id="stripWrapper">
+      <div class="nav-toolbar-row">
+        <button aria-label="Farbmodus wechseln" class="theme-btn" id="themeToggle" title="Farbmodus" type="button">☀</button>
+        <nav class="duck-crt category-marquee" id="duckCrt" aria-label="Kategorien">
+          <div class="duck-crt-track category-marquee-track" id="categoryMarqueeTrack"></div>
+        </nav>
+        <button aria-label="Duck-Sound stummschalten" class="audio-btn" id="audioToggle" title="Duck-Sound stummschalten" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png" data-duck-on="pixelart/duck.png" data-duck-muted="pixelart/ghostduck.png"/>
+        </button>
+        <button aria-label="Kategorienleiste schließen" aria-expanded="true" aria-controls="duckCrt" class="collapse-btn" id="collapseToggle" title="Kategorieauswahl" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png"/>
+        </button>
+      </div>
+      <section aria-label="Kategorieauswahl" aria-hidden="true" class="sphere-menu is-closed" id="categorySpherePanel">
+        <div class="sphere-category-grid" id="categorySphereGrid"></div>
+      </section>
+    </div>
+    <div aria-hidden="true" class="legacy-nav-runtime">
+      <div aria-label="Kategorien" class="cat-strip" id="catStrip" role="list" tabindex="-1"><div class="cat-track" id="catTrack"></div></div>
+      <div class="slider-container-wrap" id="sliderWrap"><div class="slider-track" id="sliderTrack"><div class="slider-thumb" id="sliderThumb"></div></div></div>
+    </div>
+  </header>
+<!-- /SHARED: stripe-panel v1 -->
+  <main aria-label="Inhalt" id="mainContent" tabindex="-1">
+        <style>
+ 
+             
+             
+            html:not([data-theme]) #PROJECTS {
+                 
+                --accent-red:  #e02424;
+                --accent-blue: #1a73e8;
+                --dot:         #d5d0ca;
+                --dot-active:  #b33;
+                --text:        #14120f;
+                --text-muted:  #57504a;
+                --text-soft:   #8a8078;
+                --card-bg:     #ffffff;
+                --bg-solid:    #ffffff;
+                --border-soft: #e3ddd2;
+                --radius:      10px;
+                --fs-xs:       0.65rem;
+                --fs-sm:       0.8rem;
+            }
+            html[data-theme="dark"]        #PROJECTS { --dot: #4a4540; --dot-active: #ff8c22; }
+            html[data-theme="mono-gray"]   #PROJECTS { --dot: #555555; --dot-active: #dddddd; }
+            html[data-theme="mono-green"]  #PROJECTS { --dot: #1b5e20; --dot-active: #69f0ae; }
+            html[data-theme="crt"]         #PROJECTS { --dot: #2a4a2a; --dot-active: #99ff99; }
+
+             
+            section#PROJECTS {
+                width: 100%;
+                max-width: 920px;
+                margin: 0 auto;
+                box-sizing: border-box;
+            }
+
+             
+            /* ===== PROJECTS ART DIRECTION: all borders red, all type in blue tones ===== */
+            #PROJECTS { --proj-blue: #3aa0ff; --proj-blue-bright: #8fd0ff; --proj-blue-deep: #1f5fa8; --proj-red: #e0312d; }
+
+            .cat-group {
+                border: 2px solid var(--proj-red);
+                border-radius: 0;
+                margin-bottom: 12px;
+                overflow: hidden;
+                background: var(--card-bg);
+                transition: border-color 0.3s, box-shadow 0.3s;
+                width: 100%;
+            }
+            .cat-group.open {
+                border-color: var(--proj-red);
+                box-shadow: 0 0 16px rgba(224, 49, 45, 0.18);
+            }
+            /* Type uses the site's inherited text colour (no blue text) */
+
+            .cat-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                padding: 16px 20px;
+                cursor: pointer;
+                user-select: none;
+                -webkit-tap-highlight-color: transparent;
+                transition: background 0.2s;
+                background: none;
+                border: none;
+                font: inherit;
+                color: inherit;
+                text-align: left;
+                min-height: 54px;
+                touch-action: manipulation;
+            }
+            .cat-header:hover { background: rgba(255, 154, 60, 0.05); }
+            .cat-header:focus-visible {
+                outline: 2px solid var(--strip-active);
+                outline-offset: -3px;
+            }
+            .cat-header .cat-label {
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: var(--fs-xs);
+                color: var(--strip-active);
+                letter-spacing: 0.1em;
+            }
+            .cat-header .arrow {
+                display: inline-block;
+                font-size: 14px;
+                color: var(--strip-active);
+                transition: transform 0.3s ease;
+                margin-left: 10px;
+                flex-shrink: 0;
+            }
+            .cat-group.open > .cat-header .arrow { transform: rotate(90deg); }
+
+             
+            .cat-body {
+                display: grid;
+                grid-template-rows: 0fr;
+                transition: grid-template-rows 0.38s cubic-bezier(0.3, 0.9, 0.4, 1);
+            }
+            .cat-group.open > .cat-body { grid-template-rows: 1fr; }
+            .cat-body-inner {
+                overflow: hidden;
+                min-height: 0;
+            }
+
+             
+            .prod-item { border-top: 1px solid var(--proj-red); }
+            .prod-item:first-child { border-top: none; }
+
+            .prod-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                padding: 14px 22px;
+                cursor: pointer;
+                user-select: none;
+                -webkit-tap-highlight-color: transparent;
+                transition: background 0.2s;
+                background: none;
+                border: none;
+                font: inherit;
+                color: inherit;
+                text-align: left;
+                min-height: 48px;
+                touch-action: manipulation;
+            }
+            .prod-header:hover { background: rgba(255, 154, 60, 0.04); }
+            .prod-header:focus-visible {
+                outline: 2px solid var(--strip-active);
+                outline-offset: -3px;
+            }
+            .prod-header .prod-name {
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: var(--fs-xs);
+                color: var(--text-muted);
+                letter-spacing: 0.05em;
+                line-height: 1.5;
+                padding-right: 8px;
+            }
+            .prod-header .prod-arrow {
+                display: inline-block;
+                font-size: 12px;
+                color: var(--strip-active);
+                transition: transform 0.3s ease;
+                margin-left: 10px;
+                flex-shrink: 0;
+            }
+            .prod-item.open > .prod-header .prod-arrow { transform: rotate(90deg); }
+
+             
+            .prod-body {
+                display: grid;
+                grid-template-rows: 0fr;
+                transition: grid-template-rows 0.38s cubic-bezier(0.3, 0.9, 0.4, 1);
+            }
+            .prod-item.open > .prod-body { grid-template-rows: 1fr; }
+
+            .prod-body-inner {
+                overflow: hidden;
+                min-height: 0;
+                padding: 0 24px 24px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+             
+            .prod-desc {
+                font-family: var(--font-body, 'VT323', monospace);
+                font-size: var(--fs-body-content, 1.1rem);
+                color: var(--text-muted);
+                line-height: 1.55;
+                margin-top: 20px;
+                margin-bottom: 16px;
+                text-align: left;
+                white-space: pre-line;
+                width: 100%;
+                max-width: 65ch;
+            }
+            .prod-desc strong {
+                color: var(--text);
+                display: inline;
+                font-weight: 600;
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: 0.85em;
+                letter-spacing: 0.02em;
+            }
+
+             
+            .carousel-wrapper {
+                position: relative;
+                width: 100%;
+                max-width: 520px;
+                margin: 15px auto 10px;
+                overflow: hidden;
+                border-radius: 8px;
+                box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+                background: var(--card-bg);
+                box-sizing: border-box;
+                border: 2px solid var(--proj-red);
+                contain: layout paint;
+            }
+            .carousel-stage {
+                position: relative;
+                width: 100%;
+                min-height: 220px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--bg-solid);
+            }
+            .carousel-slide {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.35s ease;
+                pointer-events: none;
+            }
+            .carousel-slide.active {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: 220px;
+            }
+            .carousel-slide img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+                max-height: min(72vh, 720px);
+                object-fit: contain;
+                object-position: center;
+                margin: 0 auto;
+            }
+            @media (max-width: 480px) {
+                .carousel-wrapper { max-width: 100%; }
+            }
+
+             
+            .carousel-slide.is-model {
+                aspect-ratio: 1 / 1;
+                width: min(100%, 320px);
+                height: 320px;
+                max-width: 320px;
+                max-height: 320px;
+                margin: auto;
+            }
+            .carousel-slide model-viewer {
+                width: 100%;
+                height: 100%;
+                background: transparent;
+                --poster-color: transparent;
+                display: block;
+            }
+
+             
+            .model-loading {
+                position: absolute;
+                inset: 0;
+                z-index: 6;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                background: var(--bg-solid);
+                pointer-events: none;
+            }
+            .model-loading .spinner {
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                border: 4px solid rgba(128, 128, 128, 0.18);
+                border-top-color: var(--strip-active, #ff7a00);
+                animation: modelSpin 0.9s linear infinite;
+            }
+            .model-loading .label {
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: 11px;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--text-soft);
+            }
+            @keyframes modelSpin { to { transform: rotate(360deg); } }
+
+             
+            .carousel-dots {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin: 12px 0 6px;
+                padding: 4px 0;
+            }
+            .carousel-dot {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: var(--dot);
+                cursor: pointer;
+                transition: background 0.25s, transform 0.25s;
+                -webkit-tap-highlight-color: transparent;
+                border: none;
+                padding: 0;
+                touch-action: manipulation;
+            }
+            .carousel-dot:hover,
+            .carousel-dot:focus-visible { transform: scale(1.25); }
+            .carousel-dot:focus-visible {
+                outline: 2px solid var(--strip-active);
+                outline-offset: 3px;
+            }
+            .carousel-dot.active {
+                background: var(--dot-active);
+                transform: scale(1.25);
+            }
+
+            @media (max-width: 480px) {
+                .carousel-dot { width: 24px; height: 24px; }
+                .prod-body-inner { padding: 0 16px 20px; }
+            }
+
+             
+            .lhu-3d-lightbox[hidden] { display: none !important; }
+            .lhu-3d-lightbox { position: fixed; inset: 0; z-index: 100200; display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 36px); background: rgba(0,0,0,.94); backdrop-filter: blur(12px); }
+            .lhu-3d-lightbox__panel { position: relative; width: min(100%, 1100px); height: min(92vh, 900px); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: radial-gradient(circle at 50% 40%, rgba(70,70,70,.22), #080808 72%); overflow: hidden; box-shadow: 0 24px 90px rgba(0,0,0,.6); isolation: isolate; }
+            .lhu-3d-lightbox model-viewer { position: relative; z-index: 0; width: 100%; height: 100%; display: block; background: transparent; --poster-color: transparent; }
+            .lhu-3d-lightbox__close { position: absolute; z-index: 5; top: 14px; right: 14px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(0,0,0,.72); color: white; font: 28px/1 sans-serif; cursor: pointer; }
+            .lhu-3d-lightbox__tools { position: absolute; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; padding: 7px; border-radius: 30px; background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.2); }
+            .lhu-3d-lightbox__tools button { min-width: 42px; height: 38px; border: 1px solid rgba(255,255,255,.25); border-radius: 20px; color: white; background: rgba(255,255,255,.1); font: 600 16px sans-serif; cursor: pointer; }
+             
+            .lhu-3d-lightbox__resolution {
+                position: absolute; z-index: 5; left: 50%; bottom: 66px;
+                transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+                padding: 6px 12px; border-radius: 20px;
+                background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.2);
+                color: #fff; font: 600 11px/1 var(--font-mono, monospace); letter-spacing: .06em;
+                white-space: nowrap;
+            }
+            .lhu-3d-lightbox__resolution strong { color: #ffb066; font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+            .lhu-3d-lightbox__resolution input { width: 140px; min-width: 0; accent-color: #ff2d2d; cursor: pointer; }
+            .carousel-image-error { display:grid; place-items:center; width:100%; height:100%; min-height:140px; padding:16px; text-align:center; color:#ffbaba; background:rgba(0,0,0,.55); font:600 11px/1.4 var(--font-mono,monospace); letter-spacing:.05em; }
+             
+            .lhu-3d-loading-frame { position: absolute; inset: 0; z-index: 2; display: block; overflow: hidden; isolation: isolate; background: rgba(0,0,0,.58); color: #f3f3f3; opacity: 1; visibility: visible; transition: none; pointer-events: none; font-family: 'Courier New', monospace; }
+            .lhu-3d-loading-frame.is-loaded { opacity: 0; visibility: hidden; transition: none !important; }
+            .lhu-3d-loading-frame.has-error { background: rgba(0,0,0,.82); color: #ffbaba; }
+            .lhu-3d-loading-lines { position: absolute; inset: 1.2% 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+            .lhu-3d-loading-row { display: flex; align-items: center; flex: 1 1 0; min-height: 0; width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(8px, 1.02vw, 13px); line-height: 1; font-weight: 600; letter-spacing: .055em; text-shadow: 0 0 5px rgba(255,255,255,.2); opacity: .48; }
+            .lhu-3d-loading-row__track { display: inline-flex; flex: 0 0 auto; width: max-content; will-change: transform; animation: lhuLoadingRowFlow var(--row-speed, 13s) linear var(--row-delay, 0s) infinite; }
+            .lhu-3d-loading-row:nth-child(even) .lhu-3d-loading-row__track { animation-direction: reverse; opacity: .76; }
+            .lhu-3d-loading-row__track span { display: inline-block; flex: 0 0 auto; padding-right: 1.8em; }
+            @keyframes lhuLoadingRowFlow { from { transform: translate3d(0,0,0); } to { transform: translate3d(-33.333333%,0,0); } }
+            .carousel-dot-3d { width: auto; min-width: 42px; height: 26px; padding: 0 9px; border-radius: 14px; color: #111; background: #d8d8d8; font: 800 11px/1 sans-serif; letter-spacing: .06em; }
+            .carousel-dot-3d::before { content: '3D'; }
+            .carousel-dot-3d:hover, .carousel-dot-3d:focus-visible { background: var(--dot-active); color: #fff; }
+            @media (max-width: 600px) { .lhu-3d-lightbox__panel { width: 100%; height: 88vh; border-radius: 12px; } }
+
+             
+
+             
+            @media (prefers-reduced-motion: reduce) {
+                .cat-body,
+                .prod-body { transition-duration: 0.01ms; }
+                .cat-header .arrow,
+                .prod-header .prod-arrow { transition-duration: 0.01ms; }
+                .model-loading .spinner { animation-duration: 2s; }
+            }
+
+
+ 
+main#mainContent #projects-accordion .prod-item > .prod-body {
+    display:block !important;
+    height:auto !important;
+    max-height:0 !important;
+    overflow:hidden !important;
+    transition:max-height .42s cubic-bezier(.3,.9,.4,1) !important;
+}
+main#mainContent #projects-accordion .prod-item.open > .prod-body {
+    max-height:1600px !important;
+}
+main#mainContent #projects-accordion .prod-body-inner {
+    box-sizing:border-box !important;
+    min-height:0 !important;
+    height:auto !important;
+    overflow:visible !important;
+}
+main#mainContent #projects-accordion .prod-media-panel {
+    box-sizing:border-box !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+}
+main#mainContent #projects-accordion .prod-media-panel .carousel-wrapper {
+    box-sizing:border-box !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+}
+main#mainContent #projects-accordion .prod-media-panel .carousel-stage {
+    box-sizing:border-box !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+}
+main#mainContent #projects-accordion .prod-media-panel .carousel-slide,
+main#mainContent #projects-accordion .prod-media-panel .carousel-slide.active {
+    position:absolute !important; inset:0 !important; width:100% !important;
+    height:100% !important; min-height:0 !important;
+}
+@media (min-width:1000px) {
+    main#mainContent #projects-accordion .prod-body-inner {
+        display:grid !important;
+        grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr) !important;
+        grid-template-rows:auto !important;
+        align-items:stretch !important;
+        gap:clamp(20px,2.6vw,38px) !important;
+        padding:22px clamp(18px,2.4vw,32px) 28px !important;
+        min-height:390px !important;
+    }
+    main#mainContent #projects-accordion .prod-media-panel {
+        min-height:430px !important;
+        display:flex !important; flex-direction:column !important;
+        justify-content:flex-start !important;
+    }
+    main#mainContent #projects-accordion .prod-media-panel .carousel-wrapper {
+        width:100% !important; max-width:none !important; margin:0 auto !important;
+        flex:1 1 auto !important;
+    }
+    main#mainContent #projects-accordion .prod-media-panel .carousel-stage {
+        width:100% !important; height:clamp(260px,34vh,350px) !important;
+        min-height:260px !important; aspect-ratio:4/3 !important;
+    }
+    main#mainContent #projects-accordion .prod-media-panel .carousel-dots {
+        flex:0 0 auto !important; display:flex !important; justify-content:center !important;
+        flex-wrap:wrap !important; gap:12px !important; width:100% !important;
+        margin:13px auto 2px !important;
+    }
+    main#mainContent #projects-accordion .prod-desc {
+        align-self:stretch !important; width:auto !important; max-width:none !important;
+        min-height:360px !important; height:clamp(360px,42vh,430px) !important; max-height:430px !important;
+        overflow-y:auto !important; overflow-x:hidden !important; box-sizing:border-box !important;
+        overscroll-behavior:contain !important;
+    }
+}
+@media (max-width:999px) {
+    /* Mobile: let long project descriptions expand fully instead of clipping at 1600px. */
+    main#mainContent #projects-accordion .prod-item.open > .prod-body {
+        max-height:100000px !important;
+        overflow:visible !important;
+    }
+    main#mainContent #projects-accordion .prod-body-inner {
+        display:flex !important; flex-direction:column !important; align-items:stretch !important;
+        min-height:0 !important; height:auto !important; overflow:visible !important;
+        gap:14px !important; padding:14px 14px 22px !important;
+    }
+    main#mainContent #projects-accordion .prod-media-panel {
+        width:100% !important; min-height:0 !important; display:flex !important;
+        flex-direction:column !important; gap:8px !important; overflow:hidden !important;
+    }
+    main#mainContent #projects-accordion .prod-media-panel .carousel-wrapper {
+        width:100% !important; max-width:none !important; margin:0 auto !important;
+    }
+    main#mainContent #projects-accordion .prod-media-panel .carousel-stage {
+        height:auto !important; min-height:230px !important; aspect-ratio:4/3 !important;
+    }
+    main#mainContent #projects-accordion .prod-desc {
+        width:100% !important; min-height:0 !important; height:auto !important; max-height:none !important;
+        overflow:visible !important; border:0 !important;
+        border-top:1px solid rgba(255,255,255,.15) !important;
+        border-radius:0 !important; background:transparent !important;
+        padding:18px 4px 4px !important; margin:0 !important;
+    }
+}
+
+</style>
+
+        <section id="PROJECTS">
+            <h2 class="category-opening-title" data-lang-en="PROJECTS" data-lang-de="PROJECTS">PROJECTS</h2>
+
+            <p data-lang-en="Creative output, questionably efficient inventions and exceptionally Slavic facial bone structure"
+               data-lang-de="Kreative Outputs, fragwürdig effiziente Erfindungen und außergewöhnlich slawische Gesichtsknochenstruktur">Creative output, questionably efficient inventions and exceptionally Slavic facial bone structure</p>
+
+            <div id="projects-accordion"></div>
+        </section>
+
+        <script>
+
+             
+            (function initProjects() {
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const lang = (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+
+                 
+                function configureModelViewerRenderScale() {
+                    const ModelViewerElement = customElements.get('model-viewer');
+                    if (ModelViewerElement && 'minimumRenderScale' in ModelViewerElement) {
+                        
+                        ModelViewerElement.minimumRenderScale = 0.4;
+                    }
+                }
+
+                function ensureModelViewer() {
+                    if (customElements.get('model-viewer')) {
+                        configureModelViewerRenderScale();
+                        return Promise.resolve();
+                    }
+                    let loader = document.querySelector('script[data-lhu-mv-loader]');
+                    if (!loader) {
+                        loader = document.createElement('script');
+                        loader.type = 'module';
+                        loader.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js';
+                        loader.setAttribute('data-lhu-mv-loader', '1');
+                        
+                        
+                        loader.addEventListener('error', () => {
+                            loader.setAttribute('data-lhu-mv-state', 'error');
+                        }, { once: true });
+                        document.head.appendChild(loader);
+                    }
+                    return customElements.whenDefined('model-viewer')
+                        .then(configureModelViewerRenderScale)
+                        .catch(() => {
+                            loader.setAttribute('data-lhu-mv-state', 'error');
+                        });
+                }
+                
+                ensureModelViewer();
+
+                const projects = [
+                    {
+                        cat: 'GLASSES',
+                        products: [{
+                            name: 'DUCKPARADA: THUNDERBOLT',
+                            desc: {
+                                en: `Inspired by Bauhaus, aircraft carriers, ducks, and Japanese superheroes, Thunderbolt 1 was born after over two years of development and more than 30 self-made drafts in Blender 3D.\n\nA modular glasses structure with optical lenses and genuine everyday utility.\n\nThe idea was simple: Grab the lightning from the sky and wear it as eyewear.\n\nZeus: Who the fuck stole my glasses?\nNarrator: For risks and side effects, bargain with feta cheese.`,
+                                de: `Inspiriert von Bauhaus, Flugzeugträgern, Enten und japanischen Superhelden, entstand Thunderbolt 1 nach über zwei Jahren Entwicklung und mehr als 30 selbstgemachten Entwürfen in Blender 3D.\n\nEine modulare Brillenstruktur mit optischen Linsen und echtem Alltagsnutzen.\n\nDie Idee war simpel: Greif dir den Blitz vom Himmel und trag ihn als Brille.\n\nZeus: Wer zur Hölle hat meine Brille geklaut?\nErzähler: Zu Risiken und Nebenwirkungen feilschen Sie mit Feta-Käse.`
+                            },
+                            images: [
+                                { src: 'projects/projects_glasses_duckparada_thunderbolt1vedran.webp' },
+                                { src: 'projects/projects_glasses_duckparada_thunderbolt2package.webp' },
+                                { src: 'projects/projects_glasses_duckparada_thunderbolt3comic.webp' },
+                                { src: 'projects/projects_glasses_duckparada_thunderbolt4squat.webp' }
+                            ]
+                        }]
+                    },
+                    {
+                        cat: 'HELMET',
+                        products: [{
+                            name: 'DUCKPARADA: DUCKLIGHT',
+                            desc: {
+                                en: `Began as a decorative duck from a flea market. After removing the plastic bottom, it was defined as headgear.\n\nThis resulted in the first unlicensed Duckparada helmet.\n\nUltralight, striking, and completely uncontrollable. A prototype and proof that good ideas sometimes show up when your mind is open for illegal usage of all day objects.`,
+                                de: `Begann als dekorative Ente vom Flohmarkt. Nachdem der Plastikboden entfernt wurde, definierte man es kurzerhand als Kopfbedeckung.\n\nDas war die Geburtsstunde des ersten unlizenzierten Duckparada-Helms.\n\nUltraleicht, auffällig und völlig unkontrollierbar. Ein Prototyp und der Beweis dafür, dass gute Ideen manchmal dann entstehen, wenn man bereit ist, Alltagsgegenstände zweckzuentfremden.`
+                            },
+                            images: [
+                                { src: 'projects/projects_helmet_duckparada_ducklight_package1.webp' },
+                                { src: 'projects/projects_helmet_duckparada_mark123comic.webp' },
+                                { src: 'projects/projects_helmet_duckparada_mark12goldmine.webp' }
+                            ]
+                        }]
+                    },
+                    {
+                        cat: 'RINGS',
+                        products: [{
+                            name: 'TURN ME ON RING',
+                            desc: {
+                                en: `One ring to give them all… emotional confusion.\n\nBuilt around a grotesque sculptural form with a tongue, staring eyes, tail, and a small mechanical-looking button marked "ON".\n\nAt the top sits a simple message:\n\nLOVE ME.\nLOVE. ME.\nYES WE CAN.\n\nPart wearable object, part miniature character. Lickable? …rusty and risk-obvious.\n\nA ring with no purpose.\nExcept perhaps turning something on.`,
+                                de: `Ein Ring, um sie alle... in emotionale Verwirrung zu stürzen.\n\nGebaut um eine groteske skulpturale Form mit einer Zunge, starrenden Augen, einem Schwanz und einem kleinen mechanisch aussehenden Knopf mit der Aufschrift "ON".\n\nOben prangt eine einfache Botschaft:\n\nLOVE ME.\nLOVE. ME.\nYES WE CAN.\n\nTeils tragbares Objekt, teils Miniatur-Charakter. Kann man ihn ablecken? …er ist rostig und birgt offensichtliche Risiken.\n\nEin Ring ohne Zweck.\nAußer vielleicht, irgendetwas "anzuschalten".`
+                            },
+                            images: [
+                                { model: 'projects/glb/turnmeonring.glb' },
+                                { src: 'projects/projects_rings_turnmeonring_1package.webp' },
+                                { src: 'projects/projects_rings_turnmeonring_2comic.webp' },
+                                { src: 'projects/projects_rings_turnmeonring_3ad.webp' }
+                            ]
+                        }]
+                    },
+                    {
+                        cat: 'FIGURINE',
+                        products: [
+                            {
+                                name: 'BERTA',
+                                desc: {
+                                    en: `Berta was developed for a future in which vegetables became necessary weapons.\n\nA pink goat equipped with two of the juiciest hi-tek cucumbers… in Dolby surround ASMR. Maybe.\n\nAfter the battle, there is only one thing left to do:\n\nEat your weapons, Berta.`,
+                                    de: `Berta wurde für eine Zukunft entwickelt, in der Gemüse zu notwendigen Waffen wurde.\n\nA rosa Ziege, ausgerüstet mit zwei der saftigsten Hi-Tek-Gurken… in Dolby Surround ASMR. Vielleicht.\n\nNach der Schlacht bleibt nur noch eines zu tun:\n\nFriss deine Waffen, Berta.`
+                                },
+                                images: [
+                                    { model: 'projects/glb/berta.glb' },
+                                    { src: 'projects/projects_figurine_berta1package.webp' },
+                                    { src: 'projects/projects_figurine_berta3drawing.webp' },
+                                    { src: 'projects/projects_figurine_berta4newspaper.webp' }
+                                ]
+                            },
+                            {
+                                name: 'DUDDHA',
+                                desc: {
+                                    en: `Duddha was created. Yes.\n\nA sculptural duck combining bullshitery, retro science fiction, and the unmistakable attitude of… flipping the bird.\n\nHe's obese. He may eat your last pretzel from your lunchbox.\n\nEnlightenment is just a digital hero in neonspandex throwing up in a meditation room.\n\nThis whole package is the most disrespectful, glorious, motherlovin' spiritual awakening you've ever seen. You don't meditate with this thing — you put it on your desk, stare at it, and suddenly every corporate meeting, every traffic jam, every "live laugh love" sign in the world just feels a little more… fuckable.\n\nForget the red pill. Forget the blue pill. He ate both of 'em and now we're stuck here while he waves his hands, politely asking for the next sandwich.`,
+                                    de: `Duddha wurde erschaffen. Ja.\n\nEine skulpturale Ente, die Bullshit, Retro-Science-Fiction und die unverkennbare Attitüde des... Mittelfingers kombiniert.\n\nEr ist fettleibig. Er könnte dir die letzte Brezel aus deiner Brotdose klauen.\n\nErleuchtung ist einfach nur digitaler Held in Neonstreifen, der in einem Meditationsraum kotzt.\n\nDieses ganze Paket ist das respektloseste, glorreichste, verfickteste spirituelle Erwachen, das du je gesehen hast. Man meditiert nicht mit diesem Ding – man stellt es auf den Schreibtisch, starrt es an und plötzlich fühlt sich jedes Firmenmeeting, jeder Stau und jedes "Live Laugh Love"-Schild auf der Welt ein bisschen... fickbarer an.\n\nVergiss die rote Pille. Vergiss die blaue Pille. Er hat beide gefressen und jetzt sitzen wir hier fest, während er mit den Händen wedelt und höflich nach dem nächsten Sandwich fragt.`
+                                },
+                                images: [
+                                    { model: 'projects/glb/duddha.glb' },
+                                    { src: 'projects/projects_figurine_duddha1package.webp' },
+                                    { src: 'projects/projects_figurine_duddha2figurine.webp' }
+                                ]
+                            },
+                            {
+                                name: 'COMMISSIONER WURSTINGER',
+                                desc: {
+                                    en: `After eating the evidence, German Shepherd Wurstinger was suspended from crime-solving duties. The name was changed by the editorial team.\n\nINTERROGATION ROOM\n\nThe suspect is a Leberkäse.\n\nIs the Leberkäse pregnant?\n\nA juicy crime.\n\nVIENNA, 2:32 PM\n\nSomewhere in Vienna, something suspiciously suspicious is happening. (According to every retiree here.)\n\nThe police are on the scene.\n\nWurstinger too.\n\nAt the sausage stand, of course.\n\nSuddenly Wurstinger leaps through a glass pane.\n\nEven though there are no glass panes at this open-air sausage stand.\n\nHopsboing.\n\nAfter his career as a law enforcer, Wurstinger tries to extort protection money from the dog groomer.\n\nHe gets no money.\n\nBut a new hairstyle.\nAnd a leather jacket.\n\nWURSTINGER\n\nA DIGESTIVE TRACT WITHOUT CUSTOMS CONTROL...\n\n...Based on a possible true story.`,
+                                    de: `Nachdem er die Beweismittel gegessen hatte, wurde Schäferhund Wurstinger vom Dienst zur Verbrechenslösung suspendiert. Der Name wurde von der Redaktion geändert.\n\nVERHÖRRAUM\n\nDer Verdächtige ist ein Leberkäse.\n\nDer Leberkäse ist schwanger?\n\nEin saftiges Vergehen.\n\nWIEN, 14:32 UHR\n\nIrgendwo in Wien passiert etwas verdächtig Verdächtiges. (Sagt jeder Pensionist hier.)\n\nDie Polizei ist vor Ort.\n\nWurstinger auch.\n\nAm Würstelstand natürlich.\n\nPlötzlich springt Wurstinger durch eine Glasscheibe.\n\nObwohl es an diesem offenen Würstelstand überhaupt keine Glasscheiben gibt.\n\nHopsboing.\n\nNach seiner Karriere als Ordnungshüter versucht Wurstinger, beim Hundefriseur Schutzgeld zu erpressen.\n\nEr bekommt kein Geld.\n\nAber eine neue Frisur.\nUnd eine Lederjacke.\n\nWURSTINGER\n\nEIN VERDAUUNGSTRAKT OHNE ZOLLKONTROLLE...\n\n...Basierend auf einer möglichen Geschichte.`
+                                },
+                                images: [
+                                    { model: 'projects/glb/commissionerwurstinger.glb' },
+                                    { src: 'projects/projects_figurine_commissionerwurstinger_leatherjacket.webp' },
+                                    { src: 'projects/projects_figurine_commissionerwurstinger_pregnant.webp' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        cat: 'ACCESSOIRE',
+                        products: [
+                            {
+                                name: 'DUCK ARMOR: BACKPACK',
+                                desc: {
+                                    en: `Duck Armor began as a simple question:\nWhat if a backpack had armor...\n...\n...\n...\n...\n...\nAnd duck faces obviously...?\nIt looks like a backpack designed by a medieval knight who had only seen ducks.\nImagine a riot shield, but instead of protecting you, it asks for bread.\nDon't feed the armor.\nBuilt around a sculptural duck-shaped shell with integrated... well fuck this explanational summary...\nDesigned for everyday movement through streets, crowds, and questionable adventures.\nIt carries your stuff.\nWHAT! DO... YOU... WANT... MORE!\nUGH.\nIt’s not fashion.\nIt’s a tactical misunderstanding.\nThe only thing more powerful than two duck heads on your chest is three duck heads on your chest.\nUnfortunately...\nTHAT'S TOO POWERFUL.`,
+                                    de: `Duck Armor begann mit einer einfachen Frage:\nWas wäre, wenn ein Rucksack eine Rüstung hätte...\n...\n...\n...\n...\n...\nUnd natürlich Entengesichter...?\nEs sieht aus wie ein Rucksack, entworfen von einem mittelalterlichen Ritter, der in seinem Leben nur Enten gesehen hat.\nStell dir ein Schutzschild vor, das dich nicht beschützt, sondern nach Brot fragt.\nBitte die Rüstung nicht füttern.\nGebaut um eine skulpturale entenförmige Schale mit integriertem... ach, scheiß auf diese Erklärung...\nEntwickelt für die tägliche Bewegung durch Straßen, Menschenmassen und fragwürdige Abenteuer.\nEr trägt dein Zeug.\nWAS! WILLST... DU... MEHR!\nUGH.\nEs ist keine Mode.\nEs ist ein taktisches Missverständnis.\nDas Einzige, was mächtiger ist als zwei Entenköpfe auf der Brust, sind drei Entenköpfe auf der Brust.\nLeider...\nIST DAS ZU MÄCHTIG.`
+                                },
+                                images: [
+                                    { model: 'projects/glb/duckarmorbackpack.glb' },
+                                    { src: 'projects/projects_accessoire_duckarmorbackpack_vernissage.webp' },
+                                    { src: 'projects/projects_accessoire_duckarmorbackpack_big.webp' },
+                                    { src: 'projects/projects_accessoire_duckarmorbackpack_man.webp' },
+                                    { src: 'projects/projects_accessoire_duckarmorbackpack_woman.webp' },
+                                    { src: 'projects/projects_accessoire_duckarmorbackpack_poster.webp' }
+                                ]
+                            },
+                            {
+                                name: 'NOT PLUG',
+                                desc: {
+                                    en: `Designed as a playful attachment for headphones, the glossy black cat ears transform an ordinary pair into something less ordinary. *slurp*\n\nInspired by the strange intersection of consumer electronics, fashion, cosplay, and the approval of your local OnlyFans artist.\n\nEasy to attach. Explanations are discussable.`,
+                                    de: `Als verspieltes Zubehör für Kopfhörer entworfen, verwandeln die glänzend schwarzen Katzenohren ein gewöhnliches Paar in etwas weniger Gewöhnliches. *schlürf*\n\nInspiriert von der seltsamen Schnittmenge aus Unterhaltungselektronik, Mode, Cosplay und der Zustimmung deines lokalen OnlyFans-Artists.\n\nEinfach zu befestigen. Erklärungen sind verhandelbar.`
+                                },
+                                images: [
+                                    { src: 'projects/projects_accessoire_notplug1package.webp' },
+                                    { src: 'projects/projects_accessoire_notplug2comic.webp' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        cat: 'TSHIRTS',
+                        products: [
+                            {
+                                name: 'BALKAN PARK',
+                                desc: {
+                                    en: `The T-shirt that makes you the ruler.\n(Well... or at least the undisputed king of the next medieval festival. Or it annoys the security standing there wordlessly in heavy knight armor and helmets.)\n\n'Do these pigs have a stage pass?'\n\n<strong>Look:</strong>\nWell... it looks a bit like a race with a mushroom-slurping plumber who took the route into the swamp.\n\nYou put it on, and your body says:\n'Yes. Yes man. Tonight we ride wild boars into the mosh pit. Tradition is tradition.'\n\n⚔️ <strong>Why is this shirt special?</strong>\nThis is the shirt of the uncle who cuts the wedding cake with his fist at family celebrations. Because it's the official uniform of men who keep their Oakley sunglasses on at night in the bathtub.\n\nWe at Lightning Horn Unicorn cannot offer a guarantee for this garment, but with every purchase comes a roll of duct tape. Maybe. 50/50.`,
+                                    de: `Das T-Shirt, das dich zum Herrscher macht.\n(Naja… oder zumindest zum unangefochtenen König des nächsten Mittelalterfests. Oder es verärgert die Security, die wortlos in schweren Ritterrüstungen und Helmen dasteht.)\n\n„Haben diese Schweine einen Stagepass?“\n\n<strong>Optik:</strong>\nNaja… es sieht ein bisschen wie ein Rennen mit einem pilzschlabbernden Klempner aus, der die Route in den Sumpf genommen hat.\n\nDu ziehst es an, und dein Körper sagt:\n„Ja. Ja, Mann. Heute Nacht reiten wir auf Wildsäuen in den Moshpit. Tradition is Tradition.“\n\n⚔️ <strong>Warum dieses Shirt besonders ist?</strong>\nDas ist das Shirt von dem Onkel, der auf Familienfeiern die Hochzeitstorte mit der Faust anschneidet. Weil es die offizielle Uniform von Männern, die ihre Oakley-Sonnenbrille auch nachts in der Badewanne aufbehalten.\n\nWir bei Lightning Horn Unicorn können für dieses Kleidungsstück keine Garantie anbieten, aber bei jedem Kauf gibt es eine Rolle Panzertape dazu. Vielleicht. 50/50.`
+                                },
+                                images: [
+                                    { src: 'projects/projects_tshirts_balkanparkband.webp' },
+                                    { src: 'projects/projects_tshirts_balkanparkmodel.webp' }
+                                ]
+                            },
+                            {
+                                name: 'BARK PILLS',
+                                desc: {
+                                    en: `A T-shirt for people who somehow ended up in possession of too many dog treats.\nThe “bad boy” version of the classic Three Wolf Moon shirt. More power. Less wolves.\nA T-shirt so intense, it barks when you wash it, and you stop and ask yourself if the washing machine makes... ..........sounds........\n\nA shirt designed to make your own dog slightly confused.\n\nIf you are a cat owner... reconsider buying.\nWe noticed that cats of owners who purchased this shirt went malicious and robbed a bank afterwards.\n\nWoop woop.`,
+                                    de: `Ein T-Shirt für Leute, die irgendwie in den Besitz von viel zu vielen Hundeleckerlis gelangt sind.\nDie „Bad Boy“-Version des klassischen Three-Wolf-Moon-Shirts. Mehr Power. Weniger Wölfe.\nEin T-Shirt, das so intensiv ist, dass es beim Waschen bellt, sodass du innehalten musst und dich fragst, ob die Waschmaschine gerade... ..........Geräusche macht........\n\nEin Shirt, das entwickelt wurde, um den eigenen Hund leicht zu verwirren.\n\nWenn du Katzenbesitzer bist... überlege dir den Kauf lieber noch einmal.\nWir haben festgestellt, dass Katzen von Besitzern, die dieses Shirt gekauft haben, bösartig wurden und danach eine Bank ausgeraubt haben.\n\nWoop woop.`
+                                },
+                                images: [
+                                    { src: 'projects/projects_tshirts_barkpills.webp' },
+                                    { src: 'projects/projects_tshirts_barkpills_model.webp' }
+                                ]
+                            },
+                            {
+                                name: 'BOTCOP IS OBESE',
+                                desc: {
+                                    en: `Yes. We received your rejected LEGO bricks and from them, we created something new.\nIntroducing BOTCOP.\n\nHe's heavy. He's green. He's clinically optimized for couch-lock.\n\nWatch in awe as his glowing green visor locks onto the nearest midnight bakery, bypassing all prime directives in favor of raw carbohydrate acquisition.\n\nHe is the very definition of:\n“Protect and Serve... Some Snacks.”\n\nHe took Botox for a chin lift.\nHis skull lifted.\n\nForget the kind of security guard who locks himself inside the safe just to be close to your snacks.\n\nBetrayal.\n\nBut none of this happens with BOTCOP.\nHe doesn't judge your snacks.\nHe protects them.\nUntil he eats them.\n\nORDER NOW.`,
+                                    de: `Ja. Wir haben deine ausgemusterten LEGO-Steine erhalten und daraus etwas Neues erschaffen.\nWir präsentieren: BOTCOP.\n\nEr ist schwer. Er ist grün. Er ist klinisch auf Couch-Lock optimiert.\n\nBeobachte staunend, wie sich sein leuchtend grünes Visier auf die nächste Mitternachts-Bäckerei fixiert und alle Kernrichtlinien zugunsten roher Kohlenhydratbeschaffung ignoriert.\n\nEr ist die Definition von:\n„Beschützen und Dienen... ein paar Snacks.“\n\nEr hat sich Botoxinjektionen für ein Kinnlifting geben lassen.\nSein Schädel hat sich gehoben.\n\nVergiss die Sorte Wachmann, die sich im Tresor einschließt, nur um deinen Snacks nah zu sein.\n\nVerrat.\n\nAber mit BOTCOP passiert das nicht.\nEr verurteilt deine Snacks nicht.\nEr beschützt sie.\nBis er sie auffrisst.\n\nJETZT BESTELLEN.`
+                                },
+                                images: [
+                                    { src: 'projects/projects_tshirts_botcop_poster1.webp' },
+                                    { src: 'projects/projects_tshirts_botcop_poster2.webp' },
+                                    { src: 'projects/projects_tshirts_botcop_model.webp' }
+                                ]
+                            },
+                            {
+                                name: "A LITTLE BIT GAY BUT THAT'S OK",
+                                desc: {
+                                    en: `From the makers of "How to Split-Jump Your Legs in High Heels for Man"\nTwo friends who don't want anything serious, but unfortunately nobody ever explained to them how to act snugly.\n\nYou play as a stud accompanied by his humanoid mermaid shark-man friend as they attempt to navigate gyms, gothic mansions (why this), questionable fashion decisions, and the terrifying emotional complexity of Dracula talking about his social anxiety. And he talks a lot...\n\nExplore strange places. Study color theory or how each color reacts to the naked eye. Draculla likes red oviously...\n\nNext they’re gonna teach you how to do a backflip while balancing a martini on your ass and calling it “core gameplay.”\n\nAt some point, you may have to determine whether pink is a masculine color.\nPress X.\n\nAnd, naturally, learn how to open doors more snugly.\n\nThere is no game but we have the tshirt to it.`,
+                                    de: `Von den Machern von „How to Split-Jump Your Legs in High Heels for Man“\nZwei Freunde, die nichts Ernstes wollen, denen aber leider nie jemand erklärt hat, wie man sich kuschelig verhält.\n\nDu spielst einen Typen, begleitet von seinem humanoiden Meerjungfrauen-Hai-Mann-Freund, während sie versuchen, Fitnessstudios, gothische Herrenhäuser (warum auch immer), fragwürdige Modeentscheidungen und die furchterregende emotionale Komplexität von Dracula zu meistern, der über seine soziale Angst spricht. Und er redet viel...\n\nErkunde seltsame Orte. Studiere Farbtheorie oder wie jede Farbe auf das bloße Auge reagiert. Dracula mag Rot, natürlich...\n\nAls Nächstes bringen sie dir bei, wie man einen Salto rückwärts macht, während man einen Martini auf dem Hintern balanciert und das „Core-Gameplay“ nennt.\n\nIrgendwann musst du vielleicht herausfinden, ob Pink eine maskuline Farbe ist.\nDrücke X.\n\nUnd natürlich lernst du, Türen gemütlicher zu öffnen.\n\nEs gibt kein Spiel, aber wir haben das T-Shirt dazu.`
+                                },
+                                images: [
+                                    { src: 'projects/projects_tshirts_alittlebitgay_poster.webp' },
+                                    { src: 'projects/projects_tshirts_alittlebitgay_model.webp' }
+                                ]
+                            }
+                        ]
+                    }
+                ];
+
+                const accordion = document.getElementById('projects-accordion');
+                if (!accordion) return;
+
+                const state = {};
+
+                 
+
+                let modelLightbox = null;
+                let modelLightboxViewer = null;
+                let modelLightboxEscapeHandler = null;
+                let currentModelSrc = '';
+                let currentModelLabel = '';
+                const modelLoadTimers = new Set();
+                
+                
+                const PROJECT_RES_KEY = 'lhu-project-render-scale';
+                let projectRenderScale = 0.7;
+                try {
+                    const savedScale = Number(localStorage.getItem(PROJECT_RES_KEY));
+                    if (Number.isFinite(savedScale) && savedScale >= 0.05 && savedScale <= 0.7) {
+                        projectRenderScale = savedScale;
+                    }
+                } catch (_) {   }
+                let modelLightboxRendererHandler = null;
+                let projectWatchdog = null;
+                let projectRecovering = false;
+                function getProjectRenderer() {
+                    const viewer = modelLightboxViewer;
+                    if (!viewer) return null;
+                    let proto = Object.getPrototypeOf(viewer);
+                    let depth = 0;
+                    while (proto && depth++ < 40) {
+                        for (const symbol of Object.getOwnPropertySymbols(proto)) {
+                            if (String(symbol).includes('renderer')) {
+                                try { return viewer[symbol]; } catch (_) {   }
+                            }
+                        }
+                        proto = Object.getPrototypeOf(proto);
+                    }
+                    return null;
+                }
+                function recoverProjectViewer(reason) {
+                    if (projectRecovering || modelLightbox?.hidden || !currentModelSrc) return;
+                    projectRecovering = true;
+                    console.warn('[LHU] 3D-Ansicht wird wiederhergestellt:', reason);
+                    const timer = window.setTimeout(() => {
+                        if (!modelLightbox?.hidden) {
+                            try { openModelLightbox(currentModelSrc, currentModelLabel); }
+                            catch (error) { console.warn('[LHU] Recovery failed.', error); }
+                        }
+                        projectRecovering = false;
+                    }, 900);
+                    modelLoadTimers.add(timer);
+                }
+                function stopProjectWatchdog() {
+                    if (projectWatchdog) { clearInterval(projectWatchdog); projectWatchdog = null; }
+                    if (modelLightboxRendererHandler) {
+                        const renderer = getProjectRenderer();
+                        try { renderer?.removeEventListener?.('contextlost', modelLightboxRendererHandler); } catch (_) {}
+                        modelLightboxRendererHandler = null;
+                    }
+                }
+                function applyProjectResolution() {
+                    const value = Math.min(0.7, Math.max(0.05, projectRenderScale));
+                    projectRenderScale = value;
+                    const slider = modelLightbox?.querySelector('.lhu-3d-res-slider');
+                    const readout = modelLightbox?.querySelector('.lhu-3d-res-val');
+                    if (slider && Number(slider.value) !== value) slider.value = String(value);
+                    if (readout) readout.textContent = value.toFixed(2) + '×';
+                    const viewer = modelLightboxViewer;
+                    if (!viewer) return;
+                    
+                    
+                    
+                    
+                    viewer.setAttribute('shadow-intensity', value < 0.8 ? '0' : '1');
+                }
+                
+                
+                
+                
+                let projectDprOverrideActive = false;
+                let projectDprOriginalDescriptor = null;
+                function installProjectDprOverride() {
+                    if (projectDprOverrideActive) return;
+                    projectDprOriginalDescriptor = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+                    const realDpr = window.devicePixelRatio || 1;
+                    Object.defineProperty(window, 'devicePixelRatio', {
+                        configurable: true,
+                        get: () => Math.max(0.05, realDpr * Math.min(0.7, Math.max(0.05, projectRenderScale)))
+                    });
+                    projectDprOverrideActive = true;
+                }
+                function removeProjectDprOverride() {
+                    if (!projectDprOverrideActive) return;
+                    
+                    
+                    if (projectDprOriginalDescriptor) {
+                        Object.defineProperty(window, 'devicePixelRatio', projectDprOriginalDescriptor);
+                    } else {
+                        delete window.devicePixelRatio;
+                    }
+                    projectDprOriginalDescriptor = null;
+                    projectDprOverrideActive = false;
+                }
+                function ensureModelLightbox() {
+                    if (modelLightbox) return modelLightbox;
+                    modelLightbox = document.createElement('div');
+                    modelLightbox.className = 'lhu-3d-lightbox';
+                    modelLightbox.hidden = true;
+                    modelLightbox.setAttribute('role', 'dialog');
+                    modelLightbox.setAttribute('aria-modal', 'true');
+                    modelLightbox.setAttribute('aria-label', 'Interaktive 3D-Modellansicht');
+                    modelLightbox.innerHTML = `<div class="lhu-3d-lightbox__panel">
+                        <div class="lhu-3d-loading-frame" role="status" aria-label="3D-Modell wird geladen" aria-live="polite">
+                            <div class="lhu-3d-loading-lines" aria-hidden="true"></div>
+                        </div>
+                        <button type="button" class="lhu-3d-lightbox__close" aria-label="3D-Ansicht schließen">×</button>
+                        <div class="lhu-3d-lightbox__tools"><button type="button" data-zoom="out" aria-label="Herauszoomen">−</button><button type="button" data-zoom="in" aria-label="Hineinzoomen">+</button><button type="button" data-zoom="reset" aria-label="Ansicht zurücksetzen">↺</button></div>
+                        <label class="lhu-3d-lightbox__resolution">
+                            <span>RES <strong class="lhu-3d-res-val">0.70×</strong></span>
+                            <input type="range" class="lhu-3d-res-slider" min="0.05" max="0.7" step="0.05" value="0.7" aria-label="3D-Auflösung" />
+                        </label>
+                    </div>`;
+                    const loadingLines = modelLightbox.querySelector('.lhu-3d-loading-lines');
+                    const lineText = 'LOADING LOADING LOADING LOADING LOADING LOADING LOADING LOADING ';
+                    loadingLines.innerHTML = Array.from({ length: 20 }, (_, i) => {
+                        const speed = 6.2 + (i % 5) * 0.65;
+                        const delay = -(i * 0.19).toFixed(2);
+                        const direction = i % 2 === 0 ? '' : ' is-reversed';
+                        return `<div class="lhu-3d-loading-row${direction}" style="--row-speed:${speed}s;--row-delay:${delay}s"><div class="lhu-3d-loading-row__track"><span>${lineText}</span><span aria-hidden="true">${lineText}</span><span aria-hidden="true">${lineText}</span></div></div>`;
+                    }).join('');
+                    document.body.appendChild(modelLightbox);
+                    const close = () => {
+                        modelLightbox.hidden = true;
+                        document.body.style.overflow = '';
+                        document.body.style.paddingRight = '';
+                        stopProjectWatchdog();
+                        if (modelLightboxViewer) { modelLightboxViewer.remove(); modelLightboxViewer = null; }
+                        removeProjectDprOverride();
+                        if (projectLightboxTrigger && typeof projectLightboxTrigger.focus === 'function') {
+                            try { projectLightboxTrigger.focus({ preventScroll: true }); } catch (_) {}
+                        }
+                        projectLightboxTrigger = null;
+                    };
+                    modelLightbox.querySelector('.lhu-3d-lightbox__close').addEventListener('click', close);
+                    modelLightbox.addEventListener('click', e => { if (e.target === modelLightbox) close(); });
+                    modelLightbox.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+                    
+                    
+                    
+                    modelLightboxEscapeHandler = (e) => {
+                        if (e.key === 'Escape' && modelLightbox && !modelLightbox.hidden) close();
+                    };
+                    document.addEventListener('keydown', modelLightboxEscapeHandler);
+                    const resSlider = modelLightbox.querySelector('.lhu-3d-res-slider');
+                    resSlider?.addEventListener('change', (event) => {
+                        projectRenderScale = Math.min(0.7, Math.max(0.05, Number(event.target.value)));
+                        try { localStorage.setItem(PROJECT_RES_KEY, String(projectRenderScale)); } catch (_) {}
+                        applyProjectResolution();
+                        
+                        
+                        const MV = customElements.get('model-viewer');
+                        try { MV?.resetSingleton?.(); } catch (_) {   }
+                        if (currentModelSrc && !modelLightbox?.hidden) {
+                            openModelLightbox(currentModelSrc, currentModelLabel);
+                        }
+                    });
+                    applyProjectResolution();
+                    modelLightbox.querySelectorAll('[data-zoom]').forEach(btn => btn.addEventListener('click', () => {
+                        const viewer = modelLightboxViewer;
+                        
+                        
+                        if (!viewer || typeof viewer.getCameraOrbit !== 'function') return;
+                        const action = btn.dataset.zoom;
+                        if (action === 'reset') {
+                            viewer.cameraOrbit = 'auto auto auto';
+                            viewer.fieldOfView = 'auto';
+                            return;
+                        }
+                        let orbit;
+                        try { orbit = viewer.getCameraOrbit(); } catch (_) { return; }
+                        if (!orbit || !Number.isFinite(orbit.radius)) return;
+                        const next = orbit.radius * (action === 'in' ? 0.8 : 1.25);
+                        viewer.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${next}m`;
+                    }));
+                    return modelLightbox;
+                }
+                let projectLightboxTrigger = null;
+                function openModelLightbox(modelSrc, label) {
+                    projectLightboxTrigger = document.activeElement;
+                    document.body.style.overflow = 'hidden';
+                    installProjectDprOverride();
+                    ensureModelViewer();
+                    const box = ensureModelLightbox();
+                    const panel = box.querySelector('.lhu-3d-lightbox__panel');
+                    const loader = panel.querySelector('.lhu-3d-loading-frame');
+                    const lineTracks = loader.querySelectorAll('.lhu-3d-loading-row__track span');
+                    const lineText = 'LOADING LOADING LOADING LOADING LOADING LOADING LOADING LOADING ';
+
+                    if (modelLightboxViewer) modelLightboxViewer.remove();
+                    loader.classList.remove('is-loaded', 'has-error', 'fluid-unavailable');
+                    lineTracks.forEach(span => { span.textContent = lineText; });
+
+                    const viewer = document.createElement('model-viewer');
+                    viewer.setAttribute('alt', `${label} – interaktives 3D-Modell`);
+                    viewer.setAttribute('camera-controls', '');
+                    viewer.setAttribute('touch-action', 'pan-y');
+                    
+                    
+                    
+                    
+                    if (!reduceMotion && projectRenderScale >= 0.95) {
+                        viewer.setAttribute('auto-rotate', '');
+                        viewer.setAttribute('auto-rotate-delay', '0');
+                        viewer.setAttribute('rotation-per-second', '24deg');
+                    }
+                    viewer.setAttribute('shadow-intensity', '1');
+                    viewer.setAttribute('exposure', '1');
+
+                    const showModelError = () => {
+                        if (modelLightboxViewer !== viewer) return;
+                        loader.classList.add('has-error');
+                        lineTracks.forEach(span => {
+                            span.textContent = 'MODEL COULD NOT BE LOADED · MODEL COULD NOT BE LOADED · ';
+                        });
+                    };
+                    const finishLoad = (ok) => {
+                        modelLoadTimers.forEach(t => clearTimeout(t));
+                        modelLoadTimers.clear();
+                        if (modelLightboxViewer !== viewer) return;
+                        if (ok) loader.classList.add('is-loaded');
+                        else showModelError();
+                    };
+                    viewer.addEventListener('load', () => finishLoad(true), { once: true });
+                    viewer.addEventListener('error', () => finishLoad(false), { once: true });
+                    viewer.addEventListener('webglcontextlost', (event) => {
+                        event.preventDefault();
+                        console.warn('[LHU] 3D WebGL context lost (render scale ' + projectRenderScale.toFixed(2) + ').');
+                        showModelError();
+                    });
+                    
+                    viewer.addEventListener('render-scale', (event) => {
+                        const d = event.detail || {};
+                        const readout = modelLightbox?.querySelector('.lhu-3d-res-val');
+                        if (readout) {
+                            readout.title = `DPR ${Number(d.renderedDpr || 0).toFixed(2)} · `
+                                + `${Math.round(d.pixelWidth || 0)}×${Math.round(d.pixelHeight || 0)} px`;
+                        }
+                    });
+
+                    stopProjectWatchdog();
+                    currentModelSrc = modelSrc;
+                    currentModelLabel = label;
+                    modelLightboxViewer = viewer;
+                    
+                    
+                    panel.appendChild(viewer);
+                    applyProjectResolution();
+                    
+                    
+                    
+                    projectWatchdog = window.setInterval(() => {
+                        if (modelLightbox?.hidden || modelLightboxViewer !== viewer) return;
+                        try {
+                            const r = getProjectRenderer();
+                            
+                            
+                            if (!modelLightboxRendererHandler && r && typeof r.addEventListener === 'function') {
+                                modelLightboxRendererHandler = () => recoverProjectViewer('WebGL context lost');
+                                r.addEventListener('contextlost', modelLightboxRendererHandler);
+                            }
+                            const canvas = r?.canvas3D;
+                            const gl = canvas && (canvas.getContext('webgl2') || canvas.getContext('webgl'));
+                            if (gl && typeof gl.isContextLost === 'function' && gl.isContextLost()) {
+                                recoverProjectViewer('WebGL context lost (watchdog)');
+                            }
+                        } catch (_) {   }
+                    }, 1500);
+                    box.hidden = false;
+                    box.querySelector('.lhu-3d-lightbox__close').focus({preventScroll:true});
+                    
+                    
+                    
+                    const loadTimeout = window.setTimeout(() => finishLoad(false), 12000);
+                    modelLoadTimers.add(loadTimeout);
+                    
+                    requestAnimationFrame(() => {
+                        if (modelLightboxViewer === viewer) viewer.setAttribute('src', modelSrc);
+                    });
+                }
+
+                let gIdx = 0;
+                const activeModelViewers = new Set();
+
+                 
+                function projectsCleanup() {
+                    
+                    
+                    
+                    if (modelLightboxEscapeHandler) {
+                        document.removeEventListener('keydown', modelLightboxEscapeHandler);
+                        modelLightboxEscapeHandler = null;
+                    }
+                    if (modelLightbox) {
+                        modelLightbox.hidden = true;
+                        modelLightbox.remove();
+                        modelLightbox = null;
+                    }
+                    modelLoadTimers.forEach(t => clearTimeout(t));
+                    modelLoadTimers.clear();
+                    stopProjectWatchdog();
+                    removeProjectDprOverride();
+                    if (modelLightboxViewer) { modelLightboxViewer.remove(); modelLightboxViewer = null; }
+                    activeModelViewers.forEach(mv => {
+                        try {
+                            if (mv.pause) mv.pause();
+                            mv.removeAttribute('src');
+                        } catch (e) {   }
+                    });
+                    activeModelViewers.clear();
+                }
+
+                if (typeof window.__lhuRegisterCleanup === 'function') {
+                    window.__lhuRegisterCleanup(projectsCleanup);
+                } else {
+                    window.addEventListener('pagehide', projectsCleanup, { once: true });
+                }
+
+                 
+                projects.forEach((group) => {
+                    const catEl = document.createElement('div');
+                    catEl.className = 'cat-group';
+
+                    const catHeader = document.createElement('button');
+                    catHeader.type = 'button';
+                    catHeader.className = 'cat-header';
+                    catHeader.setAttribute('aria-expanded', 'false');
+                    catHeader.innerHTML = `
+                        <span class="cat-label">${group.cat}</span>
+                        <span class="arrow" aria-hidden="true">&#9654;</span>
+                    `;
+                    catHeader.addEventListener('click', () => toggleCat(catEl));
+                    catEl.appendChild(catHeader);
+
+                    const catBody = document.createElement('div');
+                    catBody.className = 'cat-body';
+
+                    const catBodyInner = document.createElement('div');
+                    catBodyInner.className = 'cat-body-inner';
+
+                    group.products.forEach((prod) => {
+                        const prodEl = document.createElement('div');
+                        prodEl.className = 'prod-item';
+
+                        const prodHeader = document.createElement('button');
+                        prodHeader.type = 'button';
+                        prodHeader.className = 'prod-header';
+                        prodHeader.setAttribute('aria-expanded', 'false');
+                        prodHeader.innerHTML = `
+                            <span class="prod-name-wrap"><span class="prod-name">${prod.name}</span></span>
+                            <span class="prod-arrow" aria-hidden="true">&#9654;</span>
+                        `;
+                        prodHeader.addEventListener('click', () => toggleProd(prodEl));
+                        prodEl.appendChild(prodHeader);
+
+                        const prodBody = document.createElement('div');
+                        prodBody.className = 'prod-body';
+
+                        const inner = document.createElement('div');
+                        inner.className = 'prod-body-inner';
+
+                        const mediaPanel = document.createElement('div');
+                        mediaPanel.className = 'prod-media-panel';
+
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'carousel-wrapper';
+
+                        const stage = document.createElement('div');
+                        stage.className = 'carousel-stage';
+                        stage.setAttribute('data-gidx', gIdx);
+
+                        const modelItem = prod.images.find(item => typeof item.model === 'string' && item.model.toLowerCase().endsWith('.glb'));
+                        const imageItems = prod.images.filter(item => !item.model);
+                        imageItems.forEach((item, i) => {
+                            const slide = document.createElement('div');
+                            slide.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+                            const img = document.createElement('img');
+                            img.src = item.src;
+                            img.alt = `${prod.name} – Ansicht ${i + 1}`;
+                            img.loading = 'lazy';
+                            img.decoding = 'async';
+                            
+                            
+                            img.addEventListener('error', () => {
+                                img.hidden = true;
+                                if (slide.querySelector('.carousel-image-error')) return;
+                                const fallback = document.createElement('div');
+                                fallback.className = 'carousel-image-error';
+                                fallback.textContent = 'BILD NICHT VERFÜGBAR';
+                                slide.appendChild(fallback);
+                            }, { once: true });
+                            slide.appendChild(img);
+                            if (typeof window.__lhuAttachImageZoom === 'function') {
+                                window.__lhuAttachImageZoom(slide, img, `Bild vergrößern: ${prod.name}, Ansicht ${i + 1}`);
+                            }
+                            stage.appendChild(slide);
+                        });
+                        wrapper.appendChild(stage);
+                        mediaPanel.appendChild(wrapper);
+
+                        
+                        const dots = document.createElement('div');
+                        dots.className = 'carousel-dots';
+                        dots.id = 'dots-' + gIdx;
+                        dots.setAttribute('role', 'group');
+                        dots.setAttribute('aria-label', `${prod.name} – Bildansichten und 3D-Modell`);
+                        const projectIndex = gIdx;
+                        imageItems.forEach((_, i) => {
+                            const dot = document.createElement('button');
+                            dot.type = 'button';
+                            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                            dot.setAttribute('aria-label', `${prod.name} – Bild ${i + 1} von ${imageItems.length}`);
+                            dot.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+                            dot.addEventListener('click', e => { e.stopPropagation(); goToSlide(projectIndex, i); });
+                            dots.appendChild(dot);
+                        });
+                        if (modelItem) {
+                            const modelDot = document.createElement('button');
+                            modelDot.type = 'button';
+                            modelDot.className = 'carousel-dot carousel-dot-3d';
+                            modelDot.setAttribute('aria-label', `${prod.name} – interaktives 3D-Modell öffnen`);
+                            modelDot.title = '3D-Modell öffnen';
+                            modelDot.addEventListener('click', e => { e.stopPropagation(); openModelLightbox(modelItem.model, prod.name); });
+                            dots.appendChild(modelDot);
+                        }
+                        mediaPanel.appendChild(dots);
+                        inner.appendChild(mediaPanel);
+
+                        if (prod.desc) {
+                            const desc = document.createElement('div');
+                            desc.className = 'prod-desc';
+                            desc.innerHTML = prod.desc[lang] || prod.desc['en'];
+                            inner.appendChild(desc);
+                        }
+
+                        prodBody.appendChild(inner);
+                        prodEl.appendChild(prodBody);
+                        catBodyInner.appendChild(prodEl);
+
+                        state[gIdx] = { idx: 0, total: imageItems.length };
+                        gIdx++;
+                    });
+
+                    catBody.appendChild(catBodyInner);
+                    catEl.appendChild(catBody);
+                    accordion.appendChild(catEl);
+                });
+
+                
+                const firstCat = accordion.querySelector('.cat-group');
+                if (firstCat) {
+                    const header = firstCat.querySelector('.cat-header');
+                    firstCat.classList.add('open');
+                    if (header) header.setAttribute('aria-expanded', 'true');
+                    const firstProd = firstCat.querySelector('.prod-item');
+                    if (firstProd) {
+                        firstProd.classList.add('open');
+                        const prodHeader = firstProd.querySelector('.prod-header');
+                        if (prodHeader) prodHeader.setAttribute('aria-expanded', 'true');
+                    }
+                }
+
+                
+                requestAnimationFrame(() => updateStageManager());
+
+                 
+                function toggleCat(el) {
+                    const isOpen = el.classList.contains('open');
+                    document.querySelectorAll('.cat-group').forEach(c => {
+                        c.classList.remove('open');
+                        const h = c.querySelector('.cat-header');
+                        if (h) h.setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        el.classList.add('open');
+                        const header = el.querySelector('.cat-header');
+                        if (header) header.setAttribute('aria-expanded', 'true');
+                    }
+                    requestAnimationFrame(() => updateStageManager());
+                }
+
+                function toggleProd(el) {
+                    const isOpen = el.classList.contains('open');
+                    el.parentElement.querySelectorAll('.prod-item').forEach(p => {
+                        p.classList.remove('open');
+                        const h = p.querySelector('.prod-header');
+                        if (h) h.setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        el.classList.add('open');
+                        const header = el.querySelector('.prod-header');
+                        if (header) header.setAttribute('aria-expanded', 'true');
+                    }
+                    requestAnimationFrame(() => updateStageManager());
+                }
+
+                function goToSlide(gi, i) {
+                    if (!state[gi]) return;
+                    state[gi].idx = i;
+                    renderSlide(gi);
+                }
+
+                function renderSlide(gi) {
+                    const s = state[gi];
+                    if (!s) return;
+                    const stage = document.querySelector(`.carousel-stage[data-gidx="${gi}"]`);
+                    if (!stage) return;
+                    stage.querySelectorAll('.carousel-slide').forEach((sl, i) => {
+                        sl.classList.toggle('active', i === s.idx);
+                    });
+                    document.querySelectorAll(`#dots-${gi} .carousel-dot:not(.carousel-dot-3d)`).forEach((d, i) => {
+                        d.classList.toggle('active', i === s.idx);
+                        d.setAttribute('aria-pressed', i === s.idx ? 'true' : 'false');
+                    });
+                    updateStageManager();
+                }
+
+                 
+                function mountModel(slide, modelSrc) {
+                    if (slide.querySelector('model-viewer')) return;
+                    ensureModelViewer();
+
+                    const autoRotate = reduceMotion ? '' : 'auto-rotate';
+                    slide.innerHTML = `
+                        <model-viewer
+                            src="${modelSrc}"
+                            camera-controls
+                            ${autoRotate}
+                            auto-rotate-delay="0"
+                            rotation-per-second="30deg"
+                            shadow-intensity="1"
+                            exposure="1"
+                            loading="eager"
+                            reveal="auto"
+                            alt="3D-Modell"
+                            style="width:100%;height:100%;background:transparent;--poster-color:transparent;display:block;">
+                        </model-viewer>
+                        <div class="model-loading" aria-hidden="true">
+                            <div class="spinner"></div>
+                            <div class="label">Loading 3D</div>
+                        </div>
+                    `;
+                    const mv = slide.querySelector('model-viewer');
+                    const loader = slide.querySelector('.model-loading');
+                    activeModelViewers.add(mv);
+
+                    const hideLoader = () => {
+                        if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+                    };
+                    
+                    
+                    const loaderFallback = window.setTimeout(hideLoader, 15000);
+                    modelLoadTimers.add(loaderFallback);
+                    mv.addEventListener('load', () => { clearTimeout(loaderFallback); hideLoader(); }, { once: true });
+                    mv.addEventListener('error', () => { clearTimeout(loaderFallback); hideLoader(); }, { once: true });
+                }
+
+                function unmountModel(slide) {
+                    const mv = slide.querySelector('model-viewer');
+                    if (!mv) return;
+                    activeModelViewers.delete(mv);
+                    try {
+                        if (mv.pause) mv.pause();
+                        mv.removeAttribute('src');
+                    } catch (e) {   }
+                    slide.innerHTML = '';
+                }
+
+                function updateStageManager() {
+                    document.querySelectorAll('.carousel-stage').forEach(stage => {
+                        const gi = +stage.dataset.gidx;
+                        const s = state[gi];
+                        const isOpen = !!(stage.closest('.cat-group.open') && stage.closest('.prod-item.open'));
+
+                        stage.querySelectorAll('.carousel-slide').forEach((sl, i) => {
+                            const modelSrc = sl.dataset.model;
+                            if (!modelSrc) return;
+
+                            const shouldBeActive = isOpen && s && s.idx === i;
+
+                            if (shouldBeActive) {
+                                mountModel(sl, modelSrc);
+                                const mv = sl.querySelector('model-viewer');
+                                if (mv) {
+                                    
+                                    if (reduceMotion) mv.removeAttribute('auto-rotate');
+                                    else mv.setAttribute('auto-rotate', '');
+                                    try { if (mv.play) mv.play(); } catch (e) {   }
+                                }
+                            } else {
+                                unmountModel(sl);
+                            }
+                        });
+                    });
+                }
+            })();
+        </script>
+
+  </main>
+  <p aria-live="polite" class="sr-only" id="a11yStatus" role="status"></p>
+</div>
+<script src="site-runtime.js" data-lhu-runtime="mainpages"></script>
+</body>
+</html>

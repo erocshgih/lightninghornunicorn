@@ -1,0 +1,2293 @@
+<!-- LHU DOWNLOADS — standalone page with its own CSS/JS and CDN loaders; not linked publicly. -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <base href="/"/>
+<script id="lhu-base-path">
+(function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+</script>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>duckloads – Lightning Horn Unicorn</title>
+  <link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml" />
+  <link href="Favicon/lhu_favicon.png" rel="icon" type="image/png" />
+  <link href="Favicon/lhu_favicon.png" rel="apple-touch-icon" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: https://www.gstatic.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/"}}
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" integrity="sha384-PlRSzpewlarQuj5alIadXwjNUX+2eNMKwr0f07ShWYLy8B6TjEbm7ZlcN/ScSbwy" crossorigin="anonymous" defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-main: #fff5d8;
+      --bg-card: rgba(255, 253, 245, 0.84);
+      --bg-card-hover: rgba(255, 255, 255, 0.96);
+      --bg-playing: rgba(255, 228, 152, 0.88);
+      --yellow: #ffde00;
+      --yellow-soft: #fff0a6;
+      --orange: #ffa502;
+      --amber-dark: #8d5911;
+      --text-main: #332f2a;
+      --text-muted: #756747;
+      --border: rgba(145, 110, 38, 0.24);
+      --font-pixel: 'Press Start 2P', monospace;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --player-height: 88px;
+    }
+
+    @keyframes duckBob {
+      from { transform: translateY(-4px) rotate(-6deg); }
+      to { transform: translateY(4px) rotate(6deg); }
+    }
+    @keyframes duckFly {
+      from { transform: translateX(0); }
+      to { transform: translateX(122vw); }
+    }
+    @keyframes marqueeSlide {
+      0%, 18% { transform: translateX(0); }
+      82%, 100% { transform: translateX(var(--marquee-shift, 0px)); }
+    }
+
+    html, body {
+      width: 100%;
+      min-width: 320px;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-pixel);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--text-main);
+      outline-offset: 2px;
+    }
+
+    /* Ambient Background Layers */
+    #duckFlock, #duck3D {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #duckFlock { overflow: hidden; opacity: 0.26; }
+    #duck3D { display: block; width: 100vw; height: 100dvh; opacity: 0.30; }
+    .duck { position: absolute; left: -10%; top: 0; }
+    .duck img { display: block; max-width: none; animation: duckBob 2.4s ease-in-out infinite alternate; }
+
+    /* Main Layout */
+    .app { position: relative; z-index: 1; width: 100%; height: 100dvh; }
+    .main {
+      width: 100%;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      padding: 0 0 calc(var(--player-height) + 28px);
+      scrollbar-width: thin;
+      scrollbar-color: var(--orange) transparent;
+    }
+    .main::-webkit-scrollbar { width: 8px; }
+    .main::-webkit-scrollbar-thumb { background: rgba(185, 140, 48, 0.45); border-radius: 99px; }
+
+    /* Top ZIP Action */
+    .download-all-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 18px auto 6px;
+      padding: 0 14px;
+    }
+    .download-all-btn {
+      max-width: min(100%, 400px);
+      padding: 13px 22px;
+      border: 2px solid var(--text-main);
+      border-radius: 8px;
+      background: var(--yellow);
+      color: var(--text-main);
+      font: 9px/1.55 var(--font-pixel);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--text-main);
+      transition: transform 0.1s, background-color 0.1s, box-shadow 0.1s;
+    }
+    .download-all-btn:hover:not(:disabled) {
+      background: var(--orange);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--text-main);
+    }
+    .download-all-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--text-main);
+    }
+    .download-all-btn:disabled { opacity: 0.7; cursor: wait; }
+
+    .zip-progress-wrapper {
+      display: none;
+      width: 100%;
+      max-width: 320px;
+      height: 10px;
+      overflow: hidden;
+      border: 2px solid var(--text-main);
+      border-radius: 4px;
+      background: #efe0b4;
+    }
+    .zip-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--orange);
+      transition: width 0.12s linear;
+    }
+
+    /* Header & Genre Filter Pills */
+    .playlist-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: clamp(14px, 2.5vw, 26px) 16px 12px;
+      background: linear-gradient(180deg, rgba(255, 241, 198, 0.82), rgba(255, 245, 216, 0.25));
+    }
+    .playlist-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      font-size: clamp(18px, 2.4vw, 30px);
+      font-weight: 400;
+      line-height: 1.3;
+    }
+    .playlist-desc {
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: clamp(8px, 0.8vw, 10px);
+      line-height: 1.6;
+    }
+
+    .genre-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: min(1120px, 100%);
+      margin: 4px auto 6px;
+      padding: 4px 14px;
+    }
+    .genre-pill {
+      padding: 7px 11px;
+      border: 1px solid #c9ab63;
+      border-radius: 999px;
+      background: rgba(255, 253, 244, 0.78);
+      color: #5b461c;
+      font: 7px/1.3 var(--font-pixel);
+      cursor: pointer;
+      transition: background 0.12s, transform 0.1s;
+    }
+    .genre-pill:hover { background: #ffe9a6; transform: translateY(-1px); }
+    .genre-pill.active {
+      background: var(--yellow);
+      border-color: var(--text-main);
+      color: var(--text-main);
+      box-shadow: 1px 1px 0 var(--text-main);
+    }
+
+    .song-legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(12px, 3vw, 28px);
+      width: min(1120px, 100%);
+      margin: 0 auto 10px;
+      padding: 8px 14px 10px;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 8px;
+      line-height: 1.5;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+    /* Song Table */
+    .song-list-container {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 0 clamp(10px, 2.5vw, 30px) 14px;
+    }
+    .song-list-header, .song-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(76px, 112px) 112px;
+      align-items: center;
+      column-gap: 12px;
+    }
+    .song-list-header {
+      padding: 8px 14px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #8f7e58;
+      font-size: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .song-list-header span:nth-child(2),
+    .song-list-header span:nth-child(3) { text-align: right; }
+
+    .section-divider-title {
+      margin: 16px 2px 6px;
+      padding: 0 8px 6px;
+      border-bottom: 1px solid var(--border);
+      color: #9a6e17;
+      font-size: 8px;
+      line-height: 1.5;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .song-item-wrapper {
+      position: relative;
+      overflow: hidden;
+      margin: 0 0 5px;
+      border: 1px solid rgba(164, 132, 62, 0.14);
+      border-radius: 8px;
+      background: var(--bg-card);
+      transition: background-color 0.14s, border-color 0.14s;
+    }
+    .song-item-wrapper:hover { background: var(--bg-card-hover); border-color: rgba(164, 132, 62, 0.32); }
+    .song-item-wrapper.playing {
+      background: var(--bg-playing);
+      border-color: #d99b26;
+      box-shadow: inset 4px 0 0 #e79d1e;
+    }
+
+    .song-row { min-width: 0; padding: 10px 14px; cursor: pointer; }
+    .song-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .song-title {
+      overflow: hidden;
+      color: var(--text-main);
+      font-size: clamp(9px, 0.85vw, 11px);
+      line-height: 1.5;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .song-item-wrapper.playing .song-title { color: #5b3d08; }
+    .song-artist {
+      overflow: hidden;
+      color: #8b7b5b;
+      font-size: 8px;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Version Dots & Action Buttons */
+    .song-version-dots { display: flex; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
+    .version-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      flex: 0 0 11px;
+      border: 1px solid #c3b07c;
+      border-radius: 3px;
+      background: #f7efdb;
+      cursor: pointer;
+    }
+    .version-dot:hover { background: #ffdf72; border-color: #9c771c; }
+    .version-dot.active { background: #e9b738; border-color: #795b12; box-shadow: 0 1px 2px rgba(80, 55, 0, 0.2); }
+
+    .song-actions { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      border: 1px solid #d2bf92;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #5f4b24;
+      font: 14px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    .action-btn:hover, .action-btn.active-tab { background: #ffe59a; border-color: #a87d24; }
+
+    .song-submenu {
+      max-height: 0;
+      overflow: hidden;
+      margin: 0 12px;
+      color: #4d3f24;
+      font: 13px/1.65 var(--font-sans);
+      transition: max-height 0.22s ease, padding 0.22s ease;
+    }
+    .song-submenu.open {
+      max-height: 440px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      border-top: 1px dashed #dcc898;
+    }
+    .submenu-content { white-space: pre-wrap; }
+
+    /* Thank-You Note Trigger & Modal */
+    .thankyou-wrap { display: flex; justify-content: center; padding: 26px 16px 40px; }
+    .thankyou-btn {
+      padding: 11px 26px;
+      border: 1px solid #d6a64c;
+      border-radius: 999px;
+      background: #fff7d9;
+      color: #654719;
+      font: 700 10px/1.2 var(--font-pixel);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(132, 91, 23, 0.15);
+      transition: transform 0.14s, background-color 0.14s;
+    }
+    .thankyou-btn:hover { background: #ffedb0; transform: translateY(-2px); }
+
+    .thankyou-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(38, 28, 12, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .thankyou-modal.open { display: flex; }
+    .thankyou-card {
+      position: relative;
+      width: min(620px, 100%);
+      max-height: min(84dvh, 760px);
+      overflow-y: auto;
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid #e6c77e;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fffdf4, #fff2cb);
+      color: #4d3a1c;
+      box-shadow: 0 18px 70px rgba(0, 0, 0, 0.24);
+      font: 400 14px/1.75 var(--font-sans);
+    }
+    .thankyou-card h2 {
+      margin: 0 42px 20px 0;
+      font: 800 21px/1.25 var(--font-sans);
+      letter-spacing: 0.04em;
+      color: #9a641b;
+    }
+    .thankyou-card p { margin: 0 0 14px; }
+    .thankyou-card .signoff { margin-top: 22px; font-weight: 700; line-height: 1.6; }
+    .thankyou-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #dfc27e;
+      border-radius: 50%;
+      background: #fff8df;
+      color: #654719;
+      font: 22px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    .thankyou-close:hover { background: #ffe7a3; }
+
+    /* Fixed Bottom Audio Player */
+    .now-playing {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: minmax(190px, 260px) minmax(0, 1fr) minmax(92px, 116px);
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      height: var(--player-height);
+      padding: 8px clamp(10px, 2vw, 24px);
+      border-top: 2px solid #e8c45b;
+      background: rgba(255, 253, 246, 0.97);
+      box-shadow: 0 -5px 22px rgba(122, 83, 12, 0.11);
+    }
+    .np-left { display: flex; align-items: center; width: 100%; min-width: 0; padding-left: 2px; }
+    .np-track-info { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
+    .np-track-name {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 1.5em;
+      overflow: hidden;
+      color: var(--text-main);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .np-title-text, .np-artist-text { display: inline-block; white-space: nowrap; }
+    .np-track-name.marquee .np-title-text,
+    .np-track-artist.marquee .np-artist-text { animation: marqueeSlide 9s ease-in-out infinite alternate; }
+    .np-track-artist {
+      max-width: 100%;
+      overflow: hidden;
+      color: #8d7c58;
+      font-size: 8px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .np-versions { display: none; align-items: center; gap: 5px; margin-top: 1px; }
+    .np-version {
+      width: 9px;
+      height: 9px;
+      border: 1px solid #bca66c;
+      border-radius: 3px;
+      background: #f4ead0;
+      cursor: pointer;
+    }
+    .np-version.active { background: #e9b738; border-color: #795b12; }
+
+    .np-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; }
+    .np-controls { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.2vw, 26px); }
+    .np-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      min-height: 28px;
+      border: 0;
+      background: transparent;
+      color: #776640;
+      font: 15px/1 var(--font-sans);
+      cursor: pointer;
+      transition: transform 0.1s, color 0.1s;
+    }
+    .np-btn:hover { color: #352b16; transform: scale(1.08); }
+    .np-btn.play {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #9b711d;
+      border-radius: 50%;
+      background: #ffdf76;
+      color: #4e3810;
+    }
+    .np-btn.shuffle-active {
+      color: #8b5a08;
+      background: #ffe29a;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px #e3b847;
+    }
+
+    .np-progress { display: flex; align-items: center; gap: 9px; width: min(100%, 650px); min-width: 0; }
+    .np-time { flex: 0 0 auto; color: #8b7b58; font: 9px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+    .np-bar {
+      position: relative;
+      flex: 1 1 auto;
+      height: 7px;
+      min-width: 0;
+      overflow: visible;
+      border-radius: 99px;
+      background: #e9dfc7;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .np-bar::before { content: ''; position: absolute; inset: -14px 0; z-index: 0; }
+    .np-fill {
+      position: relative;
+      z-index: 1;
+      width: 0%;
+      height: 100%;
+      overflow: visible;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #f6c94e, #e99c28);
+    }
+    .np-thumb {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      z-index: 8;
+      width: 28px;
+      height: 28px;
+      border: 2px solid #fff9e8;
+      border-radius: 50%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      filter: drop-shadow(0 1px 3px rgba(80, 55, 12, 0.32));
+    }
+
+    .np-right { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+    .dw-open-btn, .np-dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border: 1px solid #b38a35;
+      border-radius: 7px;
+      background: var(--yellow-soft);
+      color: #543b0d;
+      box-shadow: 0 2px 0 rgba(87, 58, 14, 0.16);
+      font: 19px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    .np-dl-btn::before { content: '↓'; font-weight: 800; }
+    .dw-open-btn:hover, .np-dl-btn:hover { background: #ffe16a; }
+
+    /* Quackolizer Intro Gate */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #4c3515;
+      background: radial-gradient(ellipse at 50% 35%, #fff8df 0%, #ffedbd 62%, #ffe0a0 100%);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .probe-dialog {
+      position: relative;
+      z-index: 2;
+      width: min(420px, calc(100vw - 32px));
+      padding: clamp(24px, 5vw, 42px);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(152, 112, 42, 0.35);
+      border-radius: 16px;
+      box-shadow: 0 18px 55px rgba(136, 91, 19, 0.14);
+      transition: opacity 0.2s ease;
+    }
+    .probe-name { color: #4d3412; font-size: clamp(14px, 2.4vw, 19px); line-height: 1.65; }
+    .probe-version { color: #987543; font-size: 9px; margin-top: 10px; }
+    .probe-question { color: #8d6324; font-size: 10px; margin: 22px 0 16px; }
+    #probe-ok {
+      min-width: 142px;
+      padding: 14px 20px;
+      border: 1px solid #a96d16;
+      border-radius: 8px;
+      background: #ffe08a;
+      color: #49320f;
+      font: 10px var(--font-pixel);
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(87, 58, 14, 0.2);
+    }
+    #probe-ok:disabled { opacity: 0.6; cursor: wait; }
+    #probe-ok:hover:not(:disabled) { background: #ffc04a; }
+    #probe-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #intro.probe-running #probe-stage { opacity: 1; }
+    #intro.probe-running .probe-dialog { opacity: 0; pointer-events: none; }
+    #intro-duck-canvas { display: block; width: 100%; height: 100%; outline: none; }
+    .probe-status {
+      position: absolute;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #97651d;
+      font-size: 8px;
+      letter-spacing: 1px;
+      opacity: 0;
+    }
+    #intro.probe-running .probe-status { opacity: 1; }
+
+    /* DUCKWAVE Visualizer Modal */
+    .dw-modal {
+      position: fixed;
+      inset: 0 0 var(--player-height) 0;
+      z-index: 6000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(5px, 1vw, 12px);
+      background: rgba(255, 235, 185, 0.82);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      overscroll-behavior: contain;
+    }
+    .dw-modal.dw-open { display: flex; }
+    .dw-card {
+      display: flex;
+      flex-direction: column;
+      width: min(1320px, 100%);
+      height: 100%;
+      overflow: hidden;
+      padding: clamp(8px, 1.2vw, 16px);
+      border: 1px solid #e8c66c;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fff8df 0%, #ffefc2 54%, #ffe0a2 100%);
+      color: #493716;
+      box-shadow: 0 16px 55px rgba(128, 86, 17, 0.22);
+    }
+    .dw-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 7px; }
+    .dw-title { color: #4b3716; font: 850 clamp(20px, 3vw, 30px)/1.2 var(--font-sans); letter-spacing: 0.16em; }
+    .dw-title span { color: #d98519; }
+    .dw-close {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border: 1px solid #d6ad50;
+      border-radius: 9px;
+      background: #fff0c4;
+      color: #5b4218;
+      font: 24px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    .dw-close:hover { background: #ffe29a; }
+
+    .dw-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid #e4bd68;
+      border-radius: 12px;
+      background: radial-gradient(ellipse at 50% 12%, #fff9e8 0%, #ffe9b0 60%, #f8cb79 100%);
+    }
+    #dw-view { display: block; width: 100%; height: 100%; touch-action: none; }
+    .dw-band-legend {
+      position: absolute;
+      left: 14px;
+      bottom: 11px;
+      z-index: 2;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 6px 9px;
+      border: 1px solid rgba(160, 115, 31, 0.22);
+      border-radius: 7px;
+      background: rgba(255, 250, 231, 0.88);
+      color: #5b4218;
+      font: 700 8px/1 var(--font-sans);
+      letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+    .dw-band-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dw-band-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dw-band-legend .low i { background: #ffdf24; }
+    .dw-band-legend .mid i { background: #ff941f; }
+    .dw-band-legend .high i { background: #ef4d2c; }
+
+    .dw-mini-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(92px, 0.48fr);
+      gap: 7px;
+      height: clamp(62px, 11vh, 104px);
+      margin-top: 7px;
+    }
+    .dw-mini-box {
+      position: relative;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid #e1c174;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #fff9e8, #ffe9ba);
+    }
+    .dw-mini-label {
+      position: absolute;
+      top: 7px;
+      left: 9px;
+      z-index: 1;
+      color: #87601c;
+      font: 700 8px/1 var(--font-sans);
+      letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+    .dw-mini-box canvas { display: block; width: 100%; height: 100%; }
+    .dw-lufs-box { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+    .dw-lufs-value { color: var(--amber-dark); font: 800 clamp(16px, 2.2vw, 23px)/1 var(--font-mono); }
+    .dw-correlation { color: #85662f; font: 9px/1 var(--font-mono); }
+
+    .dw-controls {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .dw-control {
+      min-width: 0;
+      padding: 6px 8px;
+      border: 1px solid #e0c47f;
+      border-radius: 9px;
+      background: rgba(255, 249, 230, 0.88);
+    }
+    .dw-control label {
+      display: block;
+      margin-bottom: 3px;
+      color: #74551e;
+      font: 700 8px/1.35 var(--font-sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .dw-control label span { color: #d08016; }
+    .dw-control input[type=range] { width: 100%; height: 16px; margin: 0; accent-color: #e99b26; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      :root { --player-height: 118px; }
+      .song-list-container { padding: 0 12px 14px; }
+      .song-list-header, .song-row { grid-template-columns: minmax(0, 1fr) 92px 100px; column-gap: 7px; }
+      .song-list-header { padding: 7px 8px; font-size: 10px; }
+      .song-row { padding: 9px 8px; }
+      .now-playing {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 5px 10px;
+        padding: 7px 10px max(7px, env(safe-area-inset-bottom));
+      }
+      .np-left { grid-column: 1; grid-row: 1; }
+      .np-right { grid-column: 2; grid-row: 1; }
+      .np-center { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+      .np-controls { justify-content: flex-start; gap: 12px; }
+      .np-progress { width: 100%; max-width: none; }
+      .dw-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      :root { --player-height: 116px; }
+      .download-all-container { margin: 10px auto 4px; }
+      .download-all-btn { width: 100%; padding: 11px 12px; font-size: 10px; }
+      .playlist-header { padding: 12px 10px 8px; }
+      .playlist-title { font-size: 19px; }
+      .song-legend-bar { justify-content: space-around; gap: 8px; margin-bottom: 5px; padding: 6px; font-size: 10px; }
+      .song-list-header { display: none; }
+      .song-row { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding: 8px 7px; }
+      .song-title { font-size: 11px; }
+      .song-artist { font-size: 9px; }
+      .song-version-dots { grid-column: 1; grid-row: 2; justify-content: flex-start; gap: 4px; margin-top: 2px; }
+      .version-dot { width: 9px; height: 9px; flex-basis: 9px; }
+      .song-actions { grid-column: 2; grid-row: 1 / span 2; gap: 4px; }
+      .action-btn { width: 29px; height: 29px; flex-basis: 29px; font-size: 13px; }
+      .np-track-name { max-width: 55vw; font-size: 10px; }
+      .np-track-artist { max-width: 55vw; font-size: 8px; }
+      .dw-open-btn, .np-dl-btn { width: 34px; height: 34px; flex-basis: 34px; font-size: 17px; }
+      .np-controls { gap: 8px; }
+      .np-btn { min-width: 25px; min-height: 28px; font-size: 13px; }
+      .np-btn.play { width: 30px; height: 30px; }
+      .dw-modal { padding: 5px; }
+      .dw-card { padding: 7px; }
+      .dw-mini-panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) 76px; gap: 5px; height: 70px; }
+      .dw-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <main class="main" id="main-content"></main>
+
+  <div class="now-playing">
+    <div class="np-left">
+      <div class="np-track-info">
+        <div class="np-track-name" id="np-title"><span class="np-title-text">No track selected</span></div>
+        <div class="np-track-artist" id="np-artist"><span class="np-artist-text">Lightning Horn Unicorn</span></div>
+        <div class="np-versions" id="np-versions"></div>
+      </div>
+    </div>
+    <div class="np-center">
+      <div class="np-controls">
+        <button class="np-btn" id="np-shuffle" type="button" title="Shuffle aus" aria-label="Shuffle" aria-pressed="false">🔀</button>
+        <button class="np-btn" id="np-prev" type="button" title="Vorheriger Song" aria-label="Vorheriger Song">⏮</button>
+        <button class="np-btn play" id="np-play" type="button" title="Play/Pause" aria-label="Play">▶</button>
+        <button class="np-btn" id="np-next" type="button" title="Nächster Song" aria-label="Nächster Song">⏭</button>
+      </div>
+      <div class="np-progress">
+        <span class="np-time" id="np-current">0:00</span>
+        <div class="np-bar" id="np-bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="np-fill" id="np-fill">
+            <img width="120" height="120" class="np-thumb" id="np-thumb" src="pixelart/duck.png" alt="">
+          </div>
+        </div>
+        <span class="np-time" id="np-total">0:00</span>
+      </div>
+    </div>
+    <div class="np-right">
+      <button class="dw-open-btn" id="np-duckwave" type="button" title="DUCKWAVE Visualizer öffnen" aria-label="DUCKWAVE Visualizer öffnen">〰</button>
+      <button class="np-dl-btn" id="np-dl" type="button" title="Download aktuellen Song" aria-label="Download aktuellen Song"></button>
+    </div>
+  </div>
+</div>
+
+<div class="dw-modal" id="dw-modal" aria-hidden="true">
+  <section class="dw-card" role="dialog" aria-modal="true" aria-labelledby="dw-heading">
+    <header class="dw-header">
+      <h2 class="dw-title" id="dw-heading">DUCK<span>WAVE</span></h2>
+      <button class="dw-close" id="dw-close" type="button" aria-label="Visualizer schließen">×</button>
+    </header>
+    <section class="dw-stage">
+      <canvas id="dw-view" aria-label="Interactive duck audio visualizer. Drag to rotate the view."></canvas>
+      <div class="dw-band-legend" aria-hidden="true">
+        <span class="low"><i></i>LOW</span><span class="mid"><i></i>MID</span><span class="high"><i></i>HIGH</span>
+      </div>
+    </section>
+    <section class="dw-mini-panel" aria-label="Live audio scopes">
+      <div class="dw-mini-box"><span class="dw-mini-label">WAVE</span><canvas id="dw-wave"></canvas></div>
+      <div class="dw-mini-box"><span class="dw-mini-label">STEREO</span><canvas id="dw-stereo"></canvas></div>
+      <div class="dw-mini-box dw-lufs-box" title="Momentary K-weighted loudness, approximately 400 ms">
+        <span class="dw-mini-label">M LUFS</span><strong class="dw-lufs-value" id="dw-lufs">−∞</strong>
+        <span class="dw-correlation" id="dw-corr">CORR · —</span>
+      </div>
+    </section>
+    <section class="dw-controls">
+      <div class="dw-control"><label>Duck columns <span id="dw-colsVal">20</span></label><input id="dw-cols" type="range" min="8" max="20" step="2" value="20"></div>
+      <div class="dw-control"><label>History rows <span id="dw-rowsVal">16</span></label><input id="dw-rows" type="range" min="4" max="20" step="2" value="16"></div>
+      <div class="dw-control"><label>Gain <span id="dw-gainVal">115%</span></label><input id="dw-gain" type="range" min="0" max="250" step="1" value="115"></div>
+      <div class="dw-control"><label>Smoothing <span id="dw-smoothVal">72%</span></label><input id="dw-smooth" type="range" min="0" max="95" step="1" value="72"></div>
+      <div class="dw-control"><label>Duck size <span id="dw-sizeVal">0.85×</span></label><input id="dw-duckSize" type="range" min=".45" max="1.25" step=".05" value=".85"></div>
+    </section>
+  </section>
+</div>
+
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="probe-title">
+  <div class="probe-dialog" id="probe-dialog">
+    <div class="probe-name" id="probe-title">Quackolizer Probe Device</div>
+    <div class="probe-version">Ver 1.0</div>
+    <div class="probe-question">OK?</div>
+    <button id="probe-ok" type="button" disabled>LOADING MODEL...</button>
+  </div>
+  <div id="probe-stage" aria-hidden="true">
+    <canvas id="intro-duck-canvas"></canvas>
+  </div>
+  <div class="probe-status" id="probe-status">QUACKOLIZER PROBE / INITIALIZING...</div>
+</div>
+
+<div id="duckFlock"></div>
+<canvas id="duck3D"></canvas>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+function createConfiguredGLTFLoader() {
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+  dracoLoader.setDecoderConfig({ type: 'js' });
+  const gltfLoader = new GLTFLoader();
+  gltfLoader.setDRACOLoader(dracoLoader);
+  return { gltfLoader, dracoLoader };
+}
+
+function playQuackSound() {
+  try {
+    const quack = new Audio('soundfx/quack01.mp3');
+    quack.volume = 0.75;
+    quack.play().catch(() => {});
+  } catch (_) {}
+}
+
+const genres = [
+  {
+    id: '80ies', name: '80ies', icon: '🎸',
+    songs: [
+      { title: 'A Force You', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_A_FORCE_YOU.mp3' },
+      { title: 'City Of Fathers', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_CITY_OF_FATHERS.mp3' },
+      { title: 'Dreaming', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_DREAMING.mp3' },
+      { title: 'Laserette', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_LASERETTE.mp3',
+        versions: [
+          { label: 'Original', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_LASERETTE.mp3' },
+          { label: 'Carribean Pet Office', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_LASERETTE_CARRIBEAN_PET_OFFICE_VERSION.mp3' },
+          { label: 'Wolfcure', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_LASERETTE_WOLFCURE_VERSION.mp3' }
+        ]
+      },
+      { title: 'Oscillators Of 1985', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_OSCILLATORS_OF_1985.mp3',
+        versions: [
+          { label: 'Original', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_OSCILLATORS_OF_1985.mp3' },
+          { label: 'Alt Version', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_OSCILLATORS_OF_1985_ALTERNATE_VERSION.mp3' }
+        ]
+      },
+      { title: 'Tonagag', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_TONAGAG.mp3',
+        versions: [
+          { label: 'Original', file: 'downloads/80IES/LIGHTNING_HORN_UNICORN_TONAGAG.mp3' },
+          { label: 'Datas Grid', file: 'downloads/80IES/TON_A_GAG_ALTERNATE_VERSION_DATAS_GRID.mp3' },
+          { label: 'Battleship', file: 'downloads/80IES/TON_A_GAG_ALTERNATE_VERSION_BATTLESHIP.mp3' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'bsides', name: 'B-Sides Acoustic Etc', icon: '🎤',
+    songs: [
+      { title: 'Duck Pants', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_DUCK_PANTS.mp3' },
+      { title: 'Elk Emil', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_ELK_EMIL.mp3',
+        lore: "ELK EMIL\n\nSong & Guitar Chords written by Vedran Lukic\n\nIntro\n\"G  C  D  G  C  C\"\n\"G  C  D  G  C  C\"\n\nVerse 1\n[G] Through the malls he [C] emerges, [Em] stomping [D] the floor\n[G] Last guardian of [C] forests, [G] his hooves move like [D] a thunderchoir\n[G] Through the malls he [C] emerges, [Em] stomping [D] the floor\n[Em] And he is marching [C] on, and the city [G] is freed by [D] night\n\nChorus\n[G] Elk Emil, in his neon-red cape!\n[C] Racing on [D] asphalt, no wall can [G] escape!\n[D] He opens the gates of civilization’s land,\n[Em] Claims back the forest by thunder’s [D] command. [G]\n\nVerse 2\n[C] Thirsty, all shout, “Where is the Wi-Fi?!”\n[Em] But Emil pulls the cable: “Now it’s time for pine!”\n[C] He stomps the ground, the chamber shakes,\n[D] And chandeliers dance as the old law breaks.\n\nThe New Constitution\n[C] Paragraph One: Free moss for all kids.\n[Em] Paragraph Two: Give the stag his Tinder hits.\n[C] Paragraph Three: A highway for [D] badgers at night.\n[C] Paragraph Four: No selfies with wildlife.\n[Em] The chancellor sweats, the Beamer flickers,\n[C] Emil shows charts: “Viking chicken cluckers!”\n\nThe Final Lesson\n[C] [Em] [D] Graphs explode, bar charts ignite,\n(Silence)\nHe teaches photosynthesis till lobbyists\n[G] say bye.\n\nFinale: Without Guitar\nHe raises his hooves, now levitates,\nA nation of antlers, now wide awake.\nOne hoof marks the trail, with rhetoric precise.\nDa dam dom bump\nDa dam dom bump"
+      },
+      { title: 'Goat', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_GOAT_ALTERNATE_BURNING_HORNS_DISCO_VERSION.mp3',
+        versions: [
+          { label: 'Burning Horns', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_GOAT_ALTERNATE_BURNING_HORNS_DISCO_VERSION.mp3' },
+          { label: 'Pirate', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_GOAT_ALTERNATE_PIRATE_VERSION.mp3' }
+        ]
+      },
+      { title: 'How Do You Milk An Invisible Cow', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_HOW_DO_YOU_MILK_AN_INVISIBLE_COW.mp3' },
+      { title: 'My Mk-Ultra Country Music...', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_MY_MK-ULTRA_COUNTRY_MUSIC_TURNED_A_KILLER_AI_INTO_A_HORSE-PROTECTING_QUEEN.mp3' },
+      { title: 'What Does A Musician Look Like', file: 'downloads/BSIDES_ACOUSTIC_ETC/LIGHTNING_HORN_UNICORN_WHAT_DOES_A_MUSICIAN_LOOK_LIKE.mp3' }
+    ]
+  },
+  {
+    id: 'calm', name: 'Calm Chillout Lofi', icon: '🌊',
+    songs: [
+      { title: '1.17', file: 'downloads/CALM_CHILLOUT_LOFI_GAMELIKEOST/LIGHTNING_HORN_UNICORN_1_17.mp3' },
+      { title: 'Another Ps1 Dream I Had', file: 'downloads/CALM_CHILLOUT_LOFI_GAMELIKEOST/LIGHTNING_HORN_UNICORN_ANOTHER_PS1_DREAM_I_HAD.mp3' },
+      { title: 'Loading Screens', file: 'downloads/CALM_CHILLOUT_LOFI_GAMELIKEOST/LIGHTNING_HORN_UNICORN_LOADING_SCREENS.mp3' },
+      { title: 'The Chosen Ones', file: 'downloads/CALM_CHILLOUT_LOFI_GAMELIKEOST/LIGHTNING_HORN_UNICORN_THE_CHOSEN_ONES.mp3' }
+    ]
+  },
+  {
+    id: 'electro', name: 'Electro Neurofunk Edm', icon: '⚡',
+    songs: [
+      { title: 'Extraterrestrial Mega Tarsier', file: 'downloads/ELECTRO_NEUROFUNK_DRUMNBASS_JUNGLE_EDM/LIGHTNING_HORN_UNICORN_EXTRATERRESTRIAL_MEGA_TARSIER.mp3' },
+      { title: 'Rise', file: 'downloads/ELECTRO_NEUROFUNK_DRUMNBASS_JUNGLE_EDM/LIGHTNING_HORN_UNICORN_RISE.mp3' },
+      { title: 'Unison Unicorns', file: 'downloads/ELECTRO_NEUROFUNK_DRUMNBASS_JUNGLE_EDM/LIGHTNING_HORN_UNICORN_UNISON_UNICORNS.mp3' },
+      { title: 'Velvet Anabolica Twerk', file: 'downloads/ELECTRO_NEUROFUNK_DRUMNBASS_JUNGLE_EDM/LIGHTNING_HORN_UNICORN_VELVET_ANABOLICA_TWERK.mp3' }
+    ]
+  },
+  {
+    id: 'indie', name: 'Indie Operarock Artpop', icon: '🎭',
+    songs: [
+      { title: 'Cloud How Do You Lift That...', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_CLOUD_HOW_DO_YOU_LIFT_THAT_MIGHTY_SWORD.mp3' },
+      { title: 'Everybody Has Ptsd...', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_EVERYBODY_HAS_PTSD_AND_AUTISM_IS_NOT_A_SUPERPOWER.mp3' },
+      { title: 'Harambe Has A Melon Cannon', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_HARAMBE_HAS_A_MELON_CANNON.mp3' },
+      { title: 'Kate Plush And Her Meow Piano', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_KATE_PLUSH_AND_HER_MEOW_PIANO.mp3',
+        versions: [
+          { label: 'Original', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_KATE_PLUSH_AND_HER_MEOW_PIANO.mp3' },
+          { label: 'Echoes', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_KATE_PLUSH_AND_HER_MEOW_PIANO_ALTERNATE_PSYCHEDELIA_ECHOES_VERSION.mp3' },
+          { label: 'Red Key', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_KATE_PLUSH_AND_HER_MEOW_PIANO_ALTERNATE_VERSION_RED_KEY_PIANO_VERSION.mp3' },
+          { label: 'Space', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_KATE_PLUSH_AND_HER_MEOW_PIANO_ALTERNATE_VERSION_SPACE_PIANO.mp3' }
+        ]
+      },
+      { title: 'Sassy Ghoul', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_SASSY_GHOUL.mp3',
+        versions: [
+          { label: 'Original', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_SASSY_GHOUL.mp3' },
+          { label: 'Breathy', file: 'downloads/INDIE_OPERAROCK_ARTPOP/LIGHTNING_HORN_UNICORN_SASSY_GHOUL_BREATHY_VOICE.mp3' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'rock', name: 'Rock Powermetal Punk', icon: '🔥',
+    songs: [
+      { title: 'I Split Mountains', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_I_SPLIT_MOUNTAINS.mp3' },
+      { title: 'Kittens', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_KITTENS.mp3' },
+      { title: 'Knight Handhart', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_KNIGHT_HANDHART.mp3' },
+      { title: 'Oh Giant Moth', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_OH_GIANT_MOTH_ALTERNATE_VERSION___CRIMSON_DISGUISE.mp3',
+        versions: [
+          { label: 'Crimson', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_OH_GIANT_MOTH_ALTERNATE_VERSION___CRIMSON_DISGUISE.mp3' },
+          { label: 'Voltage', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_OH_GIANT_MOTH_ALTERNATE_VERSION___VOLTAGE_QUEEN.mp3' },
+          { label: 'Riot', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_OH_GIANT_MOTH_TEENAGE_RIOT_VS_THE_DNA_STRINGS_LAW.mp3' }
+        ]
+      },
+      { title: 'The Legend Of Furarri', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_THE_LEGEND_OF_FURARRI.mp3' },
+      { title: 'Universal Lazer Goat', file: 'downloads/ROCK_METAL_POWERMETAL_METALCORE_PUNK/LIGHTNING_HORN_UNICORN_UNIVERSAL_LAZER_GOAT.mp3' }
+    ]
+  }
+];
+
+/* ---------------------------------------------------------
+   1. QUACKOLIZER PROBE GATE (Disposes WebGL after completion)
+   --------------------------------------------------------- */
+let probeSpinPivot = null, probeSwingPivot = null;
+let probeRenderer = null, probeScene = null, probeCamera = null, probeDraco = null;
+let probeFitRadius = 0, introDismissed = false;
+
+function initIntroDuck() {
+  const canvas = document.getElementById('intro-duck-canvas');
+  const button = document.getElementById('probe-ok');
+  const status = document.getElementById('probe-status');
+  if (!canvas || !button) return;
+
+  try {
+    probeRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    probeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    probeScene = new THREE.Scene();
+    probeCamera = new THREE.PerspectiveCamera(35, 1, 0.01, 1000);
+    probeCamera.position.set(0, 0, 5);
+
+    probeScene.add(new THREE.AmbientLight(0xfff2d8, 1.45));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+    keyLight.position.set(3, 4, 5);
+    probeScene.add(keyLight);
+    const rimLight = new THREE.PointLight(0xffbd55, 1.05, 30);
+    rimLight.position.set(-4, 1, -3);
+    probeScene.add(rimLight);
+
+    const { gltfLoader, dracoLoader } = createConfiguredGLTFLoader();
+    probeDraco = dracoLoader;
+    const candidates = ['/downloads/duckstrapon.glb', '/downloads/rubberduck.glb', '/duckstrapon.glb'];
+    let idx = 0;
+
+    const tryNext = () => {
+      if (idx >= candidates.length) {
+        if (status) status.textContent = 'PROBE MODEL UNAVAILABLE / CONTINUE';
+        button.disabled = false;
+        button.textContent = 'OK';
+        return;
+      }
+      const path = candidates[idx++];
+      gltfLoader.load(path, gltf => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        model.position.sub(center);
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        model.scale.multiplyScalar((2.35 / maxDim) / 3);
+
+        probeSpinPivot = new THREE.Group();
+        probeSwingPivot = new THREE.Group();
+        probeSwingPivot.add(model);
+        probeSpinPivot.add(probeSwingPivot);
+        probeScene.add(probeSpinPivot);
+
+        const sphere = new THREE.Box3().setFromObject(probeSpinPivot).getBoundingSphere(new THREE.Sphere());
+        probeFitRadius = Math.max(0.001, sphere.radius);
+        resizeProbeRenderer();
+        button.disabled = false;
+        button.textContent = 'OK';
+        if (status) status.textContent = 'PROBE DEVICE READY';
+      }, undefined, tryNext);
+    };
+    tryNext();
+  } catch (_) {
+    if (status) status.textContent = 'WEBGL UNAVAILABLE / CONTINUE';
+    button.disabled = false;
+    button.textContent = 'OK';
+  }
+}
+
+function renderProbeFrame() {
+  if (probeRenderer && probeScene && probeCamera) probeRenderer.render(probeScene, probeCamera);
+}
+
+function resizeProbeRenderer() {
+  if (!probeRenderer || !probeCamera || introDismissed) return;
+  const canvas = document.getElementById('intro-duck-canvas');
+  const rect = canvas ? canvas.getBoundingClientRect() : null;
+  const w = Math.max(1, Math.floor(rect?.width || window.innerWidth));
+  const h = Math.max(1, Math.floor(rect?.height || window.innerHeight));
+  probeRenderer.setSize(w, h, false);
+  probeCamera.aspect = w / h;
+
+  if (probeFitRadius > 0) {
+    const vHalf = THREE.MathUtils.degToRad(probeCamera.fov * 0.5);
+    const hHalf = Math.atan(Math.tan(vHalf) * probeCamera.aspect);
+    const dist = (probeFitRadius / Math.sin(Math.min(vHalf, hHalf))) * 1.24;
+    probeCamera.position.set(0, 0, dist);
+    probeCamera.near = Math.max(0.001, dist - probeFitRadius * 1.6);
+    probeCamera.far = Math.max(100, dist + probeFitRadius * 4);
+  }
+  probeCamera.updateProjectionMatrix();
+  renderProbeFrame();
+}
+
+function cleanupProbe() {
+  introDismissed = true;
+  window.removeEventListener('resize', resizeProbeRenderer);
+  if (probeDraco) { probeDraco.dispose(); probeDraco = null; }
+  if (probeRenderer) { probeRenderer.dispose(); probeRenderer = null; }
+  probeScene = null; probeCamera = null; probeSpinPivot = null; probeSwingPivot = null;
+}
+
+function startProbeIntro() {
+  const intro = document.getElementById('intro');
+  const button = document.getElementById('probe-ok');
+  if (!intro || !button || button.dataset.started === '1') return;
+  button.dataset.started = '1';
+  button.disabled = true;
+  intro.classList.add('probe-running');
+  playQuackSound();
+
+  const start = performance.now();
+  const duration = 2600;
+  function step(now) {
+    const elapsed = Math.min(now - start, duration);
+    if (probeSpinPivot) {
+      const p = elapsed / duration;
+      probeSpinPivot.rotation.y = p * Math.PI * 2;
+      if (probeSwingPivot) probeSwingPivot.rotation.x = Math.sin(p * Math.PI * 8) * THREE.MathUtils.degToRad(34);
+      renderProbeFrame();
+    }
+    if (elapsed < duration) {
+      requestAnimationFrame(step);
+    } else {
+      intro.classList.add('hidden');
+      setTimeout(() => { cleanupProbe(); intro.remove(); }, 600);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+window.addEventListener('resize', resizeProbeRenderer, { passive: true });
+initIntroDuck();
+document.getElementById('probe-ok').addEventListener('click', startProbeIntro);
+
+/* ---------------------------------------------------------
+   2. LIBRARY, PERSISTENT STREAMING PLAYER & ZIP BUNDLER
+   --------------------------------------------------------- */
+const mainEl = document.getElementById('main-content');
+const playerAudio = new Audio();
+let currentGenre = 'all';
+let songList = [];
+let currentSongIdx = -1;
+let shuffleEnabled = false;
+let shuffleBag = [];
+
+function bindDuckWaveAudio(audioEl) {
+  window.__duckWaveActiveAudio = audioEl || null;
+  if (window.DuckWaveVisualizer?.setAudioElement) {
+    window.DuckWaveVisualizer.setAudioElement(audioEl || null);
+  }
+}
+
+function safeDownloadName(title) {
+  return String(title || 'lightning-horn-unicorn').replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, ' ').trim() + '.mp3';
+}
+
+function getAllSongs() {
+  const all = [];
+  genres.forEach(g => g.songs.forEach(s => {
+    all.push({ genre: g.id, genreName: g.name, genreIcon: g.icon, title: s.title, file: s.file, versions: s.versions || null, lore: s.lore || null });
+  }));
+  return all;
+}
+
+function getAllFilesIncludingVersions() {
+  const files = [], seen = Object.create(null);
+  const add = (title, file) => { if (file && !seen[file]) { seen[file] = true; files.push({ title, file }); } };
+  genres.forEach(g => g.songs.forEach(song => {
+    add(song.title, song.file);
+    (song.versions || []).forEach(v => add(`${song.title} (${v.label})`, v.file));
+  }));
+  return files;
+}
+
+function applyMarquee(container, textEl) {
+  if (!container || !textEl) return;
+  container.classList.remove('marquee');
+  container.style.removeProperty('--marquee-shift');
+  requestAnimationFrame(() => {
+    const overflow = Math.ceil(textEl.scrollWidth - container.clientWidth);
+    if (overflow > 4) {
+      container.style.setProperty('--marquee-shift', `-${overflow}px`);
+      container.classList.add('marquee');
+    }
+  });
+}
+
+function renderPlaylist(genreId) {
+  if (genreId !== currentGenre && currentSongIdx !== -1) {
+    playerAudio.pause();
+    playerAudio.removeAttribute('src');
+    playerAudio.load();
+    bindDuckWaveAudio(null);
+    currentSongIdx = -1;
+    updatePlayBtn(false);
+    setNowPlayingTitle('No track selected');
+    setNowPlayingArtist('Lightning Horn Unicorn');
+    npCurrent.textContent = '0:00';
+    npTotal.textContent = '0:00';
+    npFill.style.width = '0%';
+    npBar.setAttribute('aria-valuenow', '0');
+    npVersions.style.display = 'none';
+  }
+  currentGenre = genreId;
+
+  let songs, title, icon, desc;
+  if (genreId === 'all') {
+    songs = getAllSongs();
+    title = 'ALL SONGS';
+    icon = '⚡';
+    desc = 'Lightning Horn Unicorn';
+  } else {
+    const g = genres.find(x => x.id === genreId) || genres[0];
+    songs = g.songs.map(s => ({ genre: g.id, genreName: g.name, genreIcon: g.icon, title: s.title, file: s.file, versions: s.versions || null, lore: s.lore || null }));
+    title = g.name.toUpperCase();
+    icon = g.icon;
+    desc = `${g.name} – Lightning Horn Unicorn`;
+  }
+
+  const chordSongs = songs.filter(s => s.lore);
+  const normalSongs = songs.filter(s => !s.lore);
+  const orderedSongs = chordSongs.concat(normalSongs);
+
+  const pillsHtml = [`<button class="genre-pill${genreId === 'all' ? ' active' : ''}" type="button" data-genre="all">⚡ All (${getAllSongs().length})</button>`]
+    .concat(genres.map(g => `<button class="genre-pill${genreId === g.id ? ' active' : ''}" type="button" data-genre="${g.id}">${g.icon} ${g.name}</button>`))
+    .join('');
+
+  let globalIndex = 0;
+  function renderGroup(groupSongs, groupTitle) {
+    if (!groupSongs.length) return '';
+    let out = groupTitle ? `<div class="section-divider-title">${groupTitle}</div>` : '';
+    groupSongs.forEach(song => {
+      const i = globalIndex++;
+      const hasVersions = song.versions && song.versions.length > 1;
+      const dots = hasVersions
+        ? song.versions.map((v, vi) => `<span class="version-dot${vi === 0 ? ' active' : ''}" data-song="${i}" data-ver="${vi}" title="${v.label}"></span>`).join('')
+        : '';
+      out += `
+        <div class="song-item-wrapper${currentSongIdx === i ? ' playing' : ''}" data-idx="${i}">
+          <div class="song-row" role="button" tabindex="0" aria-label="Play ${song.title}">
+            <div class="song-info">
+              <div class="song-title">${song.title}</div>
+              <div class="song-artist">${song.genreName}</div>
+            </div>
+            <div class="song-version-dots">${dots}</div>
+            <div class="song-actions">
+              <button class="action-btn dl-btn" type="button" data-song="${i}" title="Download Song" aria-label="Download ${song.title}">💾</button>
+              <button class="action-btn lore-btn" type="button" data-type="lore" title="Meaning" aria-label="Meaning">📖</button>
+              ${song.lore ? '<button class="action-btn chords-btn" type="button" data-type="chords" title="Chordsheets" aria-label="Chordsheets">🎸</button>' : ''}
+            </div>
+          </div>
+          <div class="song-submenu" id="submenu-${i}"><div class="submenu-content">COMING SOON</div></div>
+        </div>`;
+    });
+    return out;
+  }
+
+  mainEl.innerHTML = `
+    <div class="download-all-container">
+      <button class="download-all-btn" id="downloadAllBtn" type="button">📥 DOWNLOAD ALL SONGS (ZIP)</button>
+      <div class="zip-progress-wrapper" id="zipProgressWrapper"><div class="zip-progress-fill" id="zipProgressFill"></div></div>
+    </div>
+    <div class="playlist-header">
+      <h1 class="playlist-title"><span>${icon}</span>${title}</h1>
+      <div class="playlist-desc">${desc}</div>
+    </div>
+    <nav class="genre-bar" aria-label="Genre filter">${pillsHtml}</nav>
+    <div class="song-legend-bar">
+      <div class="legend-item"><span>💾 Download</span></div>
+      <div class="legend-item"><span>📖 Meaning</span></div>
+      <div class="legend-item"><span>🎸 Chords</span></div>
+    </div>
+    <div class="song-list-container">
+      <div class="song-list-header"><span>Title</span><span>Versions</span><span>Actions</span></div>
+      ${renderGroup(chordSongs, 'Songs mit Chordsheets')}
+      ${renderGroup(normalSongs, chordSongs.length ? 'Songs' : '')}
+    </div>
+    <div class="thankyou-wrap"><button class="thankyou-btn" id="thankyou-open" type="button">Thank you</button></div>
+    <div class="thankyou-modal" id="thankyou-modal" aria-hidden="true">
+      <article class="thankyou-card" role="dialog" aria-modal="true" aria-labelledby="thankyou-title">
+        <button class="thankyou-close" id="thankyou-close" type="button" aria-label="Close">×</button>
+        <h2 id="thankyou-title">Thank you for listening</h2>
+        <p>Thanks for supporting an independent artist from Vienna, Austria.</p>
+        <p>I've been creating music since 2008, driven by curiosity, storytelling, and a love for exploring different musical worlds. Whether it's an 80s synth anthem, an electronic journey, a heavy metal track, or a quiet acoustic piece, every song begins with an idea that I genuinely care about.</p>
+        <p>Creating music the traditional way has always been my dream: with a band, a guitar, honest songwriting, and people sharing the same passion in the same room. I still love that kind of music more than anything. Over the years, however, I found it incredibly difficult to build a reliable band, find musicians who could commit long-term, or work with people who shared the same creative vision. Rather than leaving hundreds of ideas unfinished, I decided to embrace modern technology as another creative instrument.</p>
+        <p>Some of the songs on this website were created with the help of AI tools as part of that process. For me, AI doesn't replace creativity.</p>
+        <p>It doesn't replace emotion, imagination, or the countless nights spent searching for exactly the right melody, atmosphere, arrangement, or sound. Just like a guitar, a synthesizer, or a recording studio, it's simply another tool that helps me bring ideas to life.</p>
+        <p><strong>Stay kind. Stay curious. Stay inspired.</strong></p>
+        <p class="signoff">Lightning Horn Unicorn<br>Vedran Lukic &amp; Aether Veylan</p>
+      </article>
+    </div>`;
+
+  songList = orderedSongs;
+  shuffleBag = [];
+  bindPlaylistEvents();
+  mainEl.scrollTop = 0;
+}
+
+function toggleRowPlayback(idx) {
+  if (currentSongIdx === idx && playerAudio.src) {
+    if (!playerAudio.paused) {
+      playerAudio.pause();
+    } else {
+      bindDuckWaveAudio(playerAudio);
+      playerAudio.play().catch(err => {
+        updatePlayBtn(false);
+        if (err?.name !== 'AbortError') console.warn('Wiedergabe konnte nicht fortgesetzt werden:', err);
+      });
+    }
+  } else {
+    playSong(idx, { autoplay: true });
+  }
+}
+
+function bindPlaylistEvents() {
+  document.querySelectorAll('.genre-pill').forEach(pill => {
+    pill.addEventListener('click', () => renderPlaylist(pill.dataset.genre));
+  });
+
+  document.querySelectorAll('.song-row').forEach(row => {
+    const idx = Number(row.closest('.song-item-wrapper').dataset.idx);
+    row.addEventListener('click', e => {
+      if (e.target.closest('.version-dot') || e.target.closest('.song-actions')) return;
+      toggleRowPlayback(idx);
+    });
+    row.addEventListener('keydown', e => {
+      if (e.target.closest('button')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleRowPlayback(idx);
+      }
+    });
+  });
+
+  document.querySelectorAll('.version-dot').forEach(dot => {
+    dot.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrapper = dot.closest('.song-item-wrapper');
+      const songIdx = Number(wrapper.dataset.idx);
+      const verIdx = Number(dot.dataset.ver);
+      const song = songList[songIdx];
+      if (!song?.versions?.[verIdx]) return;
+
+      wrapper.querySelectorAll('.version-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      song.file = song.versions[verIdx].file;
+      const artistEl = wrapper.querySelector('.song-artist');
+      if (artistEl) artistEl.textContent = `${song.genreName} — ${song.versions[verIdx].label}`;
+
+      if (currentSongIdx === songIdx) {
+        const wasPlaying = !playerAudio.paused;
+        playSong(songIdx, { autoplay: wasPlaying });
+      }
+    });
+  });
+
+  document.querySelectorAll('.dl-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const song = songList[Number(btn.dataset.song)];
+      if (!song) return;
+      const a = document.createElement('a');
+      a.href = song.file;
+      a.download = safeDownloadName(song.title);
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  });
+
+  document.querySelectorAll('.lore-btn, .chords-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrapper = btn.closest('.song-item-wrapper');
+      const song = songList[Number(wrapper.dataset.idx)];
+      const submenu = wrapper.querySelector('.song-submenu');
+      const wasOpen = submenu.classList.contains('open') && btn.classList.contains('active-tab');
+
+      document.querySelectorAll('.song-submenu').forEach(sm => sm.classList.remove('open'));
+      document.querySelectorAll('.lore-btn, .chords-btn').forEach(b => b.classList.remove('active-tab'));
+
+      if (!wasOpen) {
+        submenu.classList.add('open');
+        btn.classList.add('active-tab');
+        submenu.querySelector('.submenu-content').textContent = btn.classList.contains('lore-btn')
+          ? 'Meaning:\nComing soon...'
+          : (song.lore || 'Chordsheets:\nComing soon...');
+      }
+    });
+  });
+
+  /* Thank-you Modal */
+  const thankYouModal = document.getElementById('thankyou-modal');
+  const thankYouOpen = document.getElementById('thankyou-open');
+  const thankYouClose = document.getElementById('thankyou-close');
+  if (thankYouModal && thankYouOpen && thankYouClose) {
+    const closeThankYou = () => {
+      thankYouModal.classList.remove('open');
+      thankYouModal.setAttribute('aria-hidden', 'true');
+      thankYouOpen.focus();
+    };
+    thankYouOpen.addEventListener('click', () => {
+      thankYouModal.classList.add('open');
+      thankYouModal.setAttribute('aria-hidden', 'false');
+      thankYouClose.focus();
+    });
+    thankYouClose.addEventListener('click', closeThankYou);
+    thankYouModal.addEventListener('click', e => { if (e.target === thankYouModal) closeThankYou(); });
+  }
+
+  /* ZIP Bundler */
+  const downloadAllBtn = document.getElementById('downloadAllBtn');
+  const zipProgressWrapper = document.getElementById('zipProgressWrapper');
+  const zipProgressFill = document.getElementById('zipProgressFill');
+  if (downloadAllBtn) {
+    downloadAllBtn.addEventListener('click', async () => {
+      if (typeof JSZip === 'undefined' || typeof saveAs === 'undefined') {
+        alert('ZIP-Bibliotheken werden noch geladen – bitte kurz warten.');
+        return;
+      }
+      downloadAllBtn.disabled = true;
+      zipProgressWrapper.style.display = 'block';
+      zipProgressFill.style.width = '0%';
+
+      const zip = new JSZip();
+      const allTracks = getAllFilesIncludingVersions();
+      const failed = [];
+      const usedNames = Object.create(null);
+
+      try {
+        for (let i = 0; i < allTracks.length; i++) {
+          const track = allTracks[i];
+          downloadAllBtn.textContent = `⏳ PACKING (${i + 1}/${allTracks.length})...`;
+          zipProgressFill.style.width = `${Math.round(((i + 1) / allTracks.length) * 100)}%`;
+          try {
+            const res = await fetch(track.file);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const blob = await res.blob();
+            if (!blob.size) throw new Error('Leere Datei');
+            const base = track.title.replace(/[\/\\?%*:|"<>]/g, '_').trim() || `track_${i + 1}`;
+            const count = (usedNames[base] || 0) + 1;
+            usedNames[base] = count;
+            zip.file(count > 1 ? `${base} (${count}).mp3` : `${base}.mp3`, blob);
+          } catch (err) {
+            failed.push(`${track.title}: ${err.message || 'Fehler'}`);
+          }
+        }
+        if (!Object.keys(zip.files).length) throw new Error('Keine Audiodateien konnten geladen werden.');
+        downloadAllBtn.textContent = '📦 GENERATING ZIP...';
+        const content = await zip.generateAsync({ type: 'blob' });
+        saveAs(content, 'Lightning_Horn_Unicorn_All_Songs.zip');
+        if (failed.length) alert(`ZIP erstellt, aber ${failed.length} Datei(en) fehlten:\n\n${failed.join('\n')}`);
+      } catch (err) {
+        alert(`Der ZIP-Download ist fehlgeschlagen: ${err.message || err}`);
+      } finally {
+        downloadAllBtn.textContent = '📥 DOWNLOAD ALL SONGS (ZIP)';
+        downloadAllBtn.disabled = false;
+        zipProgressWrapper.style.display = 'none';
+      }
+    });
+  }
+}
+
+/* Player Controls & Seeking */
+const npTitleContainer = document.getElementById('np-title');
+const npTitleText = npTitleContainer.querySelector('.np-title-text');
+const npArtistContainer = document.getElementById('np-artist');
+const npArtistText = npArtistContainer.querySelector('.np-artist-text');
+const npPlay = document.getElementById('np-play');
+const npShuffle = document.getElementById('np-shuffle');
+const npFill = document.getElementById('np-fill');
+const npCurrent = document.getElementById('np-current');
+const npTotal = document.getElementById('np-total');
+const npVersions = document.getElementById('np-versions');
+const npBar = document.getElementById('np-bar');
+
+let pendingSeekRatio = null;
+let resumeAfterPendingSeek = false;
+let seekPointerId = null;
+
+function setNowPlayingTitle(title) {
+  const label = title || 'No track selected';
+  npTitleText.textContent = label;
+  npTitleContainer.title = label;
+  applyMarquee(npTitleContainer, npTitleText);
+}
+
+function setNowPlayingArtist(artist) {
+  const label = artist || 'Lightning Horn Unicorn';
+  npArtistText.textContent = label;
+  applyMarquee(npArtistContainer, npArtistText);
+}
+
+function fmtTime(s) {
+  if (!Number.isFinite(s) || s < 0) return '0:00';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+}
+
+function updatePlayBtn(playing) {
+  npPlay.textContent = playing ? '⏸' : '▶';
+  npPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  document.querySelectorAll('.song-item-wrapper').forEach(row => {
+    row.classList.toggle('playing', playing && Number(row.dataset.idx) === currentSongIdx);
+  });
+}
+
+function renderPlayerVersions(song) {
+  npVersions.innerHTML = '';
+  if (song.versions && song.versions.length > 1) {
+    npVersions.style.display = 'flex';
+    song.versions.forEach((version, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `np-version${song.file === version.file ? ' active' : ''}`;
+      btn.title = version.label;
+      btn.setAttribute('aria-label', `Version: ${version.label}`);
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const wasPlaying = !playerAudio.paused;
+        song.file = version.file;
+        const wrapper = document.querySelector(`.song-item-wrapper[data-idx="${currentSongIdx}"]`);
+        if (wrapper) {
+          wrapper.querySelectorAll('.version-dot').forEach(d => d.classList.remove('active'));
+          wrapper.querySelector(`.version-dot[data-ver="${idx}"]`)?.classList.add('active');
+          const artistEl = wrapper.querySelector('.song-artist');
+          if (artistEl) artistEl.textContent = `${song.genreName} — ${version.label}`;
+        }
+        playSong(currentSongIdx, { autoplay: wasPlaying });
+      });
+      npVersions.appendChild(btn);
+    });
+  } else {
+    npVersions.style.display = 'none';
+  }
+}
+
+function updateShuffleButton() {
+  npShuffle.classList.toggle('shuffle-active', shuffleEnabled);
+  npShuffle.setAttribute('aria-pressed', String(shuffleEnabled));
+  npShuffle.title = shuffleEnabled ? 'Shuffle an' : 'Shuffle aus';
+}
+
+function refillShuffleBag() {
+  shuffleBag = [];
+  for (let i = 0; i < songList.length; i++) if (i !== currentSongIdx) shuffleBag.push(i);
+  for (let j = shuffleBag.length - 1; j > 0; j--) {
+    const k = Math.floor(Math.random() * (j + 1));
+    [shuffleBag[j], shuffleBag[k]] = [shuffleBag[k], shuffleBag[j]];
+  }
+}
+
+function getNextSongIndex() {
+  if (!songList.length) return -1;
+  if (!shuffleEnabled) return currentSongIdx < 0 || currentSongIdx >= songList.length - 1 ? 0 : currentSongIdx + 1;
+  if (!shuffleBag.length) refillShuffleBag();
+  return shuffleBag.length ? shuffleBag.pop() : currentSongIdx;
+}
+
+npShuffle.addEventListener('click', () => {
+  shuffleEnabled = !shuffleEnabled;
+  if (shuffleEnabled) refillShuffleBag(); else shuffleBag = [];
+  updateShuffleButton();
+});
+updateShuffleButton();
+
+function isTimeAvailable(time) {
+  const eps = 0.15;
+  for (let i = 0; i < playerAudio.seekable.length; i++) {
+    if (time >= playerAudio.seekable.start(i) - eps && time <= playerAudio.seekable.end(i) + eps) return true;
+  }
+  for (let j = 0; j < playerAudio.buffered.length; j++) {
+    if (time >= playerAudio.buffered.start(j) - eps && time <= playerAudio.buffered.end(j) + eps) return true;
+  }
+  return false;
+}
+
+function tryApplyPendingSeek() {
+  if (pendingSeekRatio === null || !Number.isFinite(playerAudio.duration) || playerAudio.duration <= 0) return false;
+  const target = Math.max(0, Math.min(playerAudio.duration, pendingSeekRatio * playerAudio.duration));
+  if (!isTimeAvailable(target)) return false;
+  try {
+    playerAudio.currentTime = target;
+    pendingSeekRatio = null;
+    const pct = (target / playerAudio.duration) * 100;
+    npFill.style.width = `${pct}%`;
+    npBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+    npCurrent.textContent = fmtTime(target);
+    if (resumeAfterPendingSeek) { resumeAfterPendingSeek = false; playerAudio.play().catch(() => {}); }
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+playerAudio.addEventListener('play', () => updatePlayBtn(true));
+playerAudio.addEventListener('playing', () => updatePlayBtn(true));
+playerAudio.addEventListener('pause', () => updatePlayBtn(false));
+playerAudio.addEventListener('loadedmetadata', () => {
+  npTotal.textContent = fmtTime(playerAudio.duration);
+  tryApplyPendingSeek();
+});
+['progress', 'loadeddata', 'canplay', 'canplaythrough'].forEach(ev => {
+  playerAudio.addEventListener(ev, tryApplyPendingSeek);
+});
+playerAudio.addEventListener('timeupdate', () => {
+  if (!Number.isFinite(playerAudio.duration) || playerAudio.duration <= 0) return;
+  tryApplyPendingSeek();
+  if (pendingSeekRatio === null && seekPointerId === null) {
+    const pct = (playerAudio.currentTime / playerAudio.duration) * 100;
+    npFill.style.width = `${pct}%`;
+    npBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+    npCurrent.textContent = fmtTime(playerAudio.currentTime);
+  }
+});
+playerAudio.addEventListener('error', () => updatePlayBtn(false));
+playerAudio.addEventListener('ended', () => {
+  if (shuffleEnabled) playSong(getNextSongIndex(), { autoplay: true });
+  else if (currentSongIdx < songList.length - 1) playSong(currentSongIdx + 1, { autoplay: true });
+  else { updatePlayBtn(false); npFill.style.width = '100%'; npBar.setAttribute('aria-valuenow', '100'); }
+});
+
+function playSong(idx, options = {}) {
+  if (!songList.length || idx < 0 || idx >= songList.length) return;
+  playerAudio.pause();
+  if (shuffleEnabled) shuffleBag = shuffleBag.filter(i => i !== idx);
+
+  pendingSeekRatio = null;
+  resumeAfterPendingSeek = false;
+  const song = songList[idx];
+  currentSongIdx = idx;
+  bindDuckWaveAudio(playerAudio);
+
+  setNowPlayingTitle(song.title);
+  const activeVer = song.versions?.find(v => v.file === song.file);
+  const activeLabel = activeVer && activeVer.label !== 'Original' ? ` — ${activeVer.label}` : '';
+  setNowPlayingArtist(song.genreName + activeLabel);
+
+  npCurrent.textContent = '0:00';
+  npTotal.textContent = '0:00';
+  npFill.style.width = '0%';
+  npBar.setAttribute('aria-valuenow', '0');
+  renderPlayerVersions(song);
+  updatePlayBtn(false);
+
+  playerAudio.preload = options.autoplay === false ? 'metadata' : 'auto';
+  playerAudio.src = song.file;
+  playerAudio.load();
+  if (options.autoplay !== false) {
+    playerAudio.play().catch(err => {
+      updatePlayBtn(false);
+      if (err?.name !== 'AbortError') console.warn('Wiedergabe konnte nicht gestartet werden:', err);
+    });
+  }
+}
+
+npPlay.addEventListener('click', () => {
+  if (currentSongIdx === -1 && songList.length) playSong(0, { autoplay: true });
+  else if (!playerAudio.paused) playerAudio.pause();
+  else {
+    bindDuckWaveAudio(playerAudio);
+    playerAudio.play().catch(() => updatePlayBtn(false));
+  }
+});
+
+document.getElementById('np-prev').addEventListener('click', () => {
+  if (songList.length) playSong(currentSongIdx <= 0 ? songList.length - 1 : currentSongIdx - 1, { autoplay: true });
+});
+document.getElementById('np-next').addEventListener('click', () => {
+  if (songList.length) playSong(getNextSongIndex(), { autoplay: true });
+});
+document.getElementById('np-dl').addEventListener('click', () => {
+  if (currentSongIdx === -1) return;
+  const a = document.createElement('a');
+  a.href = songList[currentSongIdx].file;
+  a.download = safeDownloadName(songList[currentSongIdx].title);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+});
+
+function seekFromPointer(clientX, isNewGesture) {
+  if (!playerAudio.src) return;
+  const rect = npBar.getBoundingClientRect();
+  if (!rect.width) return;
+  const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  if (!Number.isFinite(playerAudio.duration) || playerAudio.duration <= 0) {
+    if (isNewGesture && !playerAudio.paused) { resumeAfterPendingSeek = true; playerAudio.pause(); }
+    pendingSeekRatio = ratio;
+    npFill.style.width = `${ratio * 100}%`;
+    return;
+  }
+  const target = ratio * playerAudio.duration;
+  pendingSeekRatio = ratio;
+  if (!isTimeAvailable(target) && isNewGesture && !playerAudio.paused) {
+    resumeAfterPendingSeek = true;
+    playerAudio.pause();
+  }
+  npFill.style.width = `${ratio * 100}%`;
+  npBar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+  npCurrent.textContent = fmtTime(target);
+  tryApplyPendingSeek();
+}
+
+npBar.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  seekPointerId = e.pointerId;
+  npBar.setPointerCapture?.(e.pointerId);
+  seekFromPointer(e.clientX, true);
+});
+npBar.addEventListener('pointermove', e => { if (seekPointerId === e.pointerId) { e.preventDefault(); seekFromPointer(e.clientX, false); } });
+const endSeek = e => {
+  if (seekPointerId !== e.pointerId) return;
+  seekPointerId = null;
+  if (npBar.hasPointerCapture?.(e.pointerId)) npBar.releasePointerCapture(e.pointerId);
+};
+npBar.addEventListener('pointerup', endSeek);
+npBar.addEventListener('pointercancel', endSeek);
+npBar.addEventListener('keydown', e => {
+  if (!Number.isFinite(playerAudio.duration) || playerAudio.duration <= 0) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const delta = e.key === 'ArrowRight' ? 5 : -5;
+    pendingSeekRatio = Math.max(0, Math.min(1, (playerAudio.currentTime + delta) / playerAudio.duration));
+    tryApplyPendingSeek();
+  }
+});
+
+/* ---------------------------------------------------------
+   3. AMBIENT 2D PIXEL FLOCK & LIGHTWEIGHT 3D BACKGROUND DUCK
+   --------------------------------------------------------- */
+const flock = document.getElementById('duckFlock');
+if (flock) {
+  for (let k = 0; k < 12; k++) {
+    const d = document.createElement('div');
+    d.className = 'duck';
+    const img = document.createElement('img');
+    img.src = 'pixelart/duck.png';
+    img.alt = '';
+    img.style.width = `${16 + Math.floor(Math.random() * 18)}px`;
+    d.style.top = `${Math.floor(Math.random() * 88)}vh`;
+    d.style.animation = `duckFly ${16 + Math.random() * 14}s linear infinite`;
+    d.style.animationDelay = `${-(Math.random() * 24)}s`;
+    d.appendChild(img);
+    flock.appendChild(d);
+  }
+}
+
+try {
+  const bgCanvas = document.getElementById('duck3D');
+  const bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+  bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.1));
+  bgRenderer.setSize(window.innerWidth, window.innerHeight, false);
+  const bgScene = new THREE.Scene();
+  const bgCamera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+  bgCamera.position.z = 5;
+  bgScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  const bgDir = new THREE.DirectionalLight(0xffffff, 0.7);
+  bgDir.position.set(2, 3, 4);
+  bgScene.add(bgDir);
+
+  const { gltfLoader, dracoLoader } = createConfiguredGLTFLoader();
+  const ducks3D = [];
+  let duckTemplate = null, bgFrameId = 0, bgLastFrame = 0;
+
+  const isDwOpen = () => document.getElementById('dw-modal')?.classList.contains('dw-open');
+  const startBgAnim = () => { if (!bgFrameId && !document.hidden && !isDwOpen()) bgFrameId = requestAnimationFrame(bgAnimate); };
+
+  const spawnDuck = () => {
+    if (!duckTemplate || isDwOpen()) return;
+    const m = duckTemplate.clone(true);
+    m.scale.setScalar(1.05 + Math.random() * 0.7);
+    m.rotation.y = Math.PI;
+    m.position.set(-7, -2 + Math.random() * 4, 0);
+    bgScene.add(m);
+    ducks3D.push({ mesh: m, speed: 14 / (13 + Math.random() * 7), born: performance.now(), lifetime: 20000 });
+    startBgAnim();
+  };
+
+  gltfLoader.load('downloads/rubberduck.glb', gltf => {
+    duckTemplate = gltf.scene;
+    dracoLoader.dispose();
+    spawnDuck();
+    setInterval(() => { if (!document.hidden && !isDwOpen()) spawnDuck(); }, 13000);
+  }, undefined, () => {
+    dracoLoader.dispose();
+    bgRenderer.dispose();
+  });
+
+  window.addEventListener('resize', () => {
+    bgCamera.aspect = window.innerWidth / window.innerHeight;
+    bgCamera.updateProjectionMatrix();
+    bgRenderer.setSize(window.innerWidth, window.innerHeight, false);
+  }, { passive: true });
+
+  function bgAnimate(ts) {
+    if (document.hidden || isDwOpen()) { bgFrameId = 0; return; }
+    if (ts - bgLastFrame < 42) { bgFrameId = requestAnimationFrame(bgAnimate); return; }
+    bgLastFrame = ts;
+    const now = performance.now();
+    for (let i = ducks3D.length - 1; i >= 0; i--) {
+      const d = ducks3D[i];
+      d.mesh.position.x = -7 + d.speed * ((now - d.born) / 1000);
+      d.mesh.rotation.z += 0.015;
+      if (now - d.born > d.lifetime) { bgScene.remove(d.mesh); ducks3D.splice(i, 1); }
+    }
+    if (ducks3D.length) {
+      bgRenderer.render(bgScene, bgCamera);
+      bgFrameId = requestAnimationFrame(bgAnimate);
+    } else {
+      bgFrameId = 0;
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && bgFrameId) { cancelAnimationFrame(bgFrameId); bgFrameId = 0; }
+    else if (ducks3D.length) startBgAnim();
+  });
+} catch (_) {}
+
+/* ---------------------------------------------------------
+   4. DUCKWAVE 3D FREQUENCY & STEREO VISUALIZER
+   --------------------------------------------------------- */
+const COLOR_DUCK_URL = '/downloads/colorduck.glb';
+const $ = id => document.getElementById(`dw-${id}`);
+const modal = $('modal');
+const dwCanvas = $('view');
+let renderer = null, scene = null, camera = null;
+let instances = [], analyser = null, audioCtx = null, mediaSource = null, activeAudio = null;
+const connectedSources = new WeakMap();
+let splitter = null, analyserL = null, analyserR = null, lufsAnalyserL = null, lufsAnalyserR = null;
+let waveL = null, waveR = null, lufsL = null, lufsR = null;
+let spectrum = null, history = [], animationId = 0, modelReady = false, visualizerActivated = false;
+let modelLoadPromise = null, lastDrawTime = 0, lastLufsUpdate = 0;
+let orbitYaw = 0, orbitPitch = 0.30, dragPointerId = null, dragX = 0, dragY = 0;
+
+const BAND_LOW = new THREE.Color('#ffdf24');
+const BAND_MID = new THREE.Color('#ff941f');
+const BAND_HIGH = new THREE.Color('#ef4d2c');
+const BAND_MIN_HZ = 28, BAND_MAX_HZ = 18000;
+
+function makeRenderer() {
+  renderer = new THREE.WebGLRenderer({ canvas: dwCanvas, antialias: false, alpha: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(42, 1, 0.1, 1000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x171717, 1.8));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-5, 12, 8); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.75); fill.position.set(8, 5, -10); scene.add(fill);
+  resizeDw();
+}
+
+function fitCamera() {
+  if (!camera) return;
+  const aspect = Math.max(0.25, camera.aspect || 1);
+  const vHalf = THREE.MathUtils.degToRad(camera.fov * 0.5);
+  const hHalf = Math.atan(Math.tan(vHalf) * aspect);
+  const cols = Number($('cols').value), rows = Number($('rows').value);
+  const xSpan = Math.min(20, cols * 0.88), zSpan = Math.min(11, rows * 0.62);
+  const distX = (xSpan * 0.5 + 1.8) / Math.max(0.05, Math.tan(hHalf));
+  const distY = 4.8 / Math.max(0.05, Math.tan(vHalf));
+  const distZ = (zSpan * 0.48 + 2.0) / Math.max(0.05, Math.tan(vHalf));
+  const dist = Math.max(12, distX, distY, distZ) * 1.08;
+  const horiz = Math.cos(orbitPitch) * dist;
+  camera.position.set(Math.sin(orbitYaw) * horiz, 2.1 + Math.sin(orbitPitch) * dist, Math.cos(orbitYaw) * horiz);
+  camera.lookAt(0, 2.1, 0);
+}
+
+function resizeDw() {
+  if (!renderer || !camera || !dwCanvas?.clientWidth || !dwCanvas?.clientHeight) return;
+  renderer.setSize(dwCanvas.clientWidth, dwCanvas.clientHeight, false);
+  camera.aspect = dwCanvas.clientWidth / dwCanvas.clientHeight;
+  fitCamera();
+  camera.updateProjectionMatrix();
+  renderDwFrame();
+}
+window.addEventListener('resize', resizeDw, { passive: true });
+if (window.ResizeObserver) new ResizeObserver(resizeDw).observe(dwCanvas);
+
+dwCanvas.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  dragPointerId = e.pointerId; dragX = e.clientX; dragY = e.clientY;
+  dwCanvas.setPointerCapture(e.pointerId);
+});
+dwCanvas.addEventListener('pointermove', e => {
+  if (dragPointerId !== e.pointerId) return;
+  orbitYaw -= (e.clientX - dragX) * 0.006;
+  orbitPitch = THREE.MathUtils.clamp(orbitPitch + (e.clientY - dragY) * 0.005, -0.65, 1.05);
+  dragX = e.clientX; dragY = e.clientY;
+  fitCamera(); renderDwFrame();
+});
+const endOrbit = e => {
+  if (dragPointerId !== e.pointerId) return;
+  dragPointerId = null;
+  if (dwCanvas.hasPointerCapture(e.pointerId)) dwCanvas.releasePointerCapture(e.pointerId);
+};
+dwCanvas.addEventListener('pointerup', endOrbit);
+dwCanvas.addEventListener('pointercancel', endOrbit);
+dwCanvas.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+
+function makeBandTintMaterial(sourceMaterial) {
+  const material = sourceMaterial.clone();
+  const prevCompile = material.onBeforeCompile;
+  material.onBeforeCompile = function(shader, rendererRef) {
+    if (prevCompile) prevCompile.call(this, shader, rendererRef);
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `#ifdef USE_INSTANCING_COLOR
+        vec3 duckBase = diffuseColor.rgb;
+        float duckLum = dot(duckBase, vec3(0.2126, 0.7152, 0.0722));
+        float duckShade = clamp(0.42 + duckLum * 0.68, 0.32, 1.08);
+        diffuseColor.rgb = mix(vec3(duckLum), vColor, 0.90) * duckShade;
+      #else
+        #include <color_fragment>
+      #endif`
+    );
+  };
+  material.customProgramCacheKey = () => 'duckwave-band-tint-v3';
+  material.needsUpdate = true;
+  return material;
+}
+
+function bandColorForColumn(col, count) {
+  const t = (col + 0.5) / Math.max(1, count);
+  const hz = BAND_MIN_HZ * Math.pow(BAND_MAX_HZ / BAND_MIN_HZ, t);
+  return hz < 250 ? BAND_LOW : (hz < 4000 ? BAND_MID : BAND_HIGH);
+}
+
+async function loadExternalModel() {
+  const { gltfLoader, dracoLoader } = createConfiguredGLTFLoader();
+  try {
+    const gltf = await gltfLoader.loadAsync(COLOR_DUCK_URL);
+    gltf.scene.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(gltf.scene);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const norm = 1.25 / (Math.max(size.x, size.y, size.z) || 1);
+
+    gltf.scene.traverse(obj => {
+      if (!obj.isMesh) return;
+      const geo = obj.geometry.clone();
+      const transform = new THREE.Matrix4().makeScale(norm, norm, norm)
+        .multiply(new THREE.Matrix4().makeTranslation(-center.x, -center.y, -center.z))
+        .multiply(obj.matrixWorld);
+      geo.applyMatrix4(transform);
+      geo.computeBoundingSphere();
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const srcMat of mats) {
+        const mesh = new THREE.InstancedMesh(geo, makeBandTintMaterial(srcMat), 20 * 20);
+        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        mesh.frustumCulled = false;
+        scene.add(mesh);
+        instances.push(mesh);
+      }
+    });
+    modelReady = true;
+    rebuildInstances(); updateInstances(); fitCamera();
+  } finally {
+    dracoLoader.dispose();
+  }
+}
+
+function rebuildInstances() {
+  const cols = Number($('cols').value), rows = Number($('rows').value);
+  const total = cols * rows;
+  for (const im of instances) {
+    im.count = total;
+    let idx = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        im.setColorAt(idx++, bandColorForColumn(c, cols));
+      }
+    }
+    im.instanceMatrix.needsUpdate = true;
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  }
+}
+
+const dummy = new THREE.Object3D();
+function updateInstances() {
+  if (!modelReady) return;
+  const cols = Number($('cols').value), rows = Number($('rows').value);
+  const gain = Number($('gain').value) / 100, duckScale = Number($('duckSize').value);
+  const xSpan = Math.min(20, cols * 0.88), zSpan = Math.min(11, rows * 0.62);
+
+  for (const im of instances) {
+    let idx = 0;
+    for (let r = 0; r < rows; r++) {
+      const vals = history[history.length - 1 - r] || null;
+      const z = rows === 1 ? 0 : (r / (rows - 1) - 0.5) * zSpan;
+      for (let c = 0; c < cols; c++) {
+        const fi = Math.floor((c / Math.max(1, cols - 1)) * (vals ? vals.length - 1 : 63));
+        const amp = vals ? vals[fi] * gain * 1.85 : 0;
+        const x = (c / Math.max(1, cols - 1) - 0.5) * xSpan;
+        dummy.position.set(x, amp * 2.0, z);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.setScalar(duckScale * (0.78 + 0.22 * (1 - r / Math.max(1, rows - 1))));
+        dummy.updateMatrix();
+        im.setMatrixAt(idx++, dummy.matrix);
+      }
+    }
+    im.count = idx;
+    im.instanceMatrix.needsUpdate = true;
+  }
+}
+
+function setupAudioGraph() {
+  if (audioCtx) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) throw new Error('Web Audio API not available');
+  audioCtx = new Ctx();
+
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 2048;
+  analyser.minDecibels = -90;
+  analyser.maxDecibels = -18;
+  analyser.smoothingTimeConstant = Number($('smooth').value) / 100;
+  analyser.connect(audioCtx.destination);
+  spectrum = new Uint8Array(analyser.frequencyBinCount);
+
+  splitter = audioCtx.createChannelSplitter(2);
+  analyserL = audioCtx.createAnalyser();
+  analyserR = audioCtx.createAnalyser();
+  analyserL.fftSize = 2048;
+  analyserR.fftSize = 2048;
+  waveL = new Float32Array(analyserL.fftSize);
+  waveR = new Float32Array(analyserR.fftSize);
+
+  const kShelfL = audioCtx.createBiquadFilter(); kShelfL.type = 'highshelf'; kShelfL.frequency.value = 1681.974; kShelfL.gain.value = 4.0;
+  const kShelfR = audioCtx.createBiquadFilter(); kShelfR.type = 'highshelf'; kShelfR.frequency.value = 1681.974; kShelfR.gain.value = 4.0;
+  const kHighL = audioCtx.createBiquadFilter(); kHighL.type = 'highpass'; kHighL.frequency.value = 38.135; kHighL.Q.value = 0.5;
+  const kHighR = audioCtx.createBiquadFilter(); kHighR.type = 'highpass'; kHighR.frequency.value = 38.135; kHighR.Q.value = 0.5;
+  lufsAnalyserL = audioCtx.createAnalyser(); lufsAnalyserR = audioCtx.createAnalyser();
+  lufsAnalyserL.fftSize = 16384; lufsAnalyserR.fftSize = 16384;
+  lufsAnalyserL.smoothingTimeConstant = 0; lufsAnalyserR.smoothingTimeConstant = 0;
+  lufsL = new Float32Array(lufsAnalyserL.fftSize);
+  lufsR = new Float32Array(lufsAnalyserR.fftSize);
+
+  splitter.connect(analyserL, 0); splitter.connect(analyserR, 1);
+  splitter.connect(kShelfL, 0); kShelfL.connect(kHighL); kHighL.connect(lufsAnalyserL);
+  splitter.connect(kShelfR, 1); kShelfR.connect(kHighR); kHighR.connect(lufsAnalyserR);
+
+  const analysisSink = audioCtx.createGain();
+  analysisSink.gain.value = 0;
+  analyserL.connect(analysisSink); analyserR.connect(analysisSink);
+  lufsAnalyserL.connect(analysisSink); lufsAnalyserR.connect(analysisSink);
+  analysisSink.connect(audioCtx.destination);
+}
+
+function setAudioElement(element) {
+  if (!element) {
+    if (mediaSource) { try { mediaSource.disconnect(); } catch (_) {} }
+    mediaSource = null; activeAudio = null; history = []; updateInstances(); clearMiniDisplays();
+    return;
+  }
+  if (!visualizerActivated) return;
+  if (activeAudio === element) {
+    if (audioCtx?.state === 'suspended') audioCtx.resume().catch(() => {});
+    return;
+  }
+  try {
+    setupAudioGraph();
+    if (mediaSource) { try { mediaSource.disconnect(); } catch (_) {} }
+    let srcNode = connectedSources.get(element);
+    if (!srcNode) {
+      srcNode = audioCtx.createMediaElementSource(element);
+      connectedSources.set(element, srcNode);
+    }
+    mediaSource = srcNode;
+    mediaSource.connect(analyser);
+    mediaSource.connect(splitter);
+    activeAudio = element;
+    history = []; updateInstances();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  } catch (err) {
+    console.warn('[DUCKWAVE] Audio connection failed:', err);
+  }
+}
+
+function getSpectrum() {
+  analyser.getByteFrequencyData(spectrum);
+  const bins = 64, out = new Array(bins);
+  const binHz = audioCtx.sampleRate / analyser.fftSize;
+  const maxHz = Math.min(18000, audioCtx.sampleRate / 2), minHz = 28;
+  for (let b = 0; b < bins; b++) {
+    const f0 = minHz * Math.pow(maxHz / minHz, b / bins);
+    const f1 = minHz * Math.pow(maxHz / minHz, (b + 1) / bins);
+    const first = Math.max(1, Math.floor(f0 / binHz));
+    const last = Math.max(first + 1, Math.min(spectrum.length, Math.ceil(f1 / binHz)));
+    let sum = 0, count = 0;
+    for (let j = first; j < last; j++) { sum += spectrum[j] / 255; count++; }
+    out[b] = count ? Math.pow(sum / count, 1.1) : 0;
+  }
+  return out;
+}
+
+function fitMiniCanvas(c) {
+  if (!c) return null;
+  const rect = c.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(1, Math.round(rect.width * dpr)), h = Math.max(1, Math.round(rect.height * dpr));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, width: rect.width, height: rect.height };
+}
+
+function drawMiniDisplays(now = performance.now()) {
+  if (!analyserL || !analyserR || !waveL || !waveR) return;
+  analyserL.getFloatTimeDomainData(waveL);
+  analyserR.getFloatTimeDomainData(waveR);
+
+  const wave = fitMiniCanvas($('wave'));
+  if (wave) {
+    const { ctx, width, height } = wave;
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = 'rgba(141, 89, 17, 0.16)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, height * 0.5); ctx.lineTo(width, height * 0.5); ctx.stroke();
+    [[waveL, '#d98519', height * 0.28], [waveR, '#ef4d2c', height * 0.28]].forEach(([buf, color, amp], ch) => {
+      ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 1.25;
+      const cy = ch === 0 ? height * 0.36 : height * 0.68;
+      const step = Math.max(1, Math.floor(buf.length / Math.max(1, width)));
+      for (let x = 0; x < width; x++) {
+        const y = cy - (buf[Math.min(buf.length - 1, x * step)] || 0) * amp;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+  }
+
+  let cross = 0, eL = 0, eR = 0;
+  for (let i = 0; i < waveL.length; i += 4) { cross += waveL[i] * waveR[i]; eL += waveL[i] ** 2; eR += waveR[i] ** 2; }
+  const corr = eL > 1e-10 && eR > 1e-10 ? THREE.MathUtils.clamp(cross / Math.sqrt(eL * eR), -1, 1) : 0;
+  if ($('corr')) $('corr').textContent = `CORR · ${corr.toFixed(2)}`;
+
+  const stereo = fitMiniCanvas($('stereo'));
+  if (stereo) {
+    const { ctx, width, height } = stereo;
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = 'rgba(141, 89, 17, 0.14)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(width * 0.5, 0); ctx.lineTo(width * 0.5, height); ctx.moveTo(0, height * 0.5); ctx.lineTo(width, height * 0.5); ctx.stroke();
+    ctx.beginPath(); ctx.strokeStyle = '#d98519'; ctx.lineWidth = 1.1;
+    for (let i = 0; i < waveL.length; i += 5) {
+      const x = (waveL[i] * 0.46 + 0.5) * width, y = (0.5 - waveR[i] * 0.46) * height;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(141, 89, 17, 0.2)'; ctx.fillRect(width * 0.1, height - 7, width * 0.8, 2);
+    ctx.fillStyle = '#8d5911'; ctx.fillRect(width * (0.5 + corr * 0.4) - 2, height - 9, 4, 6);
+  }
+
+  if (now - lastLufsUpdate >= 100 || !lastLufsUpdate) {
+    lastLufsUpdate = now;
+    lufsAnalyserL.getFloatTimeDomainData(lufsL);
+    lufsAnalyserR.getFloatTimeDomainData(lufsR);
+    const count = Math.min(lufsL.length, Math.floor(audioCtx.sampleRate * 0.4));
+    let sumSq = 0;
+    for (let i = lufsL.length - count; i < lufsL.length; i++) sumSq += lufsL[i] ** 2 + lufsR[i] ** 2;
+    const mean = count ? sumSq / count : 0;
+    const lufs = mean > 1e-12 ? -0.691 + 10 * Math.log10(mean) : -Infinity;
+    if ($('lufs')) $('lufs').textContent = Number.isFinite(lufs) ? lufs.toFixed(1) : '−∞';
+  }
+}
+
+function clearMiniDisplays() {
+  ['wave', 'stereo'].forEach(id => { const c = $(id); c?.getContext('2d')?.clearRect(0, 0, c.width, c.height); });
+  if ($('lufs')) $('lufs').textContent = '−∞';
+  if ($('corr')) $('corr').textContent = 'CORR · —';
+  lastLufsUpdate = 0;
+}
+
+function renderDwFrame() { if (renderer && scene && camera) renderer.render(scene, camera); }
+
+function drawLoop(now = 0) {
+  if (!modal.classList.contains('dw-open')) { animationId = 0; return; }
+  animationId = requestAnimationFrame(drawLoop);
+  if (document.hidden || now - lastDrawTime < 33) return;
+  lastDrawTime = now;
+  if (activeAudio && !activeAudio.paused && !activeAudio.ended && analyser) {
+    history.push(getSpectrum());
+    const maxRows = Number($('rows').value);
+    if (history.length > maxRows) history.shift();
+    updateInstances(); drawMiniDisplays(now);
+  } else if (activeAudio) {
+    drawMiniDisplays(now);
+  }
+  renderDwFrame();
+}
+
+const dwOpenBtn = document.getElementById('np-duckwave');
+
+async function openModal() {
+  visualizerActivated = true;
+  modal.classList.add('dw-open');
+  modal.setAttribute('aria-hidden', 'false');
+  const latest = window.__duckWaveActiveAudio || null;
+  if (latest && latest !== activeAudio) setAudioElement(latest);
+  try {
+    if (!renderer) makeRenderer();
+    if (!modelReady) {
+      if (!modelLoadPromise) modelLoadPromise = loadExternalModel().catch(err => { modelLoadPromise = null; throw err; });
+      await modelLoadPromise;
+    }
+    if (audioCtx?.state === 'suspended') await audioCtx.resume();
+    resizeDw(); renderDwFrame(); lastDrawTime = 0;
+    if (!animationId) animationId = requestAnimationFrame(drawLoop);
+  } catch (err) {
+    console.warn('[DUCKWAVE] Model initialization failed:', err);
+  }
+}
+
+function closeModal() {
+  modal.classList.remove('dw-open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (animationId) { cancelAnimationFrame(animationId); animationId = 0; }
+  dwOpenBtn?.focus();
+}
+
+dwOpenBtn.addEventListener('click', openModal);
+$('close').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (modal.classList.contains('dw-open')) closeModal();
+  const ty = document.getElementById('thankyou-modal');
+  if (ty?.classList.contains('open')) {
+    ty.classList.remove('open');
+    ty.setAttribute('aria-hidden', 'true');
+    document.getElementById('thankyou-open')?.focus();
+  }
+});
+
+$('gain').addEventListener('input', () => { $('gainVal').textContent = `${$('gain').value}%`; updateInstances(); });
+$('smooth').addEventListener('input', () => {
+  $('smoothVal').textContent = `${$('smooth').value}%`;
+  if (analyser) analyser.smoothingTimeConstant = Number($('smooth').value) / 100;
+});
+$('duckSize').addEventListener('input', () => { $('sizeVal').textContent = `${Number($('duckSize').value).toFixed(2)}×`; updateInstances(); });
+['cols', 'rows'].forEach(id => {
+  $(id).addEventListener('input', () => {
+    $('colsVal').textContent = $('cols').value;
+    $('rowsVal').textContent = $('rows').value;
+    history = history.slice(-Number($('rows').value));
+    rebuildInstances(); updateInstances(); fitCamera(); renderDwFrame();
+  });
+});
+
+window.DuckWaveVisualizer = { setAudioElement, open: openModal, close: closeModal };
+
+/* Boot Library */
+renderPlaylist('all');
+if (songList.length) {
+  playSong(Math.floor(Math.random() * songList.length), { autoplay: false });
+  refillShuffleBag();
+  updateShuffleButton();
+}
+</script>
+
+</body>
+</html>

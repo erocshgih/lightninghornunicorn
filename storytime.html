@@ -1,0 +1,580 @@
+<!--
+LH UNICORN — STANDALONE CATEGORY PAGE
+Read this file top to bottom:
+1. Head: importmap (three.js), SEO + JSON-LD, then the shared design CSS.
+2. Shared style blocks: identical in all eight category files — design CSS,
+   category typography, rounded image frames, centred contact layout.
+3. Body: skip link, language globals, audio elements, site shell with the
+   category strip, the door overlay and the complete category content.
+4. Scripts: lightbox helpers, then the shared runtime (language, theme, audio,
+   marquee drag/collapse, door loop, cleanups), then this category's own code.
+Language: every translatable node carries data-lang-de and data-lang-en.
+Routing: /<category> is served by 404.html and redirected here.
+-->
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-lhu-css="f07 f18 f20 f01 f02 f15 f10 f05 f04 f14 f21 f19 f08 f11 f09 f17 f12">
+<!-- LHU standalone category page: Storytime -->
+<head>
+<script>try{var t=localStorage.getItem("lhu-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<base href="/"/>
+<script id="lhu-base-path">
+(function () {
+  var isGithubProject = location.hostname.endsWith('github.io');
+  var base = isGithubProject ? '/lightninghornunicorn/' : '/';
+  var baseEl = document.querySelector('base');
+  if (baseEl) baseEl.href = base;
+  window.LHU_BASE_PATH = base;
+})();
+</script>
+<title>Storytime - Lightning Horn Unicorn</title>
+
+<link rel="canonical" href="https://www.lightninghornunicorn.com/storytime"/>
+<link href="Favicon/lhu_favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="Favicon/lhu_favicon.png" rel="icon" type="image/png"/>
+<link href="Favicon/lhu_favicon.png" rel="apple-touch-icon"/>
+<meta content="Storytime - Lightning Horn Unicorn — Stories told here, one chapter to a time." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://www.lightninghornunicorn.com/storytime" property="og:url"/>
+<meta content="Storytime - Lightning Horn Unicorn" property="og:title"/>
+<meta content="Stories told here, one chapter to a time." property="og:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Storytime - Lightning Horn Unicorn" name="twitter:title"/>
+<meta content="Stories told here, one chapter to a time." name="twitter:description"/>
+<meta content="https://www.lightninghornunicorn.com/Favicon/lhu_favicon.png" name="twitter:image"/>
+
+<meta content="Vedran Lukic" name="author"/>
+<meta content="#070708" name="theme-color"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"/>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="application/ld+json" id="lhu-category-jsonld">{"@context":"https://schema.org","@type":"WebPage","name":"Storytime - Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/storytime","description":"Stories told here, one chapter to a time.","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"Lightning Horn Unicorn","url":"https://www.lightninghornunicorn.com/"}}</script>
+<!-- SHARED: design-css v1 — 8 copies, change all together -->
+<link rel="stylesheet" href="lhu-core-01.css">
+<link rel="stylesheet" href="lhu-core-02.css">
+<!-- /SHARED: design-css v1 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="site-mode">
+<a class="skip-link" href="#mainContent" data-lang-de="Zum Inhalt springen" data-lang-en="Skip to content">Zum Inhalt springen</a>
+<script>
+/* SHARED: early-globals v1 */window.LHU_LANGUAGE=(navigator.language||navigator.userLanguage||"en").toLowerCase().startsWith("de")?"de":"en";document.documentElement.lang=window.LHU_LANGUAGE;window.__lhuCleanups=[];window.__lhuRegisterCleanup=function(fn){if(typeof fn==="function")window.__lhuCleanups.push(fn);};
+</script>
+<audio id="quackAudio" preload="metadata" src="soundfx/quack01.mp3"></audio>
+<audio id="lhu-intro-audio" preload="metadata" src="introsounds/lhuyellow.mp3"></audio>
+<audio crossorigin="anonymous" id="background-music" loop="" preload="metadata">
+  <source src="demosongs/GOAT.mp3" type="audio/mpeg"/>
+</audio>
+<audio id="snd-wolf" preload="metadata" src="soundfx/wolfwhistle.mp3"></audio>
+<audio id="snd-rizz" preload="metadata" src="soundfx/rizz-sound-effect.mp3"></audio>
+<audio id="snd-rainbow" preload="metadata" src="soundfx/rainbow.mp3"></audio>
+<div id="site-shell" data-category="STORYTIME">
+<div class="closed" data-category="STORYTIME" id="door-overlay"><div class="door-panel"><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div><div class="door-tile"></div></div></div>
+<!-- SHARED: stripe-panel v1 — 8 copies, change all together -->
+  <header class="header" id="headerEl">
+    
+    <h1 class="sr-only" id="site-title">Lightning Horn Unicorn</h1>
+    <div class="strip-wrapper sphere-nav-toolbar" id="stripWrapper">
+      <div class="nav-toolbar-row">
+        <button aria-label="Farbmodus wechseln" class="theme-btn" id="themeToggle" title="Farbmodus" type="button">☀</button>
+        <nav class="duck-crt category-marquee" id="duckCrt" aria-label="Kategorien">
+          <div class="duck-crt-track category-marquee-track" id="categoryMarqueeTrack"></div>
+        </nav>
+        <button aria-label="Duck-Sound stummschalten" class="audio-btn" id="audioToggle" title="Duck-Sound stummschalten" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png" data-duck-on="pixelart/duck.png" data-duck-muted="pixelart/ghostduck.png"/>
+        </button>
+        <button aria-label="Kategorienleiste schließen" aria-expanded="true" aria-controls="duckCrt" class="collapse-btn" id="collapseToggle" title="Kategorieauswahl" type="button">
+          <img width="120" height="120" alt="" src="pixelart/duck.png"/>
+        </button>
+      </div>
+      <section aria-label="Kategorieauswahl" aria-hidden="true" class="sphere-menu is-closed" id="categorySpherePanel">
+        <div class="sphere-category-grid" id="categorySphereGrid"></div>
+      </section>
+    </div>
+    <div aria-hidden="true" class="legacy-nav-runtime">
+      <div aria-label="Kategorien" class="cat-strip" id="catStrip" role="list" tabindex="-1"><div class="cat-track" id="catTrack"></div></div>
+      <div class="slider-container-wrap" id="sliderWrap"><div class="slider-track" id="sliderTrack"><div class="slider-thumb" id="sliderThumb"></div></div></div>
+    </div>
+  </header>
+<!-- /SHARED: stripe-panel v1 -->
+  <main aria-label="Inhalt" id="mainContent" tabindex="-1">
+        <style>
+ 
+
+             
+            .chapter-topnav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+                margin: 20px auto 24px;
+                max-width: 720px;
+            }
+            .chapter-topnav button {
+                padding: 8px 12px;
+                background: var(--card-bg);
+                color: var(--text);
+                border: 2px solid var(--border-medium);
+                border-radius: var(--radius-sm, 6px);
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: 12px;
+                transition: all 0.2s var(--ease-out, ease);
+                cursor: pointer;
+                touch-action: manipulation;
+            }
+            .chapter-topnav button:hover,
+            .chapter-topnav button:focus-visible {
+                background: #7ee8a2;
+                color: #0a2a14;
+                border-color: #7ee8a2;
+                transform: translateY(-2px);
+                outline: none;
+            }
+            .chapter-topnav button.current {
+                background: #7ee8a2;
+                color: #0a2a14;
+                border-color: #4fb87a;
+                font-weight: bold;
+                box-shadow: 0 0 10px rgba(255, 122, 0, 0.4);
+            }
+
+             
+            .lang-select-container {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+            .lang-btn {
+                padding: 10px 20px;
+                background: var(--card-bg);
+                color: var(--text);
+                text-decoration: none;
+                border: 2px solid var(--border-medium);
+                border-radius: var(--radius-sm, 6px);
+                font-size: 12px;
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                cursor: pointer;
+                transition: all 0.2s ease;
+                touch-action: manipulation;
+            }
+            .lang-btn:hover,
+            .lang-btn:focus-visible {
+                background: #80f0a8;
+                color: #111;
+                border-color: #80f0a8;
+                box-shadow: 0 0 12px rgba(128,240,168,0.5);
+                outline: none;
+            }
+            .lang-btn.active {
+                background: #80f0a8;
+                color: #111;
+                border-color: #80f0a8;
+                box-shadow: 0 0 12px rgba(128,240,168,0.3);
+            }
+
+             
+            .text-reader-container {
+                background-color: var(--card-bg);
+                border: 2px solid var(--border-medium);
+                border-radius: var(--radius);
+                padding: 30px;
+                box-shadow: inset 0 0 20px rgba(0,0,0,0.03), var(--shadow-md, 0 4px 14px rgba(0,0,0,0.06));
+                position: relative;
+                overflow: hidden;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+             
+            .text-reader-container::before {
+                content: "";
+                position: absolute;
+                top: -10%; left: -10%;
+                width: 120%; height: 120%;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+                pointer-events: none;
+                z-index: 0;
+                animation: staticJitter 0.5s steps(2) infinite;
+                will-change: transform;
+            }
+            @keyframes staticJitter {
+                0%   { transform: translate(0, 0); }
+                25%  { transform: translate(10px, -10px); }
+                50%  { transform: translate(-8px, 8px); }
+                75%  { transform: translate(12px, 4px); }
+                100% { transform: translate(0, 0); }
+            }
+
+            #text-content {
+                font-family: var(--font-body, 'VT323', monospace);
+                font-size: clamp(1.15rem, 1vw + 0.8rem, 1.35rem);
+                color: #00a800;  
+                text-align: left;
+                line-height: 1.7;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+                position: relative;
+                z-index: 1;
+            }
+            html[data-theme="dark"] #text-content,
+            html[data-theme="mono-gray"] #text-content,
+            html[data-theme="crt"] #text-content {
+                color: #69f0ae;  
+            }
+
+            .loading-text {
+                font-family: var(--font-display, 'Press Start 2P', monospace);
+                font-size: 12px;
+                color: var(--text-soft);
+                animation: pulse 1.2s infinite alternate;
+                display: inline-block;
+            }
+            @keyframes pulse { from { opacity: 0.4; } to { opacity: 1; } }
+
+            @media (min-width: 769px) {
+                .text-reader-container { padding: 50px; }
+                #text-content { font-size: 1.5rem; line-height: 1.8; }
+                .chapter-topnav button { font-size: 13px; padding: 10px 14px; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .text-reader-container::before { animation: none; }
+                .loading-text { animation: none; }
+            }
+        </style>
+
+        <section id="STORYTIME">
+            <h2 class="category-opening-title" data-lang-en="STORYTIME" data-lang-de="STORYTIME">STORYTIME</h2>
+
+            <p class="lhu-contact-line lhu-contact-line--lead" data-lang-de="Hier findest du Geschichten, Kapitel und Fragmente aus dem LHU-Archiv. Stöbere dich durch, lies was dich interessiert und lass dich von den Worten überraschen." data-lang-en="Here you'll find stories, chapters and fragments from the LHU archive. Browse through, read what catches your eye and let the words surprise you.">Hier findest du Geschichten, Kapitel und Fragmente aus dem LHU-Archiv. Stöbere dich durch, lies was dich interessiert und lass dich von den Worten überraschen.</p>
+
+            <nav id="dynamic-chapter-nav" class="chapter-topnav" aria-label="Kapitel-Navigation">
+                
+            </nav>
+
+            <div class="lang-select-container">
+                <button id="lang-en" class="lang-btn active" type="button" aria-pressed="true">ENGLISH</button>
+                <button id="lang-de" class="lang-btn" type="button" aria-pressed="false">DEUTSCH</button>
+            </div>
+
+            
+            <p class="sr-only" id="storytime-status" role="status" aria-live="polite"></p>
+
+            <div class="text-reader-container">
+                <div id="text-content">
+                    <span class="loading-text">SCANNING ARCHIVE DIRECTORY...</span>
+                </div>
+            </div>
+        </section>
+
+        <script>
+
+            (function initStorytime() {
+                let totalChapters = 0;
+                let currentLang = (window.LHU_LANGUAGE || navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+                let chapterData = { en: '', de: '' };
+
+                const contentDiv = document.getElementById('text-content');
+                const navDiv = document.getElementById('dynamic-chapter-nav');
+                const btnEn = document.getElementById('lang-en');
+                const btnDe = document.getElementById('lang-de');
+                if (!contentDiv || !navDiv || !btnEn || !btnDe) return;
+
+                if (currentLang === 'de') {
+                    btnDe.classList.add('active');
+                    btnDe.setAttribute('aria-pressed', 'true');
+                    btnEn.classList.remove('active');
+                    btnEn.setAttribute('aria-pressed', 'false');
+                }
+
+                let disposed = false;
+                let startupTimer = null;
+                let scanController = null;
+                let fetchController = null;
+                let chapterLoadToken = 0;
+                let loadedChapter = 0;
+
+                function cancelChapterFetch() {
+                    if (fetchController) {
+                        fetchController.abort();
+                        fetchController = null;
+                    }
+                }
+
+                function cleanup() {
+                    disposed = true;
+                    chapterLoadToken++;
+                    if (startupTimer !== null) {
+                        clearTimeout(startupTimer);
+                        startupTimer = null;
+                    }
+                    if (scanController) {
+                        scanController.abort();
+                        scanController = null;
+                    }
+                    cancelChapterFetch();
+                }
+
+                if (typeof window.__lhuRegisterCleanup === 'function') {
+                    window.__lhuRegisterCleanup(cleanup);
+                } else {
+                    window.addEventListener('pagehide', cleanup, { once: true });
+                }
+
+                btnEn.addEventListener('click', () => {
+                    if (disposed) return;
+                    currentLang = 'en';
+                    btnEn.classList.add('active');
+                    btnEn.setAttribute('aria-pressed', 'true');
+                    btnDe.classList.remove('active');
+                    btnDe.setAttribute('aria-pressed', 'false');
+                    renderText();
+                });
+
+                btnDe.addEventListener('click', () => {
+                    if (disposed) return;
+                    currentLang = 'de';
+                    btnDe.classList.add('active');
+                    btnDe.setAttribute('aria-pressed', 'true');
+                    btnEn.classList.remove('active');
+                    btnEn.setAttribute('aria-pressed', 'false');
+                    renderText();
+                });
+
+                async function scanChapters() {
+                    if (disposed) return;
+                    const MAX_CHAPTERS = 200;
+                    const cacheKey = 'lhu-storytime-chaptercount';
+                    let cachedCount = null;
+                    try { cachedCount = sessionStorage.getItem(cacheKey); } catch (_) {   }
+
+                    if (cachedCount !== null) {
+                        const parsedCount = Number.parseInt(cachedCount, 10);
+                        
+                        
+                        if (Number.isInteger(parsedCount) && parsedCount >= 0 && parsedCount <= MAX_CHAPTERS) {
+                            totalChapters = parsedCount;
+                            if (totalChapters > 0) {
+                                buildNavigation();
+                                loadChapter(1);
+                            } else {
+                                showEmptyArchive();
+                            }
+                            return;
+                        }
+                    }
+
+                    let count = 1;
+                    
+                    
+                    while (!disposed && count <= MAX_CHAPTERS) {
+                        const numStr = String(count).padStart(6, '0');
+                        const controller = new AbortController();
+                        scanController = controller;
+                        const scanTimeout = window.setTimeout(() => controller.abort(new DOMException('Chapter scan timed out', 'TimeoutError')), 8000);
+                        let response;
+                        try {
+                            response = await fetch(`chapters/${numStr}.txt`, {
+                                method: 'HEAD',
+                                signal: controller.signal,
+                                cache: 'no-store'
+                            });
+
+                            
+                            if (response.status === 405 || response.status === 501) {
+                                response = await fetch(`chapters/${numStr}.txt`, {
+                                    method: 'GET',
+                                    signal: controller.signal,
+                                    cache: 'no-store'
+                                });
+                                if (response.body) {
+                                    try { await response.body.cancel(); } catch (_) {   }
+                                }
+                            }
+
+                            if (disposed) return;
+                            if (response.status === 404) break;
+                            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                            const contentType = (response.headers.get('content-type') || '').toLowerCase();
+                            
+                            if (contentType.includes('text/html')) break;
+                            count++;
+                        } catch (error) {
+                            if (error.name === 'AbortError' || disposed) return;
+                            contentDiv.innerHTML = '<p>CONNECTION ERROR: ARCHIVE COULD NOT BE REACHED.</p>';
+                            return;
+                        } finally {
+                            clearTimeout(scanTimeout);
+                            if (scanController === controller) scanController = null;
+                        }
+                    }
+
+                    if (disposed) return;
+                    totalChapters = count - 1;
+                    try { sessionStorage.setItem(cacheKey, String(totalChapters)); } catch (_) {   }
+
+                    if (totalChapters > 0) {
+                        buildNavigation();
+                        loadChapter(1);
+                    } else {
+                        showEmptyArchive();
+                    }
+                }
+
+                function showEmptyArchive() {
+                    if (disposed) return;
+                    contentDiv.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <span style="color: var(--strip-active); font-size: 24px;">[ ARCHIVE DIRECTORY EMPTY ]</span>
+                    </div>
+                    <div style="padding: 20px; border: 1px dashed var(--border-soft); border-radius: 8px;">
+                        <strong>BACK COVER TEASER // SYSTEM LOG</strong><br><br>
+                        [SCENE START]<br><br>
+                        INT. NEON-LIT BUNKER IN VIENNA - NIGHT<br><br>
+                        VEDRAN (LIGHTNING HORN UNICORN) hits the mechanical keyboard. Sparks fly.<br><br>
+                        VEDRAN<br>
+                        The chapters! Where are they?! The VHS Multiverse will collapse into a singularity of cheap 80s static!<br><br>
+                        AETHER VEYLAN steps out of the shadows, spinning a glowing floppy disk on one finger.<br><br>
+                        AETHER<br>
+                        We didn't write them yet. We were too busy hot-gluing a lightbulb to a duck helmet.<br><br>
+                        NARRATOR (V.O.)<br>
+                        In a world where text files are missing, one duo must upload their stories before the 16-bit apocalypse hits. For risks and side effects, bargain with feta cheese.<br><br>
+                        [SCENE END]
+                    </div>`;
+                }
+
+                function buildNavigation() {
+                    if (disposed) return;
+                    navDiv.innerHTML = '';
+                    for (let i = 1; i <= totalChapters; i++) {
+                        const numStr = String(i).padStart(6, '0');
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = numStr;
+                        btn.setAttribute('aria-label', `Kapitel ${i}`);
+                        btn.addEventListener('click', () => loadChapter(i, true));
+                        navDiv.appendChild(btn);
+                    }
+                }
+
+
+                async function loadChapter(num, userInitiated = false) {
+                    if (disposed) return;
+                    if (loadedChapter === num) return;
+
+                    loadedChapter = 0;
+                    const loadToken = ++chapterLoadToken;
+                    navDiv.querySelectorAll('button').forEach((btn, index) => {
+                        const isCurrent = index + 1 === num;
+                        btn.classList.toggle('current', isCurrent);
+                        if (isCurrent) btn.setAttribute('aria-current', 'page');
+                        else btn.removeAttribute('aria-current');
+                    });
+
+                    contentDiv.innerHTML = '<span class="loading-text">LOADING FILE...</span>';
+                    const numStr = String(num).padStart(6, '0');
+                    cancelChapterFetch();
+                    const controller = new AbortController();
+                    fetchController = controller;
+
+                    try {
+                        const response = await fetch(`chapters/${numStr}.txt`, {
+                            signal: controller.signal,
+                            cache: 'no-store'
+                        });
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                        const rawText = await response.text();
+                        if (disposed || loadToken !== chapterLoadToken) return;
+                        parseChapterText(rawText);
+                        loadedChapter = num;
+                        
+                        
+                        
+                        if (fetchController === controller) fetchController = null;
+                        renderText();
+
+                        
+                        
+                        const container = contentDiv.closest('.text-reader-container')
+                            || document.querySelector('#mainContent .text-reader-container');
+                        
+                        
+
+                        if (userInitiated && container) {
+                            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                            container.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                        }
+                    } catch (error) {
+                        if (error.name === 'AbortError' || disposed || loadToken !== chapterLoadToken) return;
+                        contentDiv.innerHTML = '<p>CONNECTION ERROR: CHAPTER COULD NOT BE LOADED.</p>';
+                    } finally {
+                        if (fetchController === controller) fetchController = null;
+                    }
+                }
+
+                function parseChapterText(rawText) {
+                    if (rawText.includes('[ GERMAN VERSION ]')) {
+                        const parts = rawText.split('[ GERMAN VERSION ]');
+                        chapterData.en = parts[0].replace('[ ENGLISH VERSION ]', '').trim();
+                        chapterData.de = parts[1].trim();
+                    } else {
+                        chapterData.en = rawText;
+                        chapterData.de = 'ERROR 404: GERMAN TRANSLATION NOT FOUND IN ARCHIVE.';
+                    }
+                }
+
+                function renderText() {
+                    if (disposed) return;
+                    
+                    
+                    if (fetchController !== null) return;
+                    const mainText = currentLang === 'en' ? chapterData.en : chapterData.de;
+                    const continuedText = currentLang === 'en' ? '\n\n\n... TO BE CONTINUED ...' : '\n\n\n... FORTSETZUNG FOLGT ...';
+                    contentDiv.textContent = mainText + continuedText;
+                    
+                    
+                    contentDiv.lang = currentLang;
+                    const status = document.getElementById('storytime-status');
+                    if (status) status.textContent = loadedChapter
+                        ? `Chapter ${loadedChapter}` : '';
+                }
+
+                startupTimer = window.setTimeout(() => {
+                    startupTimer = null;
+                    scanChapters();
+                }, 100);
+            })();
+        </script>
+
+  </main>
+  <p aria-live="polite" class="sr-only" id="a11yStatus" role="status"></p>
+</div>
+<script src="site-runtime.js" data-lhu-runtime="mainpages"></script>
+</body>
+</html>
